@@ -27,6 +27,11 @@
 >   headings. The one number on the page is from a cited study and says it didn't test Klera.
 >   App Store links must keep a country (`/gb/`, swapped by site.js): without one Apple sends
 >   everybody to the US store, where Klera isn't listed.
+> - **2026-12-17, wide layout (`.home` in site.css):** Filip found the old 1120 px column clustered. Home
+>   now fills the screen up to 1680 px, headings sit left with their sentence at the right, and it has
+>   two scroll moments: the dark tutor and yellow final sections open out from a card to full width
+>   (CSS `view()` timeline, skipped where unsupported), and in Practice the iPad stays pinned while
+>   `[data-walk]` moves in on a real capture. Don't add a third. Reading pages keep the narrow column.
 
 
 The source of truth for how every page looks and moves.

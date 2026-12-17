@@ -20,7 +20,13 @@
   /* Nav gets a hairline once the page scrolls. */
   const nav = doc.querySelector("[data-nav]");
   if (nav) {
-    const onScroll = () => nav.classList.toggle("is-scrolled", scrollY > 8);
+    const logo = doc.querySelector(".home .logo-live"), dark = doc.querySelector(".tutor");
+    const onScroll = () => {
+      nav.classList.toggle("is-scrolled", scrollY > 8);
+      nav.classList.toggle("is-past", !logo || logo.getBoundingClientRect().bottom < 60);
+      const d = dark && dark.getBoundingClientRect();
+      nav.classList.toggle("on-dark", !!d && d.top < 36 && d.bottom > 36);
+    };
     addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }
@@ -69,6 +75,36 @@
     e.preventDefault();
     navigator.share({ title: "Klera for iPad", url: "https://klera.tech/" }).catch(() => {});
   }));
+
+  /* Practice: whichever step is at the middle of the screen decides what the pinned iPad shows. */
+  const walk = doc.querySelector("[data-walk]");
+  if (walk) {
+    const work = walk.querySelector(".walk-work");
+    const steps = [...walk.querySelectorAll("li[data-view]")];
+    const go = (li) => {
+      steps.forEach((s) => s.classList.toggle("is-now", s === li));
+      walk.dataset.at = li.dataset.view;
+      const [x, y, k] = (li.dataset.focus || "0 0 1").split(" ").map(Number);
+      // Bring the point to the middle, never past the picture's own edge.
+      const shift = (f) => Math.min(0, Math.max(1 - k, 0.5 - f * k)) * 100;
+      work.style.transform = `translate(${shift(x)}%, ${shift(y)}%) scale(${k})`;
+    };
+    walk.classList.add("is-live");
+    go(steps[0]);
+    // The last step whose top has passed the line, so a fast scroll or a jump can't skip one.
+    const narrow = matchMedia("(max-width: 900px)");
+    let shown = steps[0], queued = false;
+    const pick = () => {
+      queued = false;
+      const line = innerHeight * (narrow.matches ? 0.7 : 0.5);
+      const li = steps.filter((s) => s.getBoundingClientRect().top < line).pop() || steps[0];
+      if (li !== shown) go((shown = li));
+    };
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(pick); } };
+    addEventListener("scroll", ask, { passive: true });
+    addEventListener("resize", ask);
+    pick();
+  }
 
   /* Gallery arrows scroll one screenshot at a time. */
   const gallery = doc.querySelector("[data-gallery]");
