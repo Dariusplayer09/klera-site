@@ -49,6 +49,10 @@ p { margin: 0; text-wrap: pretty; }
   background: var(--yellow-soft); box-shadow: inset 0 0 0 2px #EFC453;
   border-radius: .14em;
 }
+/* Its box sits behind the line above, or it cuts the tails off a "y" or "g" there. */
+.hero h1, .statement > p { isolation: isolate; }
+.hl { position: relative; z-index: -1; }
+.nowrap { white-space: nowrap; }
 .hl-red { background: var(--red-soft); box-shadow: inset 0 0 0 2px #EE8E85; }
 
 /* ---------------------------------------------------------------- nav */
@@ -247,6 +251,74 @@ p { margin: 0; text-wrap: pretty; }
 .level i { display: block; height: 10px; border-radius: 999px; background: var(--paper); overflow: hidden; }
 .level b { display: block; height: 100%; border-radius: 999px; background: var(--yellow); }
 .card.is-yellow .level b { background: var(--ink); }
+
+/* ---------------------------------------------------------------- the personal tutor
+   The one dark section: the app's dark board, dot grid and all. Its control is the page's single
+   interactive moment, so nothing else here moves. */
+.tutor {
+  margin-top: clamp(80px, 11vw, 140px); padding: clamp(64px, 9vw, 120px) 0;
+  background: radial-gradient(circle, rgba(248, 203, 60, .13) 1.2px, transparent 1.7px) 0 0 / 26px 26px, #16181F;
+  color: #F6F1E4;
+}
+.tutor-top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.tutor h2 { font-size: clamp(38px, 6vw, 68px); max-width: 11ch; }
+.tutor-copy > p { margin-top: 20px; font-size: clamp(18px, 1.9vw, 20px); color: #C9C4B5; max-width: 46ch; }
+.mood { border: 0; padding: 0; margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.mood legend { padding: 0 0 12px; font-weight: 600; }
+.mood label { position: relative; cursor: pointer; }
+.mood input { position: absolute; opacity: 0; inset: 0; }
+.mood span { display: block; padding: 13px 20px; border-radius: 999px; font-weight: 600; font-size: 16px; line-height: 1.2; border: 1.5px solid #4A4B50; }
+.mood label:hover span { border-color: #8D8A80; }
+.mood input:checked + span { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+.mood input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
+.reply { display: grid; gap: 14px; align-content: center; min-height: 300px; }
+.reply-q { justify-self: start; padding: 14px 18px; border-radius: 16px; background: #24262E; font-size: 17px; }
+.reply-a { background: #FBEBB8; color: var(--ink); border-radius: 24px 24px 24px 6px; padding: 22px 24px; display: grid; gap: 8px; }
+.reply-a[hidden] { display: none; }
+.reply-a strong { color: var(--amber); font-size: 15px; }
+.reply-a p { font-size: clamp(20px, 2.2vw, 24px); font-weight: 600; line-height: 1.35; letter-spacing: -.015em; }
+.reply-a small { font-size: 15px; color: var(--ink-2); }
+.js .reply-a.is-new { animation: rise .35s cubic-bezier(.2, .8, .2, 1); }
+.tutor-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: clamp(56px, 8vw, 96px); }
+.tutor-facts h3 { font-size: 22px; color: #F8CB3C; }
+.tutor-facts p { margin-top: 10px; color: #C9C4B5; }
+.tutor-note { margin-top: 40px; color: #A29D8F; font-size: 15px; }
+@media (max-width: 820px) {
+  .tutor-top, .tutor-facts { grid-template-columns: minmax(0, 1fr); }
+  .reply { min-height: 300px; align-content: start; }
+}
+
+/* ---------------------------------------------------------------- practice */
+.practice .sec-head { max-width: 860px; }
+.ipad.practice-shot { width: min(100%, 980px); margin-inline: auto; }
+.ipad.practice-shot .screen { aspect-ratio: 1800 / 1114; }
+.practice-steps { counter-reset: step; list-style: none; margin: clamp(48px, 6vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.practice-steps li { counter-increment: step; border-top: 3px solid var(--yellow); padding-top: 16px; }
+.practice-steps h3 { font-size: 20px; }
+.practice-steps h3::before { content: counter(step) ". "; }
+.practice-steps p { margin-top: 8px; color: var(--ink-2); font-size: 16px; }
+.practice-more { margin-top: clamp(48px, 7vw, 88px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 64px); }
+.practice-more h3 { font-size: clamp(26px, 3.2vw, 36px); }
+.practice-more p { margin-top: 14px; color: var(--ink-2); font-size: 18px; max-width: 42ch; }
+.practice-more img { border-radius: 24px; border: 1px solid var(--line); width: min(100%, 440px); justify-self: end; }
+@media (max-width: 640px) { .practice-more img { width: 100%; } }
+.practice-legal { margin-top: 32px; font-size: 14px; color: var(--muted); max-width: 80ch; }
+@media (max-width: 900px) { .practice-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .practice-steps, .practice-more { grid-template-columns: minmax(0, 1fr); } .practice-steps { gap: 22px; } }
+
+/* ---------------------------------------------------------------- getting it onto the iPad */
+.to-ipad { margin-top: 22px; }
+.to-ipad-qr { display: none; align-items: center; gap: 14px; text-align: left; font-size: 15px; color: var(--ink-2); }
+.to-ipad-qr img { width: 72px; height: 72px; padding: 6px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.to-ipad-qr strong { display: block; color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .to-ipad-qr { display: flex; } .to-ipad-send { display: none; } }
+
+.study { margin: 36px auto 0; max-width: 62ch; display: grid; gap: 14px; color: var(--ink-2); }
+.statement .study p { font-size: 18px; font-weight: 400; letter-spacing: -.005em; line-height: 1.55; max-width: none; text-wrap: pretty; }
+.statement .study p + p { font-weight: 700; color: var(--ink); }
+.study cite { font-style: normal; font-size: 14px; color: var(--muted); }
+.study cite a, .faq .answer a { color: var(--amber); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .js .reply-a.is-new { animation: none; } }
 
 /* ---------------------------------------------------------------- statement */
 .statement { text-align: center; }

@@ -49,6 +49,27 @@
     });
   });
 
+  /* "How is it going?": the same question, answered for someone nearly there, stuck or lost. */
+  const mood = doc.querySelector("[data-mood]");
+  if (mood) {
+    const show = (animate) => {
+      const now = mood.querySelector("input:checked").value;
+      doc.querySelectorAll("[data-reply]").forEach((r) => {
+        r.hidden = r.dataset.reply !== now;
+        r.classList.toggle("is-new", animate && !r.hidden);
+      });
+    };
+    mood.addEventListener("change", () => show(true));
+    show(false);   // a reload can restore another choice
+  }
+
+  /* Phones: the share sheet (AirDrop, Messages) gets the link to the iPad; without one, email. */
+  doc.querySelectorAll("[data-send]").forEach((a) => a.addEventListener("click", (e) => {
+    if (!navigator.share) return;
+    e.preventDefault();
+    navigator.share({ title: "Klera for iPad", url: "https://klera.tech/" }).catch(() => {});
+  }));
+
   /* Gallery arrows scroll one screenshot at a time. */
   const gallery = doc.querySelector("[data-gallery]");
   if (gallery) {

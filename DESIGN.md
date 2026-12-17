@@ -19,6 +19,15 @@
 >   `/for-investors/`, `/for-engineers/` redirect there. Early-access waitlist removed (CTA is
 >   the App Store). No usage numbers anywhere, same rule as before.
 
+> - **2026-12-17:** home order is now hero, the personal tutor (`#tutor`, the one dark section, with
+>   the page's only interactive control), feature tour (opens on Hints, not Solve), Practice for IB and
+>   A Level (`#practice`), the study, gallery, FAQ. Rules: Practice questions are "exam-style" and
+>   original, never "past papers" (those are the student's own PDF imports); keep the
+>   not-endorsed line wherever IB or A Level appears; don't list subjects there yet. No eyebrows above
+>   headings. The one number on the page is from a cited study and says it didn't test Klera.
+>   App Store links must keep a country (`/gb/`, swapped by site.js): without one Apple sends
+>   everybody to the US store, where Klera isn't listed.
+
 
 The source of truth for how every page looks and moves.
 

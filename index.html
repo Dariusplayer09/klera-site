@@ -57,6 +57,7 @@
     <a class="brand" href="./" translate="no"><img src="assets/klera-logo-full.png" alt="Klera" width="1864" height="330"></a>
     <nav class="nav-links" aria-label="Primary">
       <a href="./#features">Features</a>
+      <a href="./#practice">Practice</a>
       <a href="./#faq">FAQ</a>
       <a href="about/">About</a>
       <a href="join/">Work with us</a>
@@ -99,7 +100,12 @@
   <span><small>Download on the</small><strong>App Store</strong></span>
 </a>
 <p class="trust"><span>Free</span><i></i><span>For iPad</span><i></i><span>Ages 13+</span></p>
-</div>
+
+        <div class="to-ipad">
+          <div class="to-ipad-qr"><img src="assets/app/qr-klera.svg" width="72" height="72" alt="QR code for klera.tech"><p><strong>On a laptop?</strong> Scan this with your iPad.</p></div>
+          <a class="btn to-ipad-send" data-send href="mailto:?subject=Klera%20for%20my%20iPad&amp;body=https%3A%2F%2Fklera.tech">Send it to my iPad</a>
+        </div>
+      </div>
     </div>
 
     <figure class="hero-shot" style="margin-bottom:0" data-reveal>
@@ -107,23 +113,51 @@
     </figure>
   </section>
 
+  <section class="tutor" id="tutor" aria-labelledby="tutor-title">
+    <div class="wrap">
+      <div class="tutor-top">
+        <div class="tutor-copy">
+          <h2 id="tutor-title">A tutor that gets to know you</h2>
+          <p>Two students can be stuck on the same question for different reasons. Klera follows how you work, not just what you wrote, and gives you the help that fits.</p>
+          <fieldset class="mood" data-mood>
+            <legend>How is it going?</legend>
+            <label><input type="radio" name="mood" value="near" checked><span>Nearly there</span></label>
+            <label><input type="radio" name="mood" value="stuck"><span>Stuck</span></label>
+            <label><input type="radio" name="mood" value="lost"><span>Lost</span></label>
+          </fieldset>
+        </div>
+        <div class="reply" aria-live="polite">
+          <p class="reply-q">Find the turning point of <span class="nowrap">f(x) = x&sup2; &minus; 6x + 5.</span></p>
+          <div class="reply-a" data-reply="near"><strong>Hint</strong><p>Where is f&prime;(x) zero?</p><small>Just a nudge. The rest is yours.</small></div>
+          <div class="reply-a" data-reply="stuck" hidden><strong>Next step</strong><p>f&prime;(x) = 2x &minus; 6. Now set it equal to zero.</p><small>One line, then it's your turn again.</small></div>
+          <div class="reply-a" data-reply="lost" hidden><strong>Explain</strong><p>At a turning point the curve is flat, so its slope is zero. f&prime;(x) is that slope. Find where it's zero and you've found the point.</p><small>The idea first, then the method.</small></div>
+        </div>
+      </div>
+      <div class="tutor-facts">
+        <div><h3>It notices</h3><p>Where you get stuck, the slips you keep making, and what you solved on your own.</p></div>
+        <div><h3>It adapts</h3><p>Shorter hints when you're close, fuller explanations when you're not, in the style that suits you.</p></div>
+        <div><h3>It brings things back</h3><p>Each day, Today picks a few questions for you. The ones you lost marks on come back sooner.</p></div>
+      </div>
+      <p class="tutor-note">What Klera learns is there to help you, never to grade you. You can delete it in Settings whenever you like.</p>
+    </div>
+  </section>
+
   <section class="section wrap" id="features" aria-labelledby="features-title">
     <div class="sec-head" data-reveal>
-      <span class="eyebrow">What Klera does</span>
       <h2 id="features-title">Everything a great tutor does. On your own page.</h2>
       <p>Pick up your Apple Pencil and solve the way you would on paper. Klera follows along and steps in when you want it to.</p>
     </div>
 
     <div class="tour" data-tour data-reveal>
       <div class="tour-tabs" role="tablist" aria-label="Features">
-        <button class="tour-tab" role="tab" id="tab-solve" aria-controls="panel-solve" aria-selected="true"><span class="tile sm t-orange"><svg><use href="#i-bolt"/></svg></span>Solve</button>
-        <button class="tour-tab" role="tab" id="tab-explore" aria-controls="panel-explore" aria-selected="false" tabindex="-1"><span class="tile sm t-blue"><svg><use href="#i-chart"/></svg></span>See how it works</button>
-        <button class="tour-tab" role="tab" id="tab-hint" aria-controls="panel-hint" aria-selected="false" tabindex="-1"><span class="tile sm t-yellow"><svg><use href="#i-bulb"/></svg></span>Hints</button>
+        <button class="tour-tab" role="tab" id="tab-hint" aria-controls="panel-hint" aria-selected="true"><span class="tile sm t-yellow"><svg><use href="#i-bulb"/></svg></span>Hints</button>
         <button class="tour-tab" role="tab" id="tab-mistake" aria-controls="panel-mistake" aria-selected="false" tabindex="-1"><span class="tile sm t-red"><svg><use href="#i-pen"/></svg></span>Mistakes</button>
+        <button class="tour-tab" role="tab" id="tab-explore" aria-controls="panel-explore" aria-selected="false" tabindex="-1"><span class="tile sm t-blue"><svg><use href="#i-chart"/></svg></span>See how it works</button>
+        <button class="tour-tab" role="tab" id="tab-solve" aria-controls="panel-solve" aria-selected="false" tabindex="-1"><span class="tile sm t-orange"><svg><use href="#i-bolt"/></svg></span>Solve</button>
         <button class="tour-tab" role="tab" id="tab-exams" aria-controls="panel-exams" aria-selected="false" tabindex="-1"><span class="tile sm t-green"><svg><use href="#i-exam"/></svg></span>Exams</button>
       </div>
 
-      <div class="tour-panel" role="tabpanel" id="panel-solve" aria-labelledby="tab-solve">
+      <div class="tour-panel" role="tabpanel" id="panel-solve" aria-labelledby="tab-solve" hidden>
         <div class="tour-copy">
           <h3>Watch every step, written by hand</h3>
           <p>When you want the full working, Solve and Prove write it out step by step on your board, in a calm handwritten style, and talk you through it as they go.</p>
@@ -141,7 +175,7 @@
         <div class="tour-shot is-device"><div class="ipad portrait"><div class="screen fade" style="--ar:3/4"><img src="assets/app/screen-explore.jpg" width="1200" height="1363" loading="lazy" alt="Klera on iPad: the student wrote f of x, y equals x squared minus y squared, and an Explore lesson called A saddle point shows the 3D surface with a slider and the question: at O, is the surface at a top, a bottom, or neither?"></div></div></div>
       </div>
 
-      <div class="tour-panel" role="tabpanel" id="panel-hint" aria-labelledby="tab-hint" hidden>
+      <div class="tour-panel" role="tabpanel" id="panel-hint" aria-labelledby="tab-hint">
         <div class="tour-copy">
           <h3>Get unstuck without being handed the answer</h3>
           <p>Ask for a hint and Klera nudges you in the right direction. Still stuck? The next hint says a little more. Next Step writes just one line, so you keep doing the work.</p>
@@ -171,53 +205,50 @@
     </div>
   </section>
 
-  <section class="section wrap" aria-labelledby="bento-title">
-    <div class="sec-head" data-reveal>
-      <span class="eyebrow">Why it works</span>
-      <h2 id="bento-title">Built around how <span class="hl">you</span> learn</h2>
+  <section class="section wrap practice" id="practice" aria-labelledby="practice-title">
+    <div class="sec-head">
+      <h2 id="practice-title">Practise for IB and A Level, and get marked like the exam</h2>
+      <p>Exam-style questions for your course, answered by hand on your iPad. Klera marks your working, then shows you how to solve it better.</p>
+    </div>
+    <div class="ipad landscape practice-shot"><div class="screen"><img src="assets/app/screen-practice-marked.jpg" width="1800" height="1114" loading="lazy" alt="Klera on iPad: an exam-style question at the top and five lines of working below. Beside each line are the marks it earned, and the two marks that were lost are shown in red next to the line where it went wrong. Total: 3 out of 5."></div></div>
+    <ol class="practice-steps">
+      <li><h3>Pick a topic</h3><p>Your course is laid out as a map, so you always know what's next.</p></li>
+      <li><h3>Solve it by hand</h3><p>Write one step per line, as you would in the exam. Ask for a hint if you need one.</p></li>
+      <li><h3>Get it marked</h3><p>Klera reads your working and gives marks line by line against the mark scheme.</p></li>
+      <li><h3>Learn the better way</h3><p>See which line cost you the mark, and let Klera teach you the full solution.</p></li>
+    </ol>
+    <div class="practice-more">
+      <div>
+        <h3>Got a past paper?</h3>
+        <p>Import the PDF and work through it by hand, with the timer on if you like. Klera marks every question and corrects your answers in red.</p>
+      </div>
+      <img src="assets/app/screen-exams.jpg" width="1200" height="1363" loading="lazy" alt="Klera on iPad: a marked exam with one answer corrected in red, one scored 4 out of 4 and one scored 2 out of 4 with the mistake marked.">
+    </div>
+    <p class="practice-legal">Practice questions are original and written in the style of the exams. Klera is independent and is not endorsed by the International Baccalaureate or Cambridge International Education.</p>
+  </section>
+
+  <section class="section wrap" aria-labelledby="hand-title">
+    <div class="sec-head">
+      <h2 id="hand-title">Made for working by hand</h2>
     </div>
     <div class="bento">
-      <article class="card span-4" data-reveal>
-        <span class="tile t-yellow"><svg><use href="#i-bulb"/></svg></span>
-        <h3>It learns how you learn</h3>
-        <p>Klera notices where you get stuck, how much help you need and what kind of explanation works for you. Then it adapts: a lighter nudge when you're close, a fuller explanation when you're lost.</p>
-        <div class="level" aria-hidden="true">
-          <div><i><b style="width:22%"></b></i>Close: a nudge</div>
-          <div><i><b style="width:52%"></b></i>Stuck: the next step</div>
-          <div><i><b style="width:86%"></b></i>Lost: the full idea</div>
-        </div>
-      </article>
-      <article class="card span-2 is-yellow" data-reveal>
-        <span class="tile" style="--bg:#fff;--fg:#171307"><svg><use href="#i-pencil"/></svg></span>
-        <h3>Just write</h3>
-        <p>No typing equations into a chat box. Write with Apple Pencil, just like on paper. A finger works too.</p>
-      </article>
-      <article class="card span-2" data-reveal>
-        <span class="tile t-purple"><svg><use href="#i-voice"/></svg></span>
-        <h3>It talks you through it</h3>
-        <p>Solutions are narrated as they're written, so you hear the reasoning, not just see it.</p>
-      </article>
-      <article class="card span-2" data-reveal>
-        <span class="tile t-blue"><svg><use href="#i-book"/></svg></span>
-        <h3>Explained your way</h3>
-        <p>Explain gives you the idea behind the method, in the way that works for you.</p>
-      </article>
-      <article class="card span-2 is-ink" data-reveal>
-        <span class="tile" style="--bg:#2A251A;--fg:#F8CB3C"><svg><use href="#i-lock"/></svg></span>
-        <h3>Your work stays yours</h3>
-        <p>Nothing is sent to AI until you allow it. Report any answer. Delete your account any time in Settings.</p>
-      </article>
+      <article class="card span-2 is-yellow"><h3>Just write</h3><p>No typing equations into a chat box. Write with Apple Pencil, just like on paper. A finger works too.</p></article>
+      <article class="card span-2"><h3>It talks you through it</h3><p>Solutions are narrated as they're written, so you hear the reasoning, not just see it.</p></article>
+      <article class="card span-2"><h3>Your work stays yours</h3><p>Nothing is sent to AI until you allow it. Report any answer. Delete your account any time in Settings.</p></article>
     </div>
   </section>
 
-  <section class="section wrap statement" data-reveal>
+  <section class="section wrap statement">
     <p>The aim is that you need <span class="hl">less help</span> over time, not more.</p>
-    <small>That's how we measure whether Klera is doing its job.</small>
+    <div class="study">
+      <p>In a study of nearly 1,000 high-school students, those who practised with a ChatGPT-style assistant did 48% better while they had it, and 17% worse in the exam without it. A version that gave hints instead of answers largely avoided that drop.</p>
+      <p>That's why Klera starts with a hint.</p>
+      <cite><a href="https://doi.org/10.1073/pnas.2422633122">Bastani et al., PNAS, 2025</a>. The study did not test Klera.</cite>
+    </div>
   </section>
 
   <section class="section" aria-labelledby="gallery-title">
     <div class="sec-head wrap" data-reveal>
-      <span class="eyebrow">From the App Store</span>
       <h2 id="gallery-title">Take a look inside</h2>
     </div>
     <div class="gallery" data-gallery tabindex="0" aria-label="App screenshots, scroll sideways">
@@ -292,6 +323,22 @@
           <div class="answer"><p>Only if you ask for it. Hint is a nudge, never the answer. Next Step writes one line. Solve is there when you want the full working, but the aim is that you need less help over time, not more.</p></div>
         </details>
         <details>
+          <summary>Can I use it for IB or A Level?</summary>
+          <div class="answer"><p>Yes. Practice has exam-style questions for IB and A Level courses. You solve them by hand on your iPad, Klera marks your working line by line against the mark scheme, and then teaches you how to solve it better.</p><p>You don't have to take either. The whiteboard, hints and everything else work for any maths or science problem.</p></div>
+        </details>
+        <details>
+          <summary>Are these real past papers?</summary>
+          <div class="answer"><p>The questions in Practice are original, written in the style of the exams. If you have a past paper of your own, import the PDF: you can work through it by hand and Klera will mark it.</p></div>
+        </details>
+        <details>
+          <summary>How does the marking work?</summary>
+          <div class="answer"><p>AI reads your handwriting, one line at a time. In Practice, fixed rules from the mark scheme then decide each mark. If Klera misreads a line, tap it, correct it and it's marked again.</p></div>
+        </details>
+        <details>
+          <summary>What does Klera remember about me?</summary>
+          <div class="answer"><p>Which topics you find hard, the slips you repeat, how much help you needed and the explanation style you chose. It uses that to decide how to help you next. You can delete it at any time in Settings.</p></div>
+        </details>
+        <details>
           <summary>Do I need an Apple Pencil?</summary>
           <div class="answer"><p>We strongly recommend one. Klera is built around handwriting, and Apple Pencil gives it the precision to read your working accurately and follow each step as you write.</p><p>You can still write with your finger, and every feature works, but recognition and the overall experience are noticeably better with a Pencil.</p></div>
         </details>
@@ -305,7 +352,7 @@
         </details>
         <details>
           <summary>Which devices does it work on?</summary>
-          <div class="answer"><p>Klera is made for iPad and needs iPadOS 26 or later. It's on the App Store across Europe.</p></div>
+          <div class="answer"><p>Klera is made for iPad and needs iPadOS 26 or later. It's on the App Store across Europe. Somewhere else? <a href="#newsletter">Join the newsletter</a> and we'll tell you when it reaches you.</p></div>
         </details>
         <details>
           <summary>Is my data private?</summary>
@@ -317,7 +364,7 @@
         </details>
         <details>
           <summary>Something not working?</summary>
-          <div class="answer"><p>Head to <a href="support/">Support</a> or write to us at <a href="mailto:filip@klera.tech,darius@klera.tech?subject=Klera%20support">filip@klera.tech</a>. We read everything.</p></div>
+          <div class="answer"><p>Head to <a href="support/">Support</a> or write to us at <a href="mailto:filip@klera.tech?subject=Klera%20support">filip@klera.tech</a>. We read everything.</p></div>
         </details>
       </div>
     </div>
@@ -335,6 +382,8 @@
       <div>
         <h4>Klera</h4>
         <ul>
+          <li><a href="./#tutor">Your tutor</a></li>
+          <li><a href="./#practice">Practice</a></li>
           <li><a href="./#features">Features</a></li>
           <li><a href="./#faq">FAQ</a></li>
           <li><a href="./#newsletter">Newsletter</a></li>
@@ -346,7 +395,7 @@
         <ul>
           <li><a href="about/">About us</a></li>
           <li><a href="join/">Work with us</a></li>
-          <li><a href="mailto:filip@klera.tech,darius@klera.tech?subject=Klera">Contact</a></li>
+          <li><a href="mailto:filip@klera.tech?subject=Klera">Contact</a></li>
         </ul>
       </div>
       <div>
