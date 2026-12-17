@@ -95,7 +95,7 @@
     walk.classList.add("is-live");
     go(steps[0]);
     // The last step whose top has passed the line, so a fast scroll or a jump can't skip one.
-    const narrow = matchMedia("(max-width: 900px)");
+    const narrow = matchMedia("(max-width: 900px) and (min-height: 501px)");   // same test as the stacked layout in site.css
     let shown = steps[0], queued = false;
     const pick = () => {
       queued = false;

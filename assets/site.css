@@ -525,12 +525,14 @@ p { margin: 0; text-wrap: pretty; }
 .walk-steps h3::before { content: counter(step) ". "; color: var(--amber); }
 .walk-steps p { margin-top: 10px; font-size: clamp(17px, 1.4vw, 18px); color: var(--ink-2); max-width: 30ch; }
 .walk.is-live li:not(.is-now) { opacity: .28; }
-@media (max-width: 900px) {
+@media (max-width: 900px) and (min-height: 501px) {
   .walk { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 0; }
   .walk-stage { top: 72px; height: auto; z-index: 2; padding: 12px 0 20px; background: linear-gradient(var(--paper) 88%, transparent); }
   .walk-steps li, .walk-steps li:first-child { min-height: 32vh; justify-content: flex-start; padding-top: 24px; }
   .walk-steps li:last-child { min-height: 32vh; }
 }
+/* A phone on its side keeps the two columns, with an iPad that fits the short screen. */
+@media (max-height: 500px) { .home .ipad.practice-shot { width: min(100%, (100vh - 104px) * 1.5); } }
 /* A tablet held upright: leave the step its half of the screen. */
 @media (min-width: 601px) and (max-width: 900px) { .home .ipad.practice-shot { width: min(100%, 600px); } }
 @media (prefers-reduced-motion: reduce) { .home .practice-shot .screen img, .walk-steps li { transition: none; } }
