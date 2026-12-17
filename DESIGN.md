@@ -27,11 +27,12 @@
 >   headings. The one number on the page is from a cited study and says it didn't test Klera.
 >   App Store links must keep a country (`/gb/`, swapped by site.js): without one Apple sends
 >   everybody to the US store, where Klera isn't listed.
-> - **2026-12-17, wide layout (`.home` in site.css):** Filip found the old 1120 px column clustered. Home
->   now fills the screen up to 1680 px, headings sit left with their sentence at the right, and it has
->   two scroll moments: the dark tutor and yellow final sections open out from a card to full width
->   (CSS `view()` timeline, skipped where unsupported), and in Practice the iPad stays pinned while
->   `[data-walk]` moves in on a real capture. Don't add a third. Reading pages keep the narrow column.
+> - **2026-12-17, home layout (`.home` in site.css):** settled between two versions Filip tried: 1120 px and
+>   all centred felt clustered, 1680 px with 100 px type felt pushy. Now 1240 px, section headings centred
+>   and at most 52 px (72 in the hero), headline beside the iPad. Two scroll moments only: the dark tutor
+>   section opens out, and in Practice the pinned iPad moves in on a real capture (`[data-walk]`).
+> - **Tappable = outlined pill, yellow when chosen.** Nothing that can't be tapped may be a pill. The
+>   labels round the hero iPad are links that open their feature (`data-open`).
 
 
 The source of truth for how every page looks and moves.

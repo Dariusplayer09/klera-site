@@ -41,13 +41,12 @@
     </div>
 
     <figure class="hero-shot">
-      <div class="floaters" aria-hidden="true">
-        <span class="fchip" style="left:-6%;top:9%;--r:-4deg"><svg class="ic"><use href="#i-bulb"/></svg>Where is f&prime;(x) zero?</span>
-        <span class="fchip far" style="left:-12%;top:47%;--r:3deg"><svg class="ic red"><use href="#i-pen"/></svg>Look at this line <b class="pill-red">Line 2</b></span>
-        <span class="fchip far" style="left:2%;top:86%;--r:-2deg"><svg class="ic"><use href="#i-chart"/></svg>How does this work?</span>
-        <span class="fchip" style="right:2%;top:2%;--r:4deg"><i class="spin"></i>Solving&hellip; step 2/3 <b class="pill-stop">Stop</b></span>
-        <span class="fchip far menu" style="right:-3%;top:58%;--r:-3deg"><b class="on">Hint 2</b><span>Next Step</span><span>Explain</span></span>
-        <span class="fchip far" style="right:8%;top:90%;--r:2deg"><svg class="ic green"><use href="#i-check"/></svg>Question 3 <b class="score">4/4</b></span>
+      <div class="floaters">
+        <a href="#tour" data-open="tab-hint" class="fchip" style="left:-6%;top:9%;--r:-4deg"><svg class="ic"><use href="#i-bulb"/></svg>Where is f&prime;(x) zero?</a>
+        <a href="#tour" data-open="tab-mistake" class="fchip far" style="left:-12%;top:47%;--r:3deg"><svg class="ic red"><use href="#i-pen"/></svg>Look at this line <b class="pill-red">Line 2</b></a>
+        <a href="#tour" data-open="tab-explore" class="fchip far" style="left:2%;top:86%;--r:-2deg"><svg class="ic"><use href="#i-chart"/></svg>How does this work?</a>
+        <a href="#tour" data-open="tab-solve" class="fchip" style="right:2%;top:2%;--r:4deg"><i class="spin"></i>Solving&hellip; step 2/3 <b class="pill-stop">Stop</b></a>
+        <a href="#tour" data-open="tab-exams" class="fchip far" style="right:8%;top:90%;--r:2deg"><svg class="ic green"><use href="#i-check"/></svg>Question 3 <b class="score">4/4</b></a>
       </div>
       <img src="assets/app/board1-crop.jpg" width="1200" height="1200" alt="Klera on iPad: x squared plus 6x plus 9 equals 0, with each term highlighted and the working written underneath in Klera's handwriting, ending at x equals minus 3." fetchpriority="high">
     </figure>
@@ -61,7 +60,7 @@
           <h2 id="tutor-title">A tutor that gets to know you</h2>
           <p>Two students can be stuck on the same question for different reasons. Klera follows how you work, not just what you wrote, and gives you the help that fits.</p>
           <fieldset class="mood" data-mood>
-            <legend>How is it going?</legend>
+            <legend>Try it. How is it going?</legend>
             <label><input type="radio" name="mood" value="near" checked><span>Nearly there</span></label>
             <label><input type="radio" name="mood" value="stuck"><span>Stuck</span></label>
             <label><input type="radio" name="mood" value="lost"><span>Lost</span></label>
@@ -89,8 +88,9 @@
       <p>Pick up your Apple Pencil and solve the way you would on paper. Klera follows along and steps in when you want it to.</p>
     </div>
 
-    <div class="tour" data-tour data-reveal>
-      <div class="tour-tabs" role="tablist" aria-label="Features">
+    <div class="tour" id="tour" data-tour data-reveal>
+      <p class="tour-ask" id="tour-ask">Pick a feature to see it</p>
+      <div class="tour-tabs" role="tablist" aria-labelledby="tour-ask">
         <button class="tour-tab" role="tab" id="tab-hint" aria-controls="panel-hint" aria-selected="true"><span class="tile sm t-yellow"><svg><use href="#i-bulb"/></svg></span>Hints</button>
         <button class="tour-tab" role="tab" id="tab-mistake" aria-controls="panel-mistake" aria-selected="false" tabindex="-1"><span class="tile sm t-red"><svg><use href="#i-pen"/></svg></span>Mistakes</button>
         <button class="tour-tab" role="tab" id="tab-explore" aria-controls="panel-explore" aria-selected="false" tabindex="-1"><span class="tile sm t-blue"><svg><use href="#i-chart"/></svg></span>See how it works</button>
@@ -102,7 +102,7 @@
         <div class="tour-copy">
           <h3>Watch every step, written by hand</h3>
           <p>When you want the full working, Solve and Prove write it out step by step on your board, in a calm handwritten style, and talk you through it as they go.</p>
-          <ul class="chips"><li class="on">Solve</li><li>Prove</li><li>Narrated</li></ul>
+          <ul class="chips"><li>Solve</li><li>Prove</li><li>Narrated</li></ul>
         </div>
         <div class="tour-shot is-device"><div class="ipad landscape"><div class="screen" style="--ar:2000/1334"><img src="assets/app/screen-solve.jpg" width="1600" height="1067" loading="lazy" alt="Klera on iPad: under the student's derivative of 6x squared plus log base 2 of x cubed over x squared, Klera has written six steps of working in yellow handwriting."></div></div></div>
       </div>
@@ -111,7 +111,7 @@
         <div class="tour-copy">
           <h3>Explore the idea. Don't just read it.</h3>
           <p>Tap "How does this work?" and a short interactive lesson shows why the method works: a saddle you can turn round, squares that prove &radic;2 is irrational, the six ways two dice make seven.</p>
-          <ul class="chips"><li class="on">Interactive</li><li>Step by step</li><li>Maths and science</li></ul>
+          <ul class="chips"><li>Interactive</li><li>Step by step</li><li>Maths and science</li></ul>
         </div>
         <div class="tour-shot is-device"><div class="ipad portrait"><div class="screen fade" style="--ar:3/4"><img src="assets/app/screen-explore.jpg" width="1200" height="1363" loading="lazy" alt="Klera on iPad: the student wrote f of x, y equals x squared minus y squared, and an Explore lesson called A saddle point shows the 3D surface with a slider and the question: at O, is the surface at a top, a bottom, or neither?"></div></div></div>
       </div>
@@ -120,7 +120,7 @@
         <div class="tour-copy">
           <h3>Get unstuck without being handed the answer</h3>
           <p>Ask for a hint and Klera nudges you in the right direction. Still stuck? The next hint says a little more. Next Step writes just one line, so you keep doing the work.</p>
-          <ul class="chips" aria-label="Ways to ask for help"><li class="on">Hint</li><li>Check</li><li>Next Step</li><li>Explain</li></ul>
+          <ul class="chips" aria-label="Ways to ask for help"><li>Hint</li><li>Check</li><li>Next Step</li><li>Explain</li></ul>
         </div>
         <div class="tour-shot is-device"><div class="ipad landscape"><div class="screen" style="--ar:2000/1431"><img src="assets/app/screen-hint.jpg" width="1600" height="1144" loading="lazy" alt="Klera on iPad: a student has written f of x equals x squared minus 6x plus 5 and f prime of x equals 2x minus 6. A hint bubble asks: where is f prime of x zero?"></div></div></div>
       </div>
@@ -129,7 +129,7 @@
         <div class="tour-copy">
           <h3>See exactly where it went wrong</h3>
           <p>Klera marks the line where your working broke, in red, and explains why in plain words. Then you fix it yourself.</p>
-          <ul class="chips"><li class="on">Look at this line</li><li>Why it's wrong</li><li>Try again</li></ul>
+          <ul class="chips"><li>Look at this line</li><li>Why it's wrong</li><li>Try again</li></ul>
         </div>
         <div class="tour-shot is-device"><div class="ipad portrait"><div class="screen fade" style="--ar:3/4"><img src="assets/app/screen-mistake.jpg" width="1200" height="1363" loading="lazy" alt="Klera on iPad: a student's working of 2x plus 3 equals 11 with the line 2x equals 14 highlighted in red, and a note: incorrect subtraction when isolating the variable; check the inverse operation."></div></div></div>
       </div>
@@ -138,7 +138,7 @@
         <div class="tour-copy">
           <h3>Practise real exams</h3>
           <p>Import a past paper and work it by hand. Klera marks every question, points out what went wrong and shows you the model solution.</p>
-          <ul class="chips"><li class="on">Past papers</li><li>Marked by hand</li><li>Model solutions</li></ul>
+          <ul class="chips"><li>Past papers</li><li>Marked by hand</li><li>Model solutions</li></ul>
         </div>
         <div class="tour-shot is-device"><div class="ipad portrait"><div class="screen fade" style="--ar:3/4;background:#EFEBE2"><img src="assets/app/screen-exams.jpg" width="1200" height="1363" loading="lazy" alt="Klera on iPad: a marked exam with a differentiation answer corrected in red, an integral scored 4 out of 4, and a turning-point question scored 2 out of 4 with the sign error marked."></div></div></div>
       </div>
@@ -213,7 +213,7 @@
     </div>
   </section>
 
-  <section class="final" aria-labelledby="final-title">
+  <section class="section wrap final" aria-labelledby="final-title">
     <img class="mark" src="assets/app/app-icon.png" width="512" height="512" alt="" loading="lazy">
     <h2 id="final-title">All of this with Klera, your tutor whenever you study.</h2>
     <div class="cta">{{STORE_BTN:final}}</div>

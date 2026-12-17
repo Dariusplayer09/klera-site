@@ -191,7 +191,9 @@ p { margin: 0; text-wrap: pretty; }
 .sec-head p { margin-top: 14px; color: var(--ink-2); font-size: clamp(17px, 1.8vw, 19px); }
 .eyebrow { display: block; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); margin-bottom: 14px; }
 
-/* ---------------------------------------------------------------- feature tour */
+/* ---------------------------------------------------------------- feature tour
+   What can be tapped looks the same everywhere: an outlined pill, yellow once chosen.
+   Nothing that cannot be tapped may be a pill. */
 .tour-tabs {
   display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
   margin: 0 auto 28px; padding: 0; list-style: none;
@@ -200,11 +202,13 @@ p { margin: 0; text-wrap: pretty; }
   display: inline-flex; align-items: center; gap: 10px;
   font: 600 15px/1 var(--font); color: var(--ink-2);
   padding: 7px 16px 7px 7px; border-radius: 999px;
-  background: transparent; border: 1px solid var(--line); cursor: pointer;
-  transition: background .15s, color .15s, border-color .15s;
+  background: var(--card); border: 1.5px solid #CFC6AE; cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s, transform .15s;
 }
-.tour-tab:hover { background: var(--card); color: var(--ink); }
-.tour-tab[aria-selected="true"] { background: var(--card); color: var(--ink); border-color: transparent; box-shadow: var(--shadow); }
+.tour-tab:hover { border-color: var(--ink); color: var(--ink); }
+.tour-tab:active, .mood label:active span { transform: scale(.97); }
+.tour-tab[aria-selected="true"] { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+.tour-ask { text-align: center; font-weight: 600; margin: 0 0 14px; }
 .tour-panel {
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center;
   gap: clamp(24px, 5vw, 64px);
@@ -214,9 +218,9 @@ p { margin: 0; text-wrap: pretty; }
 .tour-panel[hidden] { display: none; }
 .tour-copy h3 { font-size: clamp(28px, 3.4vw, 40px); }
 .tour-copy p { margin-top: 16px; color: var(--ink-2); font-size: 18px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding: 0; list-style: none; }
-.chips li { font-size: 14px; font-weight: 600; padding: 7px 13px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--ink-2); }
-.chips li.on { background: var(--yellow-soft); border-color: #EFC453; color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; padding: 0; list-style: none; }
+.chips li { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
+.chips li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--yellow); }
 .tour-shot { border-radius: 20px; overflow: hidden; background: #F7F6F2; aspect-ratio: 6 / 5; position: relative; }
 .tour-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .js .tour-panel:not([hidden]) .tour-shot img { animation: rise .5s cubic-bezier(.2, .8, .2, 1); }
@@ -258,19 +262,19 @@ p { margin: 0; text-wrap: pretty; }
    The one dark section: the app's dark board, dot grid and all. Its control is the page's single
    interactive moment, so nothing else here moves. */
 .tutor {
-  margin-top: clamp(80px, 11vw, 140px); padding: clamp(64px, 9vw, 120px) 0;
+  margin-top: clamp(80px, 11vw, 140px); padding: clamp(64px, 8vw, 104px) 0;
   background: radial-gradient(circle, rgba(248, 203, 60, .13) 1.2px, transparent 1.7px) 0 0 / 26px 26px, #16181F;
   color: #F6F1E4;
 }
 .tutor-top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
-.tutor h2 { font-size: clamp(38px, 6vw, 68px); max-width: 11ch; }
+.tutor h2 { font-size: clamp(32px, 4.6vw, 52px); max-width: 13ch; }
 .tutor-copy > p { margin-top: 20px; font-size: clamp(18px, 1.9vw, 20px); color: #C9C4B5; max-width: 46ch; }
 .mood { border: 0; padding: 0; margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .mood legend { padding: 0 0 12px; font-weight: 600; }
 .mood label { position: relative; cursor: pointer; }
 .mood input { position: absolute; opacity: 0; inset: 0; }
-.mood span { display: block; padding: 13px 20px; border-radius: 999px; font-weight: 600; font-size: 16px; line-height: 1.2; border: 1.5px solid #4A4B50; }
-.mood label:hover span { border-color: #8D8A80; }
+.mood span { display: block; transition: transform .15s, border-color .15s; padding: 13px 20px; border-radius: 999px; font-weight: 600; font-size: 16px; line-height: 1.2; border: 1.5px solid #8D8A80; }
+.mood label:hover span { border-color: #F6F1E4; }
 .mood input:checked + span { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
 .mood input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
 .reply { display: grid; gap: 14px; align-content: center; min-height: 300px; }
@@ -463,46 +467,38 @@ p { margin: 0; text-wrap: pretty; }
 @media (max-width: 1000px) { .newsletter { grid-template-columns: 1fr; } }
 
 /* ---------------------------------------------------------------- home: the wide layout
-   The other pages are for reading and keep the narrow column. The home page uses the screen. */
-.home { --wrap: 1680px; }
+   The other pages are for reading and keep the narrow column. The home page is a little wider,
+   with normal-sized type: width gives it room, size made it shout. */
+.home { --wrap: 1240px; }
 .home .wrap { width: min(100% - clamp(32px, 6vw, 112px), var(--wrap)); }
-.home .section { padding-top: clamp(88px, 11vw, 168px); }
 
-/* Heading on the left, its one sentence on the right. */
-.home .sec-head { max-width: none; text-align: left; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 20px clamp(32px, 6vw, 96px); align-items: end; }
-.home .sec-head h2 { font-size: clamp(36px, 5.6vw, 84px); letter-spacing: -.04em; line-height: 1.02; }
-.home .sec-head p { margin: 0 0 .5em; font-size: clamp(17px, 1.5vw, 21px); }
-
-.hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); align-items: center; gap: clamp(24px, 3vw, 56px); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px); }
 .home .hero { overflow-x: clip; text-align: left; padding-top: clamp(20px, 2.5vw, 40px); background: var(--paper); }
-.home .hero h1 { font-size: clamp(44px, min(7vw, 12.5vh), 136px); line-height: .98; letter-spacing: -.045em; margin: 0; max-width: 9ch; }
-.home .hero .lead { margin: 28px 0 0; max-width: 36ch; font-size: clamp(18px, 1.6vw, 23px); }
+.home .hero h1 { font-size: clamp(42px, 5.2vw, 72px); line-height: 1.03; margin: 0; max-width: 11ch; }
+.home .hero .lead { margin: 22px 0 0; max-width: 38ch; font-size: clamp(18px, 1.5vw, 20px); }
 .home .hero .cta { align-items: flex-start; }
 @media (min-width: 901px) {
   .home .hero .cta { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 32px; align-items: center; }
   .home .hero .trust { grid-column: 1; }
   .home .hero .to-ipad { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
 }
-@media (max-width: 900px) and (min-height: 1px) { .home .hero h1 { font-size: clamp(44px, 11.6vw, 96px); } }
-.home .logo-live { margin: 0 0 clamp(24px, 3vw, 44px); width: min(60%, 300px); }
+.home .logo-live { margin: 0 0 28px; width: min(60%, 240px); }
 .home .hero-shot { margin: 0; width: 100%; background: none; box-shadow: none; overflow: visible; border-radius: 0; }
 /* The photo's white studio ground drops out against the paper, leaving the iPad and its shadow. */
-.home .hero-shot img { width: 112%; max-width: none; margin-left: -2%; mix-blend-mode: multiply; filter: brightness(1.015); }
+.home .hero-shot img { width: 100%; mix-blend-mode: multiply; filter: brightness(1.015); }
 .home .floaters { z-index: 1; }
 @media (max-width: 900px) {
-  .hero-grid, .home .sec-head { grid-template-columns: minmax(0, 1fr); }
-  .home .hero h1 { max-width: 10ch; }
-  .home .hero-shot img { width: 100%; margin-left: 0; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Dark and yellow sections arrive as a card and open out to the edges of the screen. */
+/* The dark section arrives as a card and opens out to the edges of the screen. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .tutor, .final { animation: unfold linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .tutor { animation: unfold linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
   }
 }
 /* Scaled as a whole, so nothing inside is cut on the way in. */
-@keyframes unfold { from { transform: scale(.86); border-radius: 72px; } to { transform: none; border-radius: 0; } }
+@keyframes unfold { from { transform: scale(.93); border-radius: 48px; } to { transform: none; border-radius: 0; } }
 
 /* The big written logo is on screen first; the menu's own takes over once it has scrolled away. */
 .home .brand { transition: opacity .35s ease, transform .35s ease; }
@@ -513,24 +509,8 @@ p { margin: 0; text-wrap: pretty; }
 .nav.on-dark .nav-links a { color: #D8D3C4; }
 .nav.on-dark .nav-links a:hover { color: #fff; background: rgba(255, 255, 255, .1); }
 .nav.on-dark .nav-cta { background: var(--yellow); color: var(--ink); }
-.home .tutor h2 { font-size: clamp(42px, 7vw, 108px); letter-spacing: -.045em; line-height: .98; }
-.home .tutor-copy > p { font-size: clamp(18px, 1.6vw, 23px); }
-.home .mood span { font-size: clamp(16px, 1.4vw, 20px); padding: 15px 24px; }
-.home .reply { min-height: 360px; }
-.home .reply-q { font-size: clamp(17px, 1.4vw, 20px); }
-.home .reply-a { padding: clamp(22px, 2.4vw, 36px); border-radius: 32px 32px 32px 8px; }
-.home .reply-a p { font-size: clamp(22px, 2.5vw, 36px); line-height: 1.22; letter-spacing: -.025em; }
-.home .tutor-facts h3 { font-size: clamp(22px, 2.2vw, 32px); }
-.home .tutor-facts p { font-size: clamp(17px, 1.3vw, 19px); max-width: 34ch; }
-
-.home .tour-tabs { justify-content: flex-start; }
-@media (min-width: 821px) { .home .tour-panel { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } }
-.home .tour-copy h3 { font-size: clamp(28px, 3.4vw, 52px); letter-spacing: -.035em; }
-.home .card { padding: clamp(28px, 3vw, 48px); min-height: 260px; justify-content: flex-end; }
-.home .card h3 { font-size: clamp(26px, 2.6vw, 40px); }
-
 /* Practice: the iPad stays put while the four steps scroll past, and moves in on what each is about. */
-.walk { margin-top: -40px; display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(32px, 5vw, 88px); }
+.walk { margin-top: -40px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(32px, 5vw, 72px); }
 .walk-stage { position: sticky; top: 72px; height: calc(100vh - 72px); display: flex; align-items: center; align-self: start; }
 .home .ipad.practice-shot { width: 100%; }
 .home .practice-shot .screen { aspect-ratio: 2388 / 1478; background: #fff; }
@@ -539,11 +519,11 @@ p { margin: 0; text-wrap: pretty; }
 .walk[data-at="map"] .walk-map { opacity: 1; }
 .walk[data-at="work"] .walk-map { transform: scale(1.12); }
 .walk-steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
-.walk-steps li { counter-increment: step; min-height: 78vh; display: flex; flex-direction: column; justify-content: center; transition: opacity .4s ease; }
+.walk-steps li { counter-increment: step; min-height: 66vh; display: flex; flex-direction: column; justify-content: center; transition: opacity .4s ease; }
 .walk-steps li:first-child, .walk-steps li:last-child { min-height: calc(100vh - 72px); }
-.walk-steps h3 { font-size: clamp(28px, 3vw, 46px); letter-spacing: -.035em; }
+.walk-steps h3 { font-size: clamp(24px, 2.3vw, 30px); }
 .walk-steps h3::before { content: counter(step) ". "; color: var(--amber); }
-.walk-steps p { margin-top: 14px; font-size: clamp(17px, 1.5vw, 21px); color: var(--ink-2); max-width: 30ch; }
+.walk-steps p { margin-top: 10px; font-size: clamp(17px, 1.4vw, 18px); color: var(--ink-2); max-width: 30ch; }
 .walk.is-live li:not(.is-now) { opacity: .28; }
 @media (max-width: 900px) {
   .walk { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 0; }
@@ -554,28 +534,13 @@ p { margin: 0; text-wrap: pretty; }
 /* A tablet held upright: leave the step its half of the screen. */
 @media (min-width: 601px) and (max-width: 900px) { .home .ipad.practice-shot { width: min(100%, 600px); } }
 @media (prefers-reduced-motion: reduce) { .home .practice-shot .screen img, .walk-steps li { transition: none; } }
-.home .practice-more { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); background: var(--card); border-radius: 36px; padding: clamp(24px, 4vw, 64px); box-shadow: var(--shadow); }
-.home .practice-more h3 { font-size: clamp(32px, 4.4vw, 64px); letter-spacing: -.04em; }
-.home .practice-more p { font-size: clamp(17px, 1.5vw, 21px); }
-.home .practice-more img { width: min(100%, 560px); }
+
+/* The labels round the hero iPad open the feature they show. */
+.home .floaters a { pointer-events: auto; text-decoration: none; cursor: pointer; border-color: #CFC6AE; transition: border-color .15s; }
+.home .floaters a::after { content: ""; width: 7px; height: 7px; margin-left: 2px; border: solid var(--ink-2); border-width: 2px 2px 0 0; rotate: 45deg; }
+.home .floaters a:hover, .home .floaters a:focus-visible { border-color: var(--ink); animation-play-state: paused; }
+@media (max-width: 900px) { .home .floaters a:first-child { left: 1% !important; } }
+#tour { scroll-margin-top: 104px; }
+
+.home .practice-more { background: var(--card); border-radius: 36px; padding: clamp(24px, 4vw, 56px); box-shadow: var(--shadow); }
 @media (max-width: 900px) { .home .practice-more { grid-template-columns: minmax(0, 1fr); } .home .practice-more img { width: 100%; } }
-
-.home .statement { text-align: left; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 32px clamp(32px, 6vw, 96px); align-items: end; }
-.home .statement > p { font-size: clamp(40px, 6.6vw, 104px); line-height: 1; letter-spacing: -.045em; margin: 0; max-width: 11ch; }
-.home .study { margin: 0; }
-.home .study p { margin: 0; }
-.home .gallery { padding-inline: max(clamp(16px, 3vw, 56px), (100vw - var(--wrap)) / 2); }
-.home .gallery img { width: clamp(250px, 29vw, 440px); }
-.home .final { width: 100%; margin-top: clamp(88px, 11vw, 168px); padding: clamp(80px, 10vw, 150px) 24px; background: var(--yellow); }
-.home .final h2 { font-size: clamp(40px, 6.6vw, 104px); line-height: 1; letter-spacing: -.045em; max-width: 14ch; }
-.home .final .trust { color: var(--ink); }
-.home .faq { max-width: none; background: none; box-shadow: none; padding: 0; border-radius: 0; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 12px clamp(32px, 6vw, 96px); }
-.home .faq h2 { text-align: left; font-size: clamp(36px, 5.6vw, 84px); letter-spacing: -.04em; line-height: 1.02; }
-.home .faq > p { text-align: left; grid-column: 1; }
-.home .faq-list { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
-.home .faq summary { font-size: clamp(18px, 1.6vw, 23px); padding-block: 24px; }
-@media (max-width: 900px) {
-  .home .statement, .home .faq { grid-template-columns: minmax(0, 1fr); }
-  .home .faq-list { grid-column: 1; grid-row: auto; margin-top: 20px; }
-}
-

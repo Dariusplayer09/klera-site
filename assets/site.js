@@ -55,6 +55,9 @@
     });
   });
 
+  /* A label round the hero iPad opens its feature, then the link scrolls down to it. */
+  doc.querySelectorAll("[data-open]").forEach((a) => a.addEventListener("click", () => doc.getElementById(a.dataset.open).click()));
+
   /* "How is it going?": the same question, answered for someone nearly there, stuck or lost. */
   const mood = doc.querySelector("[data-mood]");
   if (mood) {
