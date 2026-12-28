@@ -407,6 +407,7 @@ p { margin: 0; text-wrap: pretty; }
 /* ---------------------------------------------------------------- long text (support, privacy) */
 .policy { max-width: 760px; padding-top: 28px; color: var(--ink-2); }
 .policy h2 { font-size: 24px; color: var(--ink); margin: 40px 0 12px; letter-spacing: -.02em; }
+.policy h3 { font-size: 18px; color: var(--ink); margin: 28px 0 8px; }
 .policy p, .policy li { font-size: 17px; }
 .policy p + p { margin-top: 12px; }
 .policy ul { padding-left: 1.2em; display: grid; gap: 10px; }
