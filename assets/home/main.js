@@ -4,7 +4,7 @@
 (() => {
   "use strict";
   const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
-  const root = document.documentElement, stage = $("#stage"), paper = $("#paper"), ctx = paper.getContext("2d");
+  const root = document.documentElement, stage = $("#stage"), paper = $("#paper"), ctx = paper.getContext("2d", { alpha: false });
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -85,7 +85,7 @@
     step(dt, end) {
       if (end) this.show = Math.min(this.ms, this.show + dt * Math.max(8, this.ms / 2600)); else this.show = 0;
       if (this.wait > 0) { this.wait -= dt; return true; }
-      if (this.t < this.goal) { this.t = Math.min(this.goal, this.t + dt * this.rate); this.mini = false; }
+      if (this.t < this.goal) { this.t = Math.min(this.goal, this.t + dt * this.rate); if (this.t >= this.goal) mini.old = true; }
       return this.t < this.goal || (end && this.show < this.ms);
     }
     draw(c, k, colors, force = false) {          // k: screen pixels per board unit
@@ -167,18 +167,13 @@
   /* ------------------------------------------------------------------ paper */
   function drawDots(k, b, m) {
     const step = 40 * 2 ** Math.ceil(Math.log2(27 / (40 * k))), gap = step * k;     // 27…54 px apart at every distance
-    const fine = 1 - smooth(27, 32, 59 - gap * 1);                                    // the finer half fades in as we near
+    /* Circles, one path for each half. A small repeated tile looks cheaper, but took twice as long without a graphics chip. */
     const x0 = Math.floor(b.x0 / step), x1 = Math.ceil(b.x1 / step), y0 = Math.floor(b.y0 / step), y1 = Math.ceil(b.y1 / step), r = 1.15 * dpr;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    for (const odd of [0, 1]) {
-      ctx.beginPath();
-      for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) {
-        if (((i & 1) || (j & 1) ? 1 : 0) !== odd) continue;
-        const x = i * step, y = j * step, sx = m[0] * x + m[2] * y + m[4], sy = m[1] * x + m[3] * y + m[5];
-        ctx.moveTo(sx + r, sy); ctx.arc(sx, sy, r, 0, 6.3);
-      }
-      ctx.fillStyle = `rgba(178,163,118,${.55 * (odd ? smooth(27, 38, gap) : 1)})`; ctx.fill();
-    }
+    for (const odd of [0, 1]) { ctx.beginPath();
+      for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) { if (((i & 1) || (j & 1) ? 1 : 0) !== odd) continue;
+        const x = i * step, y = j * step, sx = m[0] * x + m[2] * y + m[4], sy = m[1] * x + m[3] * y + m[5]; ctx.moveTo(sx + r, sy); ctx.arc(sx, sy, r, 0, 6.3); }
+      ctx.fillStyle = `rgba(178,163,118,${.55 * (odd ? smooth(27, 38, gap) : 1)})`; ctx.fill(); }
   }
 
   /* ------------------------------------------------------------------ the curve you can pull */
@@ -203,20 +198,19 @@
     vw = stage.clientWidth; vh = innerHeight; narrow = vw / vh < 1; phone = narrow && vw < 700; short = !narrow && vh < 480;
     for (const [n, on] of Object.entries({ narrow, phone, short, tall: narrow && !phone })) root.classList.toggle(n, on);
     inks.forEach((i) => i.el && !i.pick && fit(i.el));
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    const tall = stage.clientHeight; paper.width = Math.round(vw * dpr); paper.height = Math.round(tall * dpr);
+    const tall = stage.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2, Math.max(1, Math.sqrt((pace.light ? 4e6 : 9e6) / (vw * tall))));
+    paper.width = Math.round(vw * dpr); paper.height = Math.round(tall * dpr);
     chrome = narrow ? { top: 60, bottom: 72 } : short ? { top: 46, bottom: 6 } : { top: 56, bottom: 14 };
     stops = [];
     for (const pl of places) {
       const el = pl.el, w = el.offsetWidth, h = el.offsetHeight; pl.w = w; pl.h = h; pl.s = 1;
       if (pl.id === "closer") { pl.s = 1 / DEEP; placeDeep(pl); }
-      else if (pl.id === "dot") { pl.s = narrow ? .34 : .36; pl.x = (word?.dot.x ?? 0) - w * pl.s / 2; pl.y = (word?.dot.y ?? 0) - h * pl.s / 2; }
       else {
         const [cx, cy] = (narrow ? el.dataset.narrow : el.dataset.at).split(",").map(Number);
         pl.x = cx * U - w / 2; pl.y = cy * U - (narrow ? 0 : h / 2);
       }
       const add = (x, y, bw, bh, frames) => stops.push({ place: pl, frames, box: { x: pl.x + x * pl.s, y: pl.y + y * pl.s, w: bw * pl.s, h: bh * pl.s }, id: pl.id });
-      const frames = short && !el.matches(".deep,#dot") ? $$(".frame", el).filter((f) => f.offsetHeight > 60) : [];     // a phone lying down sees one part at a time
+      const frames = short && !el.matches(".deep") ? $$(".frame", el).filter((f) => f.offsetHeight > 60) : [];     // a phone lying down sees one part at a time
       if (frames.length > 1) for (const f of frames) add(f.offsetLeft, f.offsetTop, f.offsetWidth, f.offsetHeight, [f]); else add(0, 0, w, h, null);
     }
     for (const i of inks) if (i.el) seat(i);
@@ -229,8 +223,8 @@
     let y = 0;
     stops.forEach((s, i) => {
       const same = stops[i + 1]?.place === s.place;
-      s.y = y; s.hold = vh * (s.end ? .5 : s.id === "dot" ? .3 : .55);
-      if (stops[i + 1]) { s.go = fly(s.cam, stops[i + 1].cam); s.travel = vh * (same ? .55 : clamp(s.go.length * .42, .8, 1.7)); y += s.hold + s.travel; }
+      s.y = y; s.hold = vh * (s.end ? .4 : s.id === "closer" ? .25 : .42);
+      if (stops[i + 1]) { s.go = fly(s.cam, stops[i + 1].cam); s.travel = vh * (same ? .5 : clamp(s.go.length * .34, .65, 1.3)); y += s.hold + s.travel; }
     });
     root.style.height = `${Math.round(y + stops[stops.length - 1].hold + vh)}px`;
     scatter(); mini.stale = true; wake();
@@ -245,7 +239,6 @@
       lens.floor = y + (low - 14 - vh / 2) / k; lens.roof = y + (72 - vh / 2) / k;
       return { x: box.x + box.w / 2, y, w: vw / k, r: 0 };
     }
-    if (s.id === "dot") { const w = narrow ? 196 : 370; return { x: word.dot.x, y: word.dot.y, w, r: 0 }; }
     const mx = (phone ? 40 : narrow || short ? 60 : 130) * deep, my = (short ? 16 : narrow ? 14 : 26) * deep;
     const low = !narrow && (vh - chrome.top - 100) / (box.h + my) > vw / (box.w + mx) * .97 ? 100 : chrome.bottom;
     const k = Math.min(vw / (box.w + mx), (vh - chrome.top - low) / (box.h + my), (narrow ? 1.35 : short ? 1.1 : 1.62) / deep);
@@ -285,9 +278,9 @@
   function scatter() {
     if (!wall || !word) return;
     let seed = 41; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const taken = [];
+    const taken = [{ x: word.dot.x - 420, y: word.dot.y - 400, w: 840, h: 800 }];                 // the dot of the question mark stays clear
     for (const pl of places) {
-      if (pl.id === "closer") continue; if (pl.id === "dot") { taken.push({ x: word.dot.x - 420, y: word.dot.y - 400, w: 840, h: 800 }); continue; }
+      if (pl.id === "closer") continue;
       const parts = narrow ? [pl.el] : $$(".frame", pl.el).flatMap((fr) => (fr.matches(".photo,.f-lines,.f-path,.f-graph,.f-proof,.f-work") ? [fr] : [...fr.children]));
       for (const q of parts) { const [x, y] = q === pl.el ? [0, 0] : inside(q, pl.el), m = narrow ? 25 : 46; if (q.offsetWidth) taken.push({ x: pl.x + x - m, y: pl.y + y - m, w: q.offsetWidth + 2 * m, h: q.offsetHeight + 2 * m }); }
     }
@@ -295,15 +288,27 @@
     const free = (r) => !taken.some((q) => r.x < q.x + q.w && r.x + r.w > q.x && r.y < q.y + q.h && r.y + r.h > q.y);
     const area = narrow ? [-1, lens.roof / U, 155, lens.floor / U] : [-1, .5, 157, 88], big = phone ? 1.7 : narrow ? 1.25 : 1, put = [];
     const seat = (it, s, gap, spot) => { const w = it.w * s, h = it.h * s, [x, y] = spot(w, h); if (!free({ x: x - gap, y: y - gap * .8, w: w + 2 * gap, h: h + 1.6 * gap })) return false; taken.push({ x, y, w, h }); it.x = x; it.y = y; it.s = s; put.push(it); return true; };
-    wall.forEach((it, n) => { for (let i = 0; i < 500; i++) if (seat(it, (n < 3 ? 2.6 : mix(3.7, 1.7, n / wall.length)) * (1 - i / 1100) * big, 90, (w, h) => [mix(area[0] * U, area[2] * U - w, rnd()), mix(area[1] * U, area[3] * U - h, rnd())])) return; });
-    if (!narrow) notes.forEach((it, n) => {              // smaller ones, in the margins of the places
+    wall.slice(0, pace.light ? 14 : 26).forEach((it, n) => { for (let i = 0; i < 500; i++) if (seat(it, (n < 3 ? 2.6 : mix(3.7, 1.7, n / wall.length)) * (1 - i / 1100) * big, 90, (w, h) => [mix(area[0] * U, area[2] * U - w, rnd()), mix(area[1] * U, area[3] * U - h, rnd())])) return; });
+    if (!narrow) notes.slice(0, pace.light ? 0 : 15).forEach((it, n) => {              // smaller ones, in the margins of the places
       const pl = places.filter((q) => q.s === 1 && q.id !== "check")[n % 10];
       for (let i = 0; i < 160; i++) if (seat(it, mix(1.15, .75, i / 160), 34, (w, h) => [pl.x - 170 + rnd() * (pl.w + 340 - w), pl.y + pl.h / 2 - 440 + rnd() * (900 - h)])) return;
     });
-    filler = put;
+    filler = put; for (const it of [...wall, ...notes]) if (!put.includes(it)) it.s = 0;
   }
 
+  /* ------------------------------------------------------------------ a device that can't keep up
+     If frames come late while the board moves, the rest of the visit has fewer formulas in the background, which are what
+     costs most (measured), and a canvas of at most four million points. Changed only while the board rests. */
+  const pace = { gap: 16, n: 0, light: false, due: false };
+  try { pace.light = sessionStorage.getItem("klera-light") === "1"; } catch {}
+  function keepPace(gap) {
+    if (pace.light || gap < 4 || gap > 250) return;
+    pace.gap += (gap - pace.gap) * .1; if (++pace.n > 30 && pace.gap > 24) pace.light = pace.due = true;
+  }
+  function lighten() { pace.due = false; try { sessionStorage.setItem("klera-light", "1"); } catch {} layout(); }
+
   /* ------------------------------------------------------------------ the frame */
+  let late = 0;                    // when the frame before was drawn; 0 after a rest
   function wake() { if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } }
   function tick(now) {
     const dt = Math.min(now - last, 60); last = now; frame = 0;
@@ -316,9 +321,9 @@
     else if (flight) {
       const t = clamp((now - flight.t0) / flight.ms); view = flight.path.view(inOut(t)); active = true; if (t >= 1) flight = null;
     }
-    const shift = Math.abs(view.x - cam.x) + Math.abs(view.y - cam.y) + Math.abs(view.w - cam.w); if (shift / cam.w > 1e-5) moving = now;
+    const shift = Math.abs(view.x - cam.x) + Math.abs(view.y - cam.y) + Math.abs(view.w - cam.w); if (shift / cam.w > 1e-5) { if (late && now - moving < 100) keepPace(now - late); moving = now; } late = now;
     cam = view;
-    if (on.near !== at || !tick.once) { tick.once = true; at = on.near; arrive(stops[at]); }
+    if (on.near !== at || !tick.once) { const jump = flight || !tick.once; tick.once = true; at = on.near; arrive(stops[at]); if (!jump && !still.matches) hop(now); }
     const s = stops[on.i], n = stops[on.i + 1], here = mark(s), there = n ? mark(n) : here, want = mix(here, there, smooth(.05, .8, on.t));
     thread = still.matches ? want : thread + (want - thread) * (1 - Math.exp(-dt / 160)); if (Math.abs(thread - want) < 1e-3) thread = want; else active = true;
     const e = n?.end ? smooth(.82, .99, on.t) : s.end ? 1 : 0;
@@ -327,14 +332,14 @@
     for (const i of inks) if (i.step(dt, whole)) active = true;
     const k = vw / cam.w, b = { x0: cam.x - cam.w * .54, x1: cam.x + cam.w * .54, y0: cam.y - vh / k * .56, y1: cam.y + vh / k * .56 };
     for (const i of filler) { if (!i.goal && i.sees(b) && !intro && k < 3) i.write(); if (i.step(dt, whole)) active = true; }
-    draw(k, b); html(k, b, now);
-    if (now - moving < 160) active = true;
-    if (busy) active = true;
-    if (active) wake();
+    const calmNow = now - moving >= 160; if (calmNow && pace.due) lighten();
+    draw(k, b, calmNow); html(k, b, now); skim();
+    if (!calmNow || busy) active = true;
+    if (active) wake(); else late = 0;
   }
   const mark = (s) => { const [i, q] = s.place.thread; return i + q; };
 
-  function draw(k, b) {
+  function draw(k, b, calmNow) {
     const c = Math.cos(cam.r) * k * dpr, n = Math.sin(cam.r) * k * dpr, ox = vw * dpr / 2, oy = vh * dpr / 2;
     const m = [c, n, -n, c, ox - c * cam.x + n * cam.y, oy - n * cam.x - c * cam.y];
     b = Math.abs(cam.r) > 1e-4 ? { x0: b.x0 - cam.w * .03, x1: b.x1 + cam.w * .03, y0: b.y0 - cam.w * .03, y1: b.y1 + cam.w * .03 } : b;
@@ -350,7 +355,7 @@
     drawGraph(k, b);
     for (const i of inks) if (i.s && i.sees(b)) i.draw(ctx, k, colors);
     draw.k = k;
-    if (!narrow || !mini.painted || performance.now() - mini.painted > 60) mini(b);
+    if (ended < 1 && (!mini.painted || calmNow || performance.now() - mini.painted > (narrow || pace.light ? 90 : 30))) mini(b, calmNow);
   }
   function html(k, b, now) {
     const travelling = now - moving < 140, c = Math.cos(cam.r), n = Math.sin(cam.r);
@@ -366,14 +371,14 @@
 
   /* ------------------------------------------------------------------ the small map */
   const miniEl = $("#mini"), base = document.createElement("canvas");
-  function mini(b) {
+  function mini(b, calmNow) {
     const w = miniEl.clientWidth, h = miniEl.clientHeight; if (!w || !word) return;
     const X0 = -5 * U, Y0 = (narrow ? -8 : -5) * U, W = 164 * U, k = Math.min(w / W, h / ((narrow ? 100 : 96) * U)) * dpr, now = performance.now();
     if (miniEl.width !== Math.round(w * dpr)) { miniEl.width = base.width = Math.round(w * dpr); miniEl.height = base.height = Math.round(h * dpr); mini.stale = true; }
     const left = (w * dpr - W * k) / 2; Object.assign(mini, { k: k / dpr, X0, Y0, left: left / dpr, painted: now });
     const world = (c) => c.setTransform(k, 0, 0, k, left - X0 * k, -Y0 * k);
-    if (mini.stale || now - (mini.based || 0) > 500) {
-      const c = base.getContext("2d"); mini.based = now; mini.stale = false;
+    if (mini.stale || (mini.old && calmNow && now - mini.based > 600)) {         // new ink on the map: only once the board rests
+      const c = base.getContext("2d"); mini.based = now; mini.stale = mini.old = false;
       c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, base.width, base.height); world(c); c.lineCap = "round";
       for (const pl of places) if (pl.s === 1) { c.fillStyle = "#EFE7CD"; c.beginPath(); c.roundRect(pl.x, pl.y, pl.w, Math.min(pl.h, 2400), 160); c.fill(); }
       for (const i of [...filler, ...inks]) if (i.s) i.draw(c, k * 2, { k: "#CC9400", s: "#171307" });
@@ -397,18 +402,26 @@
      no further. What it ran beyond that is kept in `spill`, and put right, unseen, when the page has come to rest. */
   let spill = 0, swipe = null, before = null, pushes = [], resting = 0, touching = false;
   const tail = () => stops[stops.length - 1], spot = () => clamp(scrollY - spill, 0, tail().y + tail().hold);
+  function heading(from, v) {
+    const r = route(v); if (still.matches || r.t <= 0 || r.t >= 1) return v;
+    const i = r.i + (r.t > (v > from.from ? .1 : .9) ? 1 : 0); return i ? stops[i].y + stops[i].hold * .4 : 0;
+  }
   function begin(kind) {
     if (!stops.length) return;
+    if (kind === "touch" && swipe?.kind === "touch") spill = scrollY - heading(swipe, spot());      // the next flick came before this one had run out: it still counts
     const v = spot(), near = route(v).near, a = stops[near - 1], b = stops[near + 1];
-    swipe = { kind, lo: Math.min(v, a ? a.y + a.hold * .7 : 0), hi: Math.max(v, b ? b.y + b.hold * .3 : tail().y + tail().hold), peak: 0, low: 1e9, way: 0 };
+    swipe = { kind, from: v, lo: Math.min(v, a ? a.y + a.hold * .7 : 0), hi: Math.max(v, b ? b.y + b.hold * .3 : tail().y + tail().hold), peak: 0, low: 1e9, way: 0 };
   }
   function moved() {
     if (swipe) { const raw = scrollY - spill, v = clamp(raw, swipe.lo, swipe.hi); if (raw !== v) spill = scrollY - v; }
     clearTimeout(resting); resting = setTimeout(rest, 170); wake();
   }
   function rest() {
-    if (touching) return; before = swipe || before; swipe = null;
-    if (Math.abs(spill) > .5) { const v = spot(); spill = 0; scrollTo({ top: v, behavior: "instant" }); }
+    if (touching) return; const done = swipe; before = swipe || before; swipe = null;
+    let v = spot();
+    /* A swipe that ends between two places goes on to the one it was heading for: the camera glides there by itself. */
+    if (done) v = heading(done, v);
+    if (Math.abs(v - scrollY) > .5) { spill = 0; scrollTo({ top: v, behavior: "instant" }); }
   }
   addEventListener("scroll", moved, { passive: true });
   addEventListener("wheel", (e) => {
@@ -492,6 +505,15 @@
   }
   $("#open-places").onclick = $("#where").onclick = openPlaces;
 
+  /* Going through quickly: from the second place in a row, its one line stands still on the screen while the board moves. */
+  const line = $("#skim"), hops = { last: 0, n: 0 };
+  function hop(now) {
+    hops.n = now - hops.last < 2600 ? hops.n + 1 : 0; hops.last = now;
+    const say = stops[at].place.el.dataset.skim; if (hops.n < 1 || !say || stops[at].end) return line.classList.remove("on");
+    line.firstElementChild.innerHTML = say; line.classList.add("on");
+  }
+  function skim() { if (line.classList.contains("on")) { clearTimeout(hops.off); hops.off = setTimeout(() => line.classList.remove("on"), 420); } }
+
   /* Arriving: ink that was waiting for you is written now. */
   const arrivals = {}, seen = new Set();
   function arrive(s) {
@@ -568,7 +590,7 @@
         over = true; clearTimeout(timer); clock.classList.remove("run"); const b = $(`button[data-row="${wrong}"]`, w.el); if (b) b.className = "wrong";
         note(out, you ? "You got there first." : "Klera found it.", why); bulbs["race-bulb"]?.play("hint"); if (fixed > 0) w.write(fixed, { wait: 500, ms: 1700 });
       };
-      note(out, n ? "A new one. Which line slipped?" : "Check looks at every line you wrote, shows the one that slipped, and tells you why.");
+      note(out, n ? "A new one. Which line slipped?" : "In the app, Check shows the line that slipped and tells you why.");
       w.tap((row, i) => (row.who === "s" ? `Line ${i + 1}` : ""), (i, b) => { if (over && b.className) return; if (over && !clock.classList.contains("run")) { /* still being written */ if (i !== wrong) return; } if (i === wrong) finish(true); else { b.className = "fine"; note(out, i === 0 ? "That is the problem itself. Look further down." : "That line is right. Keep looking."); } });
       bulbs["race-bulb"]?.play("think", "idle");
       timer = setTimeout(() => { over = false; clock.classList.add("run"); timer = setTimeout(() => finish(false), 4800); }, still.matches ? 0 : t);
@@ -776,7 +798,7 @@
 
   /* ------------------------------------------------------------------ opening: beside the nib, then back */
   function opening() {
-    if (still.matches || scrollY > 4 || location.hash) return;
+    if (still.matches || scrollY > 4 || back) return;
     const hero = inks.filter((i) => i.pick), all = Math.max(...hero.map((i) => i.ms)), rate = 2.7, t0 = performance.now() + 120; let px = null, py = null, prev = t0;
     hero.forEach((i) => { i.rate = rate; i.goal = i.ms; });
     intro = (now, home) => {
@@ -793,18 +815,24 @@
   const endEl = $("#end"), threadOf = (el) => el.dataset.thread.split(",").map(Number);
   const endPlace = { el: endEl, id: "end", name: endEl.dataset.name, thread: threadOf(endEl), s: 1 };
   places = $$(".place").map((el) => ({ el, id: el.id, name: el.dataset.name, thread: threadOf(el), s: 1, x: 0, y: 0 }));
-  if ("scrollRestoration" in history && location.hash) history.scrollRestoration = "manual";
+  /* A link to a place, or a page that is loaded again: straight there, before anything shows. */
+  const kept = () => { try { const v = sessionStorage.getItem("klera-place"); return performance.getEntriesByType("navigation")[0]?.type === "navigate" ? "" : v; } catch { return ""; } };
+  const back = location.hash.slice(1) || kept() || "";
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  addEventListener("pagehide", () => { try { sessionStorage.setItem("klera-place", at ? stops[at].id : ""); } catch {} });
 
   async function start() {
-    const words = await load("words"); makeWord(words["why?"]);
+    const words = await load("first"); makeWord(words["why?"]);
     const from = async (el) => {
       const [file, key] = el.dataset.ink.split(":"), all = await load(file), data = key ? all[key] : all, place = places.find((q) => q.el === el.closest(".place"));
       const it = new Ink(data, { el, place, pick: el.dataset.pick?.split("-").map(Number) });
       it.first = +(el.dataset.rows ?? it.data.rows.length); if (!it.pick) fit(el, data); return it;
     };
     const els = $$(".ink[data-ink]"), hero = els.filter((e) => e.dataset.pick);
-    inks = await Promise.all(hero.map(from)); await document.fonts.ready;
-    layout(); p = target = scrollY; thread = mark(stops[route(p).i]); opening(); wake();
+    inks = await Promise.all(hero.map(from));
+    await Promise.race([Promise.all(["500 40px Fraunces", "400 18px Instrument"].map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 1200))]);
+    root.classList.add("js"); layout(); if (back) goto(back, { instant: true });
+    p = target = scrollY; thread = mark(stops[route(p).i]); opening(); cancelAnimationFrame(frame); tick(performance.now()); root.classList.add("set");
     inks = inks.concat(await Promise.all(els.filter((e) => !e.dataset.pick).map(from)));
     for (const el of $$("[data-work]")) new Work(el);
     await setupHelp(); setupTrap(); setupTurns(); setupAsk(); setupPad(); setupPath(); setupMarks(); layout(); setupCover();
@@ -813,7 +841,7 @@
     wall = [...solved.slice(0, 3).map((d) => new Ink(d)), ...order.map((i) => new Ink(formulas[i], { tint: i % 3 ? "s" : "k" }))];
     notes = order.map((_, n) => new Ink(formulas[order[(n * 5 + 11) % 34]], { tint: n % 2 ? "k" : "s" }));
     scatter(); tick.once = false; mini.stale = true;
-    if (location.hash) goto(location.hash.slice(1), { instant: true });
+    if (back && stops[at].id === back) goto(back, { instant: true });
     wake();
     if (window.KleraEngine) { const clips = await load("klera-clips"); for (const el of $$("[data-klera]")) { const c = new window.KleraEngine.Clip(el, clips); bulbs[el.id || "hero"] = c; c.play(el.dataset.klera, "idle"); } }
   }
@@ -827,6 +855,6 @@
   });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
   still.addEventListener("change", wake);
-  start().catch((e) => { console.error(e); });
+  start().catch((e) => { console.error(e); root.plain?.(); });
   window.board = { get stops() { return stops; }, go, goto, get inks() { return inks; }, get filler() { return filler; }, get cam() { return cam; } };
 })();

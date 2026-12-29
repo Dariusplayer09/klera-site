@@ -1,6 +1,6 @@
 /* What About, Support, Join us and /go/ share: the paper, type, buttons, bar and end of the home page (assets/home/),
    on pages that scroll like any other. Each page adds the few rules only it needs in its own <style>. */
-@font-face{font-family:Fraunces;src:url(/assets/kit/fonts/Fraunces144pt-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Fraunces;src:url(/assets/kit/fonts/fraunces-144-medium.woff2);font-weight:500;font-display:swap}
 @font-face{font-family:Instrument;src:url(/assets/kit/fonts/instrument-sans.woff2);font-weight:400 700;font-display:swap}
 :root{--paper:#FEFCF3;--ink:#171307;--soft:#5A523E;--line:#E4DCC4;--yellow:#E9B11E;--klera:#CC9400;--amber:#7A4E00;--wash:#FCF1C9;--side:clamp(20px,5vw,72px)}
 *,::before,::after{box-sizing:border-box;margin:0}

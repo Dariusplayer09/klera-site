@@ -7,10 +7,13 @@
 <meta name="description" content="Klera is a free iPad tutor. It reads your handwritten maths and science on the page, and writes back by hand.">
 <meta name="theme-color" content="#FEFCF3">
 <link rel="icon" href="/assets/favicon-32.png">
-<link rel="preload" href="/assets/kit/fonts/Fraunces144pt-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/assets/kit/fonts/fraunces-144-medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/kit/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/home/style.css">
-<script>document.documentElement.classList.add("js")</script>
+<style>html{background:#FEFCF3}.js:not(.set) :is(#stage,.bar,.map,#places){visibility:hidden}</style>
+<link rel="preload" href="/assets/kit/ink/first.json" as="fetch" crossorigin>
+<script>/* The board shows once everything is in its place. If that never happens, the plain words do. */
+(() => { const r = document.documentElement; r.classList.add("js"); r.plain = () => { if (!r.classList.contains("set")) r.classList.remove("js"); }; addEventListener("load", () => setTimeout(r.plain, 5000)); })()</script>
 <script src="/assets/qr.js"></script>
 <script src="/assets/get.js"></script>
 <script>/* the old copy on GitHub Pages: on to the real address */if (location.hostname.endsWith("github.io")) location.replace("https://klera.tech" + location.pathname.replace(/^\/klera-site/, "") + location.search + location.hash);</script>
@@ -43,29 +46,30 @@
   <section class="place" id="start" data-name="Start" data-at="9.2,25" data-narrow="9.2,20" data-thread="0,.1">
     <div class="frame f-hero">
       <div class="words" role="img" aria-label="Show me how you think, written in Klera’s handwriting">
-        <span class="ink" data-ink="words:show me how you think" data-pick="0-5" style="--w:254;--h:85"></span>
-        <span class="ink" data-ink="words:show me how you think" data-pick="6-8" style="--w:112;--h:85"></span>
-        <span class="ink" data-ink="words:show me how you think" data-pick="9-11" style="--w:98;--h:85"></span>
-        <span class="ink" data-ink="words:show me how you think" data-pick="12-19" style="--w:158;--h:85"></span>
+        <span class="ink" data-ink="first:show me how you think" data-pick="0-5" style="--w:254;--h:85"></span>
+        <span class="ink" data-ink="first:show me how you think" data-pick="6-8" style="--w:112;--h:85"></span>
+        <span class="ink" data-ink="first:show me how you think" data-pick="9-11" style="--w:98;--h:85"></span>
+        <span class="ink" data-ink="first:show me how you think" data-pick="12-19" style="--w:158;--h:85"></span>
         <span class="bulb" data-klera="hint"></span>
       </div>
       <div class="hero-text">
         <h1>A tutor that reads your handwriting, and writes back.</h1>
-        <p>You write with Apple Pencil or your finger. Klera reads the maths and science on the page, and answers by hand, right where you are.</p>
+        <p>Write maths or science on your iPad. Klera answers by hand, right where you are.</p>
       </div>
       <div class="hero-get">
         <a class="pill for-laptop" data-store="hero" href="https://apps.apple.com/gb/app/id6826322672">Get Klera on the App Store</a><a class="pill for-ipad" data-store="hero" href="https://apps.apple.com/gb/app/id6826322672">Get Klera</a><button class="pill for-phone if-share" type="button" data-get-send>Send to my iPad</button><a class="pill for-phone if-no-share" href="/go/">Send to my iPad</a>
         <p class="quiet"><span class="for-phone">Klera works on iPad. </span>Free, ages 13+.</p>
+        <a class="hurry" href="#places">In a hurry? See it all on one page</a>
         <figure class="qr "><span data-get-qr><img src="/assets/kit/qr-klera.svg" alt="QR code for Klera on the App Store" width="104" height="104"></span><figcaption>Scan this with your iPad’s camera.</figcaption></figure>
       </div>
       <p class="cue"><span aria-hidden="true"></span>Scroll to move across the board</p>
     </div>
   </section>
 
-  <section class="place" id="help" data-name="Help" data-at="17,53.5" data-narrow="18.6,46" data-thread="0,.3">
+  <section class="place" id="help" data-name="Help" data-skim="Six kinds of <mark>help</mark>, from a nudge to the full working" data-at="17,53.5" data-narrow="18.6,46" data-thread="0,.3">
     <div class="frame f-text">
-      <h2>Stuck? Take only as much help as you need.</h2>
-      <p class="not-phone">Six kinds of help, from a nudge to the whole thing. The first line is the problem. Pick one and see what Klera does.</p>
+      <h2>Stuck? Take only as <mark>much help as you need.</mark></h2>
+      <p class="not-phone">Pick one and see what Klera does.</p>
     </div>
     <div class="frame f-kinds" id="kinds" role="group" aria-label="Kinds of help">
       <button type="button" data-do="hint"><b>Hint</b><span>a nudge</span></button>
@@ -78,25 +82,25 @@
     <div class="frame f-work">
       <div class="ink work" id="sym" data-work="symmetry"><span class="alt">I = ∫₀^(π/2) sin x / (sin x + cos x) dx. Then I = ∫₀^(π/2) cos x / (cos x + sin x) dx. Adding: 2I = ∫₀^(π/2) 1 dx = π/2. So I = π/4.</span></div>
     </div>
-    <div class="frame f-note"><div class="note" id="help-says" aria-live="polite"><p>This is a demonstration. The start is the hard part, so try a hint first.</p></div></div>
+    <div class="frame f-note"><div class="note" id="help-says" aria-live="polite"><p>This is a demonstration. Try a hint first.</p></div></div>
   </section>
 
-  <section class="place" id="check" data-name="Wrong line" data-at="35.2,51" data-narrow="33.6,42" data-thread="0,.74">
+  <section class="place" id="check" data-name="Wrong line" data-skim="Klera finds <mark>the wrong line</mark>, and says why" data-at="35.2,51" data-narrow="33.6,42" data-thread="0,.74">
     <div class="frame f-text">
-      <h2>One line here is wrong. Can you beat Klera to it?</h2>
+      <h2><mark>One line here is wrong.</mark> Can you beat Klera to it?</h2>
       <p>Tap the line you don’t trust. Klera needs five seconds.</p>
       <div class="race"><span class="bulb" id="race-bulb" data-klera="idle"></span><div class="clock" aria-hidden="true"><i id="clock"></i></div></div>
-      <div class="note" id="race-says" aria-live="polite"><p>Check looks at every line you wrote, shows the one that slipped, and tells you why.</p></div>
+      <div class="note" id="race-says" aria-live="polite"><p>In the app, Check shows the line that slipped and tells you why.</p></div>
       <div class="tools"><button type="button" class="main" id="race-again">Another one</button></div>
       <p class="quiet">A demonstration with a timer.</p>
     </div>
     <div class="frame f-work"><div class="ink work" id="trap" data-work="trap-parts"><span class="alt">Integrating eˣ sin x by parts. The last line forgets to halve the result.</span></div></div>
   </section>
 
-  <section class="place" id="together" data-name="Do it with me" data-at="47.6,8.6" data-narrow="46,-2" data-thread="1,.03">
+  <section class="place" id="together" data-name="Do it with me" data-skim="You write a line, <mark>Klera checks it</mark>" data-at="47.6,8.6" data-narrow="46,-2" data-thread="1,.03">
     <div class="frame f-text">
-      <h2>Do it with me</h2>
-      <p>You write each line and Klera checks it. Here you pick the black lines, and Klera’s hand writes them for you.</p>
+      <h2>You write a line, <mark>Klera checks it.</mark></h2>
+      <p>That is “Do it with me”. Here you pick the line, and Klera’s hand writes it.</p>
       <div class="tabs" id="tog-tabs" role="group" aria-label="Problems"></div>
     </div>
     <div class="frame f-turn"><div id="turns">
@@ -111,12 +115,12 @@
     </div>
   </section>
 
-  <section class="place" id="ask" data-name="Ask about it" data-at="56.6,50.5" data-narrow="55.2,40" data-thread="1,.42">
+  <section class="place" id="ask" data-name="Ask about it" data-skim="<mark>Circle a part</mark> and ask about just that" data-at="56.6,50.5" data-narrow="55.2,40" data-thread="1,.42">
     <div class="frame f-text">
-      <h2>Circle the bit you don’t get.</h2>
-      <p>Then ask about just that: write it, say it, or type it. Try it here. Draw a loop round any line.</p>
+      <h2><mark>Circle the bit</mark> you don’t get.</h2>
+      <p>Then ask about just that. Try it: draw a loop round any line.</p>
       <div class="note" id="ask-says" aria-live="polite"><p>Nothing circled yet.</p></div>
-      <p class="quiet">The answers here were written for this page. In the app Klera reads your own board.</p>
+      <p class="quiet">These answers were written for this page. In the app Klera reads your board.</p>
     </div>
     <div class="frame f-work">
       <div class="ink" id="gauss" data-ink="gauss" style="--w:670;--h:557"><span class="alt">I = ∫ e^(−x²) dx over the whole line. I² is the double integral of e^(−(x² + y²)). In polar form, I² = ∫₀^2π ∫₀^∞ r e^(−r²) dr dθ = 2π · ½ = π. So I = √π.</span></div>
@@ -124,14 +128,13 @@
     </div>
   </section>
 
-  <section class="place" id="explore" data-name="The tangent" data-at="69.6,25.5" data-narrow="68.6,10" data-thread="1,.68">
+  <section class="place" id="explore" data-name="The tangent" data-skim="<mark>Lessons you can move</mark>" data-at="69.6,25.5" data-narrow="68.6,10" data-thread="1,.68">
     <div class="frame f-text">
-      <h2>How does this work?</h2>
-      <p>In Practice, tap that and you get a lesson you can move. Here is a curve and its tangent. Pull the point.</p>
+      <h2><mark>Lessons you can move.</mark> Pull the point.</h2>
+      <p>In Practice, tap “How does this work?” and you get one like this.</p>
       <div class="ink" id="slope0" data-ink="words:where is the slope zero?" style="--w:780;--h:85"><span class="alt">Klera asks: where is the slope zero?</span></div>
       <div class="slope-row"><p class="slope" id="slope"></p>
       <div class="ink" id="yes" data-ink="words:yes!" data-rows="0" style="--w:120;--h:81"><span class="alt">Klera writes: yes</span></div></div>
-      <p class="quiet not-phone">Other lessons let you turn the unit circle until sine appears, or find out why √2 is no fraction.</p>
     </div>
     <div class="frame f-graph">
       <div id="graph" role="group" aria-label="The curve y = x³ − 3x + 1 with a tangent you can move">
@@ -141,17 +144,17 @@
     </div>
   </section>
 
-  <section class="place deep" id="closer" data-name="Closer" data-thread="1,.7">
+  <section class="place deep" id="closer" data-name="Closer" data-skim="Go close enough and <mark>the curve looks straight</mark>" data-thread="1,.7">
     <div class="frame">
-      <h2>Go close enough and the curve looks straight.</h2>
+      <h2>Go close enough and <mark>the curve looks straight.</mark></h2>
       <p>The slope you see from here is the derivative. <b id="deep-slope"></b></p>
     </div>
   </section>
 
-  <section class="place" id="prove" data-name="Learn a proof" data-at="77.2,58" data-narrow="76,45" data-thread="1,1">
+  <section class="place" id="prove" data-name="Learn a proof" data-skim="<mark>Learn a proof</mark> until you know it by heart" data-at="77.2,58" data-narrow="76,45" data-thread="1,1">
     <div class="frame f-text">
-      <h2>Prove it. Then prove it without looking.</h2>
-      <p>Tap Prove and Klera writes the proof. You read it, cover it, and write it back from memory.</p>
+      <h2>Prove it. Then prove it <mark>without looking.</mark></h2>
+      <p>Klera writes the proof. You cover it and write it back from memory.</p>
       <div class="ink not-phone" data-ink="words:from memory" style="--w:421;--h:81"><span class="alt">from memory</span></div>
       <div class="tools"><button type="button" id="cover-it" class="main">Cover it</button><button type="button" id="peek">Lift it by one line</button></div>
     </div>
@@ -161,10 +164,10 @@
     </div>
   </section>
 
-  <section class="place" id="practice" data-name="Practice" data-at="92.6,36" data-narrow="90.2,22" data-thread="2,.2">
+  <section class="place" id="practice" data-name="Practice" data-skim="Practice: <mark>over 3,100 original questions</mark>" data-at="92.6,36" data-narrow="90.2,22" data-thread="2,.2">
     <div class="frame f-text">
-      <h2>Practice is a path. Walk this one.</h2>
-      <p>Five small steps about infinity, a pin at the end.<span class="not-phone"> In the app there are over 3,100 original maths and physics questions, and every course is a path like this.</span></p>
+      <h2><mark>Practice is a path.</mark> Walk this one.</h2>
+      <p>Five small steps, a pin at the end.<span class="not-phone"> The app has over 3,100 original maths and physics questions.</span></p>
     </div>
     <div class="frame f-path" id="trail">
       <svg aria-hidden="true" preserveAspectRatio="none"><path class="under"/><path class="road"/><path class="walked"/></svg>
@@ -172,13 +175,12 @@
       <div class="pin" id="pin"><canvas id="pin-canvas" width="600" height="600"></canvas><img src="/assets/kit/pins/foil-infinity.webp" data-enamel="/assets/kit/pins/infinity.webp" alt="The pin for this path: a silver infinity sign on foil" width="560" height="560"></div>
     </div>
     <div class="frame f-step" id="step" aria-live="polite"><p class="step-q">1, 1/2, 1/4, 1/8. What comes next?</p><div class="tools"></div><p class="step-say quiet"></p></div>
-    <p class="frame quiet f-more">Stuck in Practice? Teach me writes the solution one line at a time and talks you through it.</p>
   </section>
 
-  <section class="place" id="marks" data-name="Every mark" data-at="110,20" data-narrow="108.2,8" data-thread="2,.5">
+  <section class="place" id="marks" data-name="Every mark" data-skim="See where <mark>each mark</mark> was won or lost" data-at="110,20" data-narrow="108.2,8" data-thread="2,.5">
     <div class="frame f-text">
-      <h2>See where each mark was won or lost.</h2>
-      <p>You write the working by hand. Klera compares each line with the mark scheme and shows where a mark was lost.</p>
+      <h2>See where <mark>each mark</mark> was won or lost.</h2>
+      <p>Klera compares every line you wrote with the mark scheme.</p>
       <p class="question">Find the stationary points of <span class="nw">y = x³ − 3x + 1.</span> <span>[5]</span></p>
       <div class="tools"><button type="button" id="mark-it" class="main">Mark this answer</button></div>
       <p class="says" id="mark-says" aria-live="polite">Klera can misread. Compare your work with the solution.</p>
@@ -190,14 +192,14 @@
     <figure class="frame photo not-phone f-photo"><div><div class="top-half"><img src="/assets/kit/screens/page-wrong.webp" alt="Klera marking an example answer in Practice, with one mistake in line 1" loading="lazy" width="1100" height="1575"></div></div><figcaption>From the app: an example with one slip. One of three marks.</figcaption></figure>
   </section>
 
-  <section class="place" id="exams" data-name="Exams" data-at="106.2,76.5" data-narrow="104.4,58" data-thread="2,1">
+  <section class="place" id="exams" data-name="Exams" data-skim="<mark>Timed papers</mark> and a plan up to the exam" data-at="106.2,76.5" data-narrow="104.4,58" data-thread="2,1">
     <div class="frame f-text">
-      <h2>Get ready for the exam.</h2>
+      <h2>Get <mark>ready for the exam.</mark></h2>
       <dl>
-        <div><dt>Timed papers</dt><dd>Sit a whole paper against the clock. Flag a question and come back to it.</dd></div>
-        <div><dt>Your own papers</dt><dd>Upload an exam paper as a PDF or photos and have your answers marked.</dd></div>
-        <div><dt>Study plan</dt><dd>Give Klera your exam dates. It plans what to do each day until then.</dd></div>
-        <div><dt>Daily streak</dt><dd>It counts the days in a row you worked. One problem is enough.</dd></div>
+        <div><dt>Timed papers</dt><dd>A whole paper, against the clock.</dd></div>
+        <div><dt>Your own papers</dt><dd>Upload a PDF or photos. Klera marks your answers.</dd></div>
+        <div><dt>Study plan</dt><dd>Give your exam dates. Klera plans each day.</dd></div>
+        <div><dt>Daily streak</dt><dd>The days in a row you worked. One problem is enough.</dd></div>
       </dl>
     </div>
     <figure class="frame photo f-a"><div><div class="crop-a"><img src="/assets/kit/screens/paper-running.webp" alt="A timed paper on iPad, with the clock at one hour and forty-nine minutes and numbered lines to write on" loading="lazy" width="1100" height="1575"></div></div><figcaption>A timed paper, one step per line</figcaption></figure>
@@ -205,11 +207,11 @@
     <p class="frame quiet f-law">School courses include IB and A Level. Practice questions are original. Klera is independent and is not endorsed by the International Baccalaureate or Cambridge International Education.</p>
   </section>
 
-  <section class="place" id="board" data-name="Your board" data-at="138.5,9" data-narrow="136.4,-3" data-thread="3,.4">
+  <section class="place" id="board" data-name="Your board" data-skim="Rough shapes <mark>come out neat</mark>" data-at="138.5,9" data-narrow="136.4,-3" data-thread="3,.4">
     <div class="frame f-text">
-      <h2>Room to spread out.</h2>
-      <p>Draw a rough circle or triangle and it comes out neat. For a straight line, hold the pen still at the end.</p>
-      <p class="not-phone">Put a photo of a problem on the board and work beside it. Add axes. Choose a solid, dashed or dotted pen.</p>
+      <h2>Draw it rough. It <mark>comes out neat.</mark></h2>
+      <p>Try a circle or a triangle. For a straight line, hold still at the end.</p>
+      <p class="not-phone">Photos of a problem and axes go on the board too.</p>
     </div>
     <div class="frame f-draw">
       <div id="pad" aria-label="A piece of the board to draw on with your finger, pencil or mouse" role="img"><svg></svg><p>Draw a circle here</p></div>
@@ -218,24 +220,20 @@
     <figure class="frame photo f-photo"><div><div class="crop"><img src="/assets/kit/screens/board-photo.webp" alt="A photo of a printed question about y = x³ − 6x² + 9x + 2, placed on the board" loading="lazy" width="1100" height="1575"></div></div><figcaption>A photo of a problem, on the board</figcaption></figure>
   </section>
 
-  <section class="place" id="rest" data-name="Languages" data-at="137.6,32.5" data-narrow="127,26" data-thread="3,1">
+  <section class="place" id="rest" data-name="Languages" data-skim="<mark>Nine languages</mark>, school to university" data-at="137.6,32.5" data-narrow="127,26" data-thread="3,1">
     <div class="frame f-text">
-      <h2>Nine languages. <span class="nw">School to</span> university.</h2>
-      <p>Klera speaks yours. Practice questions are in English. You can start without signing in, and it costs nothing.</p>
+      <h2><mark>Nine languages.</mark> <span class="nw">School to</span> university.</h2>
+      <p>Free, and you can start without signing in. Practice questions are in English.</p>
     </div>
     <ul class="frame tongues" aria-label="Show me how you think, in nine languages">
       <li lang="en">Show me how you think</li><li lang="de">Zeig mir, wie du denkst</li><li lang="es">Enséñame cómo piensas</li><li lang="fr">Montre-moi comment tu penses</li><li lang="it">Mostrami come pensi</li><li lang="nl">Laat zien hoe je denkt</li><li lang="pl">Pokaż mi, jak myślisz</li><li lang="ro">Arată-mi cum gândești</li><li lang="zh-Hans">让我看看你是怎么想的</li>
     </ul>
   </section>
 
-  <section class="place" id="dot" data-name="The last dot" data-thread="4,1">
-    <div class="frame"><h2>Look at the yellow line you followed.</h2><p>Keep going. Step back from the board.</p></div>
-  </section>
-
-  <section class="end" id="end" data-name="The whole board" data-thread="4,1">
+  <section class="end" id="end" data-name="The whole board" data-thread="4,1" data-skim="The yellow line was one word">
     <div class="end-text">
-      <h2>It was one word all along: why?</h2>
-      <p>Everything you passed is still there. Your own board starts empty. What will you ask first?</p>
+      <h2>The yellow line you followed was one word: why?</h2>
+      <p>Your own board starts empty. What will you ask first?</p>
       <div class="end-get"><a class="pill for-laptop" data-store="end" href="https://apps.apple.com/gb/app/id6826322672">Get Klera on the App Store</a><a class="pill for-ipad" data-store="end" href="https://apps.apple.com/gb/app/id6826322672">Get Klera</a><button class="pill for-phone if-share" type="button" data-get-send>Send to my iPad</button><a class="pill for-phone if-no-share" href="/go/">Send to my iPad</a>
         <p class="quiet"><span class="for-phone">Klera works on iPad. </span>Free, ages 13+.</p></div>
     </div>
@@ -246,6 +244,8 @@
     </footer>
   </section>
 </main>
+
+<p class="skim" id="skim" aria-hidden="true"><span></span></p>
 
 <aside class="map" id="map" aria-label="Map of the board">
   <canvas id="mini" aria-hidden="true"></canvas>
@@ -273,6 +273,6 @@
 
 <script src="/assets/kit/klera-engine.js" defer></script>
 <script src="/assets/kit/pin3d.js" defer></script>
-<script src="/assets/home/main.js" defer></script>
+<script src="/assets/home/main.js" defer onerror="document.documentElement.plain()"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-@font-face{font-family:Fraunces;src:url(/assets/kit/fonts/Fraunces144pt-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Fraunces;src:url(/assets/kit/fonts/fraunces-144-medium.woff2);font-weight:500;font-display:swap}
 @font-face{font-family:Instrument;src:url(/assets/kit/fonts/instrument-sans.woff2);font-weight:400 700;font-display:swap}
 :root{--paper:#FEFCF3;--ink:#171307;--soft:#5A523E;--line:#E4DCC4;--yellow:#E9B11E;--klera:#CC9400;--amber:#7A4E00;--red:#B3401A}
 *{box-sizing:border-box;margin:0}
@@ -37,7 +37,7 @@ html:not([data-share]) .if-share,[data-share] .if-no-share{display:none!importan
 html:not(.js){overflow-x:clip}
 html:not(.js) :is(main,#places){max-width:680px;margin:auto;padding:24px}
 html:not(.js) .place{padding:32px 0;border-top:1px solid var(--line)}
-html:not(.js) :is(#paper,.map,.tools,.race,#turns,.tabs,#open-places,.cue,.cover,.f-path,.f-step,.f-draw,#point,.slope,.bulb,.mark-bulb,.photo,#lasso,#dot,#closer,.clock){display:none}
+html:not(.js) :is(#paper,.map,.tools,.race,#turns,.tabs,#open-places,.cue,.cover,.f-path,.f-step,.f-draw,#point,.slope,.bulb,.mark-bulb,.photo,#lasso,#closer,.clock,.skim,.hurry){display:none}
 html:not(.js) :is(p,li,h2,dd,.ink){margin-bottom:12px}
 
 /* ---------- the board */
@@ -49,6 +49,8 @@ html:not(.js) :is(p,li,h2,dd,.ink){margin-bottom:12px}
 .js .bar :is(.mark,.plain){background:var(--paper);border-radius:22px}
 .js .mark{padding:0 14px 0 4px}
 .js .place{position:absolute;left:0;top:0;width:1200px;transform-origin:0 0;display:grid;gap:30px 80px;font-size:19px;pointer-events:none}
+.js.set :is(#stage,.bar){animation:appear .22s}
+@keyframes appear{from{opacity:0}}
 .js .place.moving{will-change:transform}
 .js .place :is(p,h1,h2,a,button,img,dl,ul,.words,#graph,.work,#gauss,#pad,figcaption){pointer-events:auto}
 .js .frame{position:relative}
@@ -83,11 +85,18 @@ html:not(.js) :is(p,li,h2,dd,.ink){margin-bottom:12px}
 .words .ink:nth-child(3){left:330px;top:200px}
 .words .ink:nth-child(4){left:584px;top:200px}
 .words .bulb{position:absolute;left:74px;top:204px;width:170px;height:170px;margin:0}
-.hero-text>p{max-width:33em;margin-top:16px}
+.hero-text>p{max-width:33em;margin-top:16px;text-wrap:balance}
 .hero-get{display:grid;gap:10px;justify-items:start;margin:0!important}
 .qr{display:flex;align-items:center;gap:14px;font-size:15px;color:var(--soft);line-height:1.35}
 .qr :is(img,svg){width:100px;height:100px}
 .qr figcaption{max-width:9em}
+.hurry{display:inline-flex;align-items:center;min-height:44px;font-size:17px;font-weight:600;color:var(--amber)}
+/* the words that say it, for a reader who only skims */
+mark{color:inherit;background:linear-gradient(#0000 56%,#F8D978 56% 94%,#0000 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .06em;margin:0 -.06em}
+/* going through quickly: the words hold still while the board moves */
+.skim{position:fixed;z-index:8;left:max(26px,env(safe-area-inset-left));bottom:26px;max-width:min(62vw,820px);font:500 40px/1.12 Fraunces,Georgia,serif;letter-spacing:-.012em;pointer-events:none;opacity:0;translate:0 10px;transition:opacity .18s,translate .18s}
+.skim.on{opacity:1;translate:0 0}
+.skim span{display:block;text-wrap:balance;padding:14px 22px 16px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
 .cue{grid-column:1/-1;display:flex;gap:12px;align-items:center;color:var(--soft);font-size:16px;margin:0!important}
 .cue span{width:64px;height:2px;background:repeating-linear-gradient(90deg,var(--klera) 0 2px,#0000 2px 10px)}
 
@@ -233,9 +242,6 @@ html:not(.js) :is(p,li,h2,dd,.ink){margin-bottom:12px}
 .tongues :nth-child(4){margin-left:120px}.tongues :nth-child(5){font-size:46px}.tongues :nth-child(6){margin-left:260px;font-size:38px;color:var(--amber)}
 .tongues :nth-child(7){margin-left:50px;font-size:62px}.tongues :nth-child(8){margin-left:190px;font-size:40px}.tongues :nth-child(9){font-size:50px;color:var(--amber)}
 
-.js #dot{width:900px;display:block;text-align:center}
-.js #dot h2{font-size:78px}
-#dot p{font-size:28px;font-weight:600}
 
 /* the end */
 .js .end{position:absolute;inset:0;height:100svh;opacity:0;visibility:hidden}
@@ -287,12 +293,12 @@ dialog::backdrop{background:none}
 
 /* ---------- held upright: each place is one column, one stop */
 .narrow .bar{background:var(--paper);border-bottom:1px solid var(--line);padding-top:6px;padding-bottom:6px;pointer-events:auto}
-.narrow .place:not(.deep,#dot){display:flex;flex-direction:column;gap:20px}
+.narrow .place:not(.deep,#none){display:flex;flex-direction:column;gap:20px}
 .narrow .place :is(.f-text,.f-turn,.f-hero,#turns,.f-note){display:contents}
 .narrow .place .frame>*,.narrow #turns>*{margin-top:0}
 .narrow .place .f-work{flex:none}
 .narrow .cue{display:none}
-.narrow .place:not(.deep,#dot){align-items:stretch}
+.narrow .place:not(.deep,#none){align-items:stretch}
 .narrow .place>.frame{order:2}
 .narrow .place>.f-step{order:3}
 .narrow :is(.pill,.place .tools button){align-self:start}
@@ -321,7 +327,7 @@ dialog::backdrop{background:none}
 .phone .bar .pill{padding:0 15px;font-size:15px}
 .phone .not-phone{display:none!important}
 .phone .place{width:430px;font-size:20px}
-.phone .place:not(.deep,#dot){gap:14px}
+.phone .place:not(.deep,#none){gap:14px}
 .phone .place :is(h1,h2){font-size:39px}
 .phone .place .quiet{font-size:17px}
 .phone .note{min-height:4.7em;font-size:19px}
@@ -358,6 +364,7 @@ dialog::backdrop{background:none}
 .phone .slope-row{min-height:60px}.phone #yes{--s:.7}
 .phone #prove .f-proof{--mw:430;--mh:330}
 .phone .cover{left:-16px;right:-16px}
+.phone .cover button{visibility:hidden}   /* a thumb that scrolls would land on it; the two buttons move the sheet */
 .phone .f-path{height:270px;margin:0 6px}
 .phone #practice .f-text p{display:none}
 .phone .stones button{width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:25px;font-size:22px}
@@ -380,8 +387,6 @@ dialog::backdrop{background:none}
 .phone .tongues{gap:7px;font-size:33px}
 .phone .tongues li:nth-child(n){margin-left:0;font-size:32px}
 .phone .tongues li:nth-child(even){margin-left:30px}.phone .tongues li:nth-child(3n+1){font-size:35px}.phone .tongues li:nth-child(4){margin-left:12px;font-size:31px}
-.phone #dot{width:520px}
-.phone #dot h2{font-size:56px}
 .narrow .end-text{left:20px;right:20px;width:auto;bottom:172px}
 .phone .end h2{font-size:36px}
 .phone .end-text p{font-size:17px}
@@ -398,7 +403,7 @@ dialog::backdrop{background:none}
 
 /* an iPad held upright */
 .tall .place{width:760px;font-size:21px}
-.tall .place:not(.deep,#dot){gap:24px}
+.tall .place:not(.deep,#none){gap:24px}
 .tall .place :is(h1,h2){font-size:58px}
 .tall .words{width:760px;--s:2.08;height:560px}
 .tall .words .ink:nth-child(1){left:0;top:0}
@@ -445,3 +450,8 @@ dialog::backdrop{background:none}
 .short .end footer p:first-child{display:none}
 .short .end footer{bottom:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01ms!important}.clock.run i{animation:none}}
+
+.narrow .skim{left:12px;right:12px;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 64px);max-width:none;font-size:34px;text-align:center}
+.phone .skim{font-size:26px}
+.short .skim{font-size:22px;bottom:12px}
+@media (prefers-reduced-motion:reduce){.skim{display:none}.js.set :is(#stage,.bar){animation:none}}

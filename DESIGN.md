@@ -5,7 +5,13 @@
 >
 > - The home page is one board. Scrolling moves a camera along a yellow line that turns out to be the word "why?".
 >   One swipe never goes further than the next place (`assets/home/main.js`, "getting about"); the page itself
->   scrolls natively and is never stopped.
+>   scrolls natively and is never stopped. A swipe that ends halfway glides on to the next place.
+> - For people who skim: a heading and at most a line or two per place, with the words that matter marked (`<mark>`).
+>   Going through quickly, one line per place (`data-skim`) stands still at the bottom. "In a hurry?" opens the list.
+> - Nothing shows before it is in its place (`.set` on `<html>`). If the script fails, the plain words show instead.
+> - Speed: the formulas in the background cost the most, so there are few, and fewer still on a device that drops
+>   frames (`pace` in main.js). Tried and slower or no better: a repeated tile for the dots, ready-made pictures of
+>   the ink, fewer points per stroke, a smaller canvas by itself.
 > - Each place teaches one thing and lets the visitor do it. Its ink comes from the app (`assets/kit/ink`);
 >   handwriting is never drawn in code. Amber ink is Klera's; black ink is the problem or the working.
 > - The page says what is a demonstration. No invented numbers. Where IB or A Level is named, the page says that

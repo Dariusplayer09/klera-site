@@ -15,7 +15,7 @@ paths and the waitlist fetch will not behave the way they do in production.
 
 ## Layout
 
-    index.html              the home page: one endless board, fifteen places along a yellow line
+    index.html              the home page: one endless board, fourteen places along a yellow line
     assets/home/            its script and its styles; every place is a <section class="place"> in index.html
     about/ join/ support/ privacy/   the other pages; assets/pages/ holds their styles and scripts
     go/                     every klera.tech/go/<name> link (vercel.json rewrite)
