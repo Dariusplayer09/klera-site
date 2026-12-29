@@ -1,5 +1,26 @@
 # Klera site design system
 
+> **The site since 2026-12-29: one endless board.** Everything below the line "The site before" is history,
+> except its rules on never faking the product and on numbers, which still hold.
+>
+> - The home page is one board. Scrolling moves a camera along a yellow line that turns out to be the word "why?".
+>   One swipe never goes further than the next place (`assets/home/main.js`, "getting about"); the page itself
+>   scrolls natively and is never stopped.
+> - Each place teaches one thing and lets the visitor do it. Its ink comes from the app (`assets/kit/ink`);
+>   handwriting is never drawn in code. Amber ink is Klera's; black ink is the problem or the working.
+> - The page says what is a demonstration. No invented numbers. Where IB or A Level is named, the page says that
+>   practice questions are original and that Klera is independent and not endorsed.
+> - The limits of an integral stand under and over its sign, as in the app.
+> - Paper `#FEFCF3`, ink `#171307`, Klera's ink `#CC9400`, her yellow `#E9B11E`, amber text `#7A4E00`. Fraunces for headings,
+>   Instrument Sans for text. No cards in rows, no gradients, no dark version.
+> - A phone offers "Send to my iPad", an iPad "Get Klera", a laptop the App Store and a QR code (`assets/get.js`).
+> - Check at 1440x900, 1180x820, 834x1194, 390x844 and 375x667, with reduced motion too.
+> - The infinity pin is our own drawing. The app's other pins use Apple's SF Symbols, which stay out of the site.
+
+---
+
+# The site before
+
 > **2026-11-09: student landing redesign (supersedes the Structure, Visual source and type
 > sections below where they conflict).** App is live (App Store id6826322672, Europe only, free,
 > iPadOS 26+, ages 13+), so the site is now a plain student landing page in the layout language
@@ -26,7 +47,7 @@
 >   not-endorsed line wherever IB or A Level appears; don't list subjects there yet. No eyebrows above
 >   headings. The one number on the page is from a cited study and says it didn't test Klera.
 >   App Store links must keep a country (`/gb/`, swapped by site.js): without one Apple sends
->   everybody to the US store, where Klera isn't listed.
+>   everybody to the US store. (Klera is in the US store too since December 2026; `STORES` in site.js is the list.)
 > - **2026-12-17, home layout (`.home` in site.css):** settled between two versions Filip tried: 1120 px and
 >   all centred felt clustered, 1680 px with 100 px type felt pushy. Now 1240 px, section headings centred
 >   and at most 52 px (72 in the hero), headline beside the iPad. Two scroll moments only: the dark tutor

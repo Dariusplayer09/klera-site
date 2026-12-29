@@ -1,5 +1,7 @@
 # Media slots
 
+> For the site before 2026-12-29. The new pages have no slots.
+
 Product media lives in `assets/klera-assets/` (from the October 2026 asset pack, file names
 unchanged): `mockups/` are iPad-framed on a transparent canvas (class `.mock`, never crop,
 round or shadow them again), `screens/` are bare captures (`.shot`), `photos/` is the one real

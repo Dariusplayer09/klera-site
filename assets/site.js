@@ -5,12 +5,14 @@
   const doc = document;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* App Store links: Klera is only listed in European storefronts, and a region-less link sends
-     everyone to the US store. Use the visitor's own store when their browser region is one we
-     know Klera is in; otherwise keep the built-in UK link. */
-  const EU = "at be bg ch cy cz de dk ee es fi fr gb gr hr hu ie is it li lt lu lv mt nl no pl pt ro se si sk".split(" ");
+  /* App Store links: a link without a country sends everyone to the US store, so each visitor gets the store of their
+     browser's region if Klera is in it; everybody else keeps the built-in UK link. Checked against Apple's lookup
+     (itunes.apple.com/lookup?id=6826322672&country=in) on 2026-12-29: not in India, Brazil, Mexico, the Emirates, South
+     Africa or Israel, among others. */
+  const STORES = ("al at au ba be bg bn by ca ch cn cy cz de dk ee es fi fr gb gr hk hr hu id ie is it jp kr kz lk lt lu lv " +
+    "md me mk mt my nl no nz ph pk pl pt ro rs ru se sg si sk th tr tw ua us vn").split(" ");
   const region = (navigator.languages || [navigator.language || ""])
-    .map((l) => (l.split("-")[1] || "").toLowerCase()).find((r) => EU.includes(r));
+    .map((l) => (l.split("-").slice(1).pop() || "").toLowerCase()).find((r) => STORES.includes(r));
   if (region) {
     doc.querySelectorAll("[data-store]").forEach((a) => {
       a.href = a.href.replace(/apps\.apple\.com\/[a-z]{2}\//, `apps.apple.com/${region}/`);
@@ -135,9 +137,10 @@
 
 /* Visit counting: PostHog web analytics in the same EU project as the app. Cookieless mode:
    nothing is stored on the visitor's device (no cookies, no localStorage, no banner needed);
-   PostHog's server counts unique visitors from a daily-rotating hash instead. */
+   PostHog's server counts unique visitors from a daily-rotating hash instead.
+   Only on klera.tech: a preview on somebody's own machine is not a visit. */
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-posthog.init("phc_uv8cdYKR6kgUdsfa6PLBaxXtF83TcA2MPgnYj8TSNaYY", {
+if (location.hostname === "klera.tech") posthog.init("phc_uv8cdYKR6kgUdsfa6PLBaxXtF83TcA2MPgnYj8TSNaYY", {
   api_host: "https://eu.i.posthog.com",
   cookieless_mode: "always",
   person_profiles: "never",

@@ -1,78 +1,126 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Klera privacy policy</title>
 <meta name="description" content="What Klera collects, why, and your choices.">
-<meta name="theme-color" content="#FAF7F0">
-<meta name="apple-itunes-app" content="app-id=6826322672">
+<meta name="theme-color" content="#FEFCF3">
+<!-- Still the 1.0 picture: swap for the new share image. -->
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="/assets/kit/fonts/Fraunces144pt-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/assets/kit/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/pages/pages.css">
+<style>
+  .top{padding-top:clamp(28px,5vw,60px)}
+  .top h1{position:relative;width:max-content;isolation:isolate}
+  .top .sign{left:50%;top:54%;width:134%;translate:-50% -50%}      /* in brackets, as something kept to yourself */
+  .read{display:grid;grid-template-columns:270px minmax(0,42rem);gap:0 clamp(40px,7vw,104px);margin-top:clamp(28px,4vw,52px);align-items:start}
+  .read>nav{position:sticky;top:76px;max-height:calc(100vh - 88px);overflow:auto;overscroll-behavior:contain}
+  .jump summary{font-weight:600;list-style:none;min-height:44px;display:flex;align-items:center}
+  .jump summary::-webkit-details-marker{display:none}
+  .jump ul{list-style:none;padding:0}
+  .jump a{display:flex;align-items:center;min-height:38px;padding:4px 12px 4px 14px;border-left:3px solid var(--line);font-size:16px;line-height:1.25;color:var(--soft);text-decoration:none}
+  .jump a:hover{color:var(--ink);border-color:#CDBB86}
+  .jump a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--yellow)}
+
+  /* long text wants plain paper: no dots behind it */
+  .policy{width:auto;margin:0;background:var(--paper);box-shadow:0 0 0 22px var(--paper);line-height:1.6}
+  .policy>*+*{margin-top:16px}
+  .policy h2{margin-top:56px;font-size:1.9rem}
+  .policy h2+*{margin-top:14px}
+  .policy h3{margin-top:32px;font:600 1.12rem/1.35 Instrument,sans-serif;letter-spacing:0}
+  .policy h3+*{margin-top:8px}
+  .policy ul{padding-left:1.15em}
+  .policy li+li,.policy li ul{margin-top:9px}
+  .policy li::marker{color:var(--klera)}
+  .policy a{font-weight:600}
+  @media (pointer:coarse),(max-width:1000px){.jump a{min-height:44px}}
+  @media (min-width:1001px){.jump summary{pointer-events:none}}
+  @media (max-width:1000px){
+    .top{padding-bottom:26px}
+    .read{grid-template-columns:1fr;gap:26px}
+    .read>nav{position:static;max-height:none;overflow:visible}
+    .jump{border:2px dashed #D9C88F;border-radius:4px;background:var(--paper)}
+    .jump summary{min-height:54px;padding:0 18px;justify-content:space-between;cursor:pointer}
+    .jump summary::after{content:"";width:15px;height:15px;background:linear-gradient(var(--amber) 0 0) 50%/15px 2px no-repeat,linear-gradient(var(--amber) 0 0) 50%/2px 15px no-repeat}
+    .jump[open] summary::after{background-size:15px 2px,0 0}
+    .jump ul{padding:0 18px 14px;columns:2;column-gap:24px}
+    .jump li{break-inside:avoid}
+  }
+  @media (max-width:640px){
+    .jump ul{columns:1}
+    .policy{line-height:1.55}
+    .policy h2{margin-top:46px}
+  }
+</style>
+<script>document.documentElement.classList.add("js")</script>
+<script src="/assets/get.js"></script>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/kit/ink.js" defer></script>
+<script src="/assets/pages/pages.js" defer></script>
+<script>/* the old copy on GitHub Pages: on to the real address */if (location.hostname.endsWith("github.io")) location.replace("https://klera.tech" + location.pathname.replace(/^\/klera-site/, "") + location.search + location.hash);</script>
 <link rel="canonical" href="https://klera.tech/privacy/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://klera.tech/privacy/">
 <meta property="og:title" content="Klera privacy policy">
 <meta property="og:description" content="What Klera collects, why, and your choices.">
-<meta property="og:image" content="https://klera.tech/assets/app/board1.jpg">
+<meta property="og:image" content="https://klera.tech/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css">
-<script>document.documentElement.classList.add("js");</script>
-<script src="../assets/site.js" defer></script>
-
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6826322672">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4M12 2.5a6.8 6.8 0 0 0-4 12.3c.6.5 1 1.2 1 2v.7h6v-.7c0-.8.4-1.5 1-2a6.8 6.8 0 0 0-4-12.3z"/></symbol>
-  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
-  <symbol id="i-step" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
-  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h8l-1 8 9-12h-8z"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 6-6"/></symbol>
-  <symbol id="i-exam" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 15l2 2 4-4"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-  <symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 4H6l6 8-6 8h12"/></symbol>
-  <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.4"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></symbol>
-  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m3 21 1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L7 19.5zM14.5 6l3 3"/></symbol>
-  <symbol id="i-voice" viewBox="0 0 24 24"><path d="M3 12h1M7 8v8M11 5v14M15 8v8M19 10.5v3"/></symbol>
-  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
-  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.7 19.5c-.8 1.2-1.7 2.4-3 2.5-1.4 0-1.8-.8-3.3-.8-1.5 0-2 .8-3.3.8-1.3.1-2.3-1.3-3.1-2.5-1.7-2.5-3-7-1.3-10.1.9-1.5 2.4-2.5 4.1-2.5 1.3 0 2.5.9 3.3.9.8 0 2.3-1.1 3.8-.9.7 0 2.5.3 3.6 2-.1.1-2.2 1.3-2.1 3.8 0 3 2.6 4 2.7 4 0 .1-.4 1.4-1.4 2.8zM13 3.5c.7-.8 1.9-1.5 2.9-1.5.1 1.2-.3 2.4-1 3.2-.7.8-1.8 1.5-3 1.4-.1-1.1.4-2.3 1.1-3.1z"/></symbol>
-</svg>
+<a class="skip" href="#main">Skip to the page</a>
 
-<a class="skip" href="#main">Skip to content</a>
-<header class="nav" data-nav>
-  <div class="wrap nav-inner">
-    <a class="brand" href=".././" translate="no"><img src="../assets/klera-logo-full.png" alt="Klera" width="1864" height="330"></a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href=".././#features">Features</a>
-      <a href=".././#practice">Practice</a>
-      <a href=".././#faq">FAQ</a>
-      <a href="../about/">About</a>
-      <a href="../join/">Work with us</a>
-    </nav>
-    <a class="nav-cta" href="https://apps.apple.com/gb/app/kleraai/id6826322672" data-store="nav">Download</a>
-  </div>
+<header class="bar">
+  <a class="mark" href="/" aria-label="Klera, home"><img src="/assets/pages/mark.svg" alt="" width="36" height="36"><span>Klera</span></a>
+  <nav aria-label="Pages">
+    <a href="/about/">About</a><a href="/support/">Support</a><a href="/join/">Join us</a>
+    <a class="pill small for-laptop" data-store="nav" href="https://apps.apple.com/gb/app/id6826322672">Get Klera for iPad</a><a class="pill small for-ipad" data-store="nav" href="https://apps.apple.com/gb/app/id6826322672">Get Klera</a><button class="pill small for-phone if-share" type="button" data-get-send>Send to my iPad</button><a class="pill small for-phone if-no-share" href="/go/">Send to my iPad</a>
+  </nav>
 </header>
 
-
 <main id="main">
-  <section class="page-hero wrap" aria-labelledby="hero-title" style="text-align:left;max-width:760px">
-    <span class="eyebrow">Legal</span>
-    <h1 id="hero-title" style="margin-inline:0">Privacy policy</h1>
-  </section>
+  <header class="top wrap">
+    <h1>Privacy policy<span class="sign" data-ink="quadratic" data-pick="14,20"></span></h1>
+  </header>
+
+  <div class="read wrap">
+    <nav aria-label="Sections of this policy">
+      <details class="jump" id="jump" open>
+        <summary>Jump to a section</summary>
+        <ul>
+          <li><a href="#who-this-is-for">Who this is for</a></li>
+          <li><a href="#what-klera-keeps-about-you">What Klera keeps about you</a></li>
+          <li><a href="#what-is-sent-to-the-ai">What is sent to the AI</a></li>
+          <li><a href="#notifications">Notifications</a></li>
+          <li><a href="#your-calendar">Your calendar</a></li>
+          <li><a href="#what-the-app-sends-to-run-and">What the app sends to run and improve itself</a></li>
+          <li><a href="#problem-reports-and-ratings">Problem reports and ratings</a></li>
+          <li><a href="#how-we-use-it">How we use it</a></li>
+          <li><a href="#who-processes-it">Who processes it</a></li>
+          <li><a href="#your-data-is-yours">Your data is yours</a></li>
+          <li><a href="#data-security">Data security</a></li>
+          <li><a href="#how-long-we-keep-it">How long we keep it</a></li>
+          <li><a href="#newsletter-and-early-access-list">Newsletter and early-access list</a></li>
+          <li><a href="#website-visits">Website visits</a></li>
+          <li><a href="#children-schools">Children &amp; schools</a></li>
+          <li><a href="#changes">Changes</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </details>
+    </nav>
+  <!-- The text is the app repo's legal/PRIVACY_POLICY.md, word for word. Only the headings' ids are added, for the list. -->
   <article class="wrap policy">
 <p><em>Last updated: 2026-12-28. This describes Klera 1.2 and later.</em></p>
 <p>Klera AI ("Klera", "we", "the app") is an AI whiteboard tutor for iPad. It reads what you write by hand and helps you with it. This policy says what is kept about you, why, where, for how long, and how to get it out or delete it.</p>
 <p><strong>In short</strong></p>
 <ul><li>Klera keeps notes on your work, so that it can help you better. They are on your iPad and, if you sign in, part of them is in your account too.</li><li>To help you, Klera sends pictures of your work and some facts about how it is going to OpenAI. The words Klera speaks go to ElevenLabs. Nothing is sent to either until you allow it.</li><li>We do not sell your personal data, and we do not use it for advertising.</li><li>You can export or delete your learning data in Settings, with or without an account.</li></ul>
-<h2>Who this is for</h2>
+<h2 id="who-this-is-for">Who this is for</h2>
 <p>Klera is for students <strong>aged 13 and over</strong>. It is <strong>not</strong> directed to children under 13, and we do not knowingly collect personal information from children under 13. If you believe a child under 13 has given us data, contact us and we will delete it. If you live in a country where the age of digital consent is higher than your age (up to 16 in parts of the EU), please use Klera with a parent or guardian's permission.</p>
-<h2>What Klera keeps about you</h2>
+<h2 id="what-klera-keeps-about-you">What Klera keeps about you</h2>
 <h3>Your account (only if you sign in)</h3>
 <p>When you sign in with Google or Apple, we receive your name, your email address and a user identifier, if Google or Apple passes them on. We use them to know that the account is yours and to keep it safe. You don't need an account to use Klera.</p>
 <h3>Your username, name and level</h3>
@@ -88,7 +136,7 @@
 <ul><li>Your <strong>whiteboards</strong>, with their names, folders, flags and notes, and for each problem on them whether it was right and whether you had help.</li><li><strong>Photos you put on a board.</strong> You choose them in Apple's photo picker, paste them or drag them in. Klera sees only those and doesn't ask for access to your photo library. It saves its own copy without the hidden details of the original, such as where the photo was taken.</li><li><strong>Exam papers</strong> you upload as a PDF or as photos, with your answers and results.</li></ul>
 <p>Your <strong>chat</strong> with Klera is not saved. It is gone when you leave the board.</p>
 <p>If you back up your iPad, for example with iCloud, what is on it can be in that backup. Apple's terms cover the backup; we can't see it.</p>
-<h2>What is sent to the AI</h2>
+<h2 id="what-is-sent-to-the-ai">What is sent to the AI</h2>
 <p><strong>Your permission comes first.</strong> Before Klera sends anything to OpenAI or ElevenLabs for the first time, the app asks you, and says what is sent and to whom. If you choose <em>Not now</em>, nothing is sent and the AI features stay off. You can change this any time in Settings → Privacy → <em>AI tutoring</em>.</p>
 <p>Klera never adds your name, username or email to what it sends. But the AI sees what is in the picture: if you write your name on the board, or there is a person in a photo, that is sent too. Please put only schoolwork on a board.</p>
 <p><strong>When you ask for help on a board</strong>, OpenAI gets:</p>
@@ -104,81 +152,72 @@
 <p><strong>Your own voice.</strong> When you talk to Klera, Apple's speech recognition turns it into text, on the iPad whenever it supports that for your language and otherwise at Apple. Klera doesn't keep the recording. The text is sent to OpenAI.</p>
 <p>To see what kind of problem you wrote, Klera also reads your handwriting on the iPad itself, with Apple's Vision framework. That reading stays on the iPad.</p>
 <p>AI can be wrong. Please check what matters.</p>
-<h2>Notifications</h2>
+<h2 id="notifications">Notifications</h2>
 <p>They are made on your iPad, and no server is involved. The iPad asks you once whether Klera may send them.</p>
 <ul><li><strong>Streak reminder</strong>: on by default. On an evening when your streak would end, you get one notification at about 7 pm. Switch it off in Settings → <em>Streak reminder</em>.</li><li><strong>Study days</strong>: off unless you turn them on in your exam plan.</li></ul>
-<h2>Your calendar</h2>
+<h2 id="your-calendar">Your calendar</h2>
 <p>Only if you allow it, Klera reads the events ahead in your calendar, on your iPad, to find your tests. It keeps the ones you pick, changes nothing in your calendar, and sends none of it to us. You can also give Klera a calendar file or a calendar link from your school. A link is opened straight from your iPad, so the school's server sees your IP address, as it does when you open a web page. We don't receive the link and the app doesn't keep it. If you add study times to your calendar, Apple's own form opens and nothing is added until you confirm.</p>
-<h2>What the app sends to run and improve itself</h2>
+<h2 id="what-the-app-sends-to-run-and">What the app sends to run and improve itself</h2>
 <ul><li><strong>Settings file.</strong> When you open Klera, it reads a small settings file from Supabase, so that we can switch off a feature that is broken. The request says nothing about you, but like any request on the internet it shows Supabase your IP address.</li><li><strong>Abuse prevention.</strong> When the app asks Klera's server for AI help, the server sees your IP address and a random installation identifier (different from the analytics one) and keeps them for up to <strong>48 hours</strong> to enforce fair-use limits. If you are signed in, it counts your requests under your account's identifier instead, for the same time. It does not keep what you asked. While you write, the app also sends the server an empty request now and then, so that help comes faster.</li><li><strong>Anonymous usage analytics.</strong> The app sends anonymous feature-usage events (for example "a hint was requested", how long the app was open, how much AI processing a session used) that help us improve Klera. They say which screens and buttons were used and for how long, which setting was changed, what failed, whether you took an offer such as a similar problem, that a photo was added or a chat message sent (never what was in it), and whether a problem on a board ended with help, without help or unfinished. To make Klera point at the right place on the board, some events carry sizes and counts, such as how many lines are on the board, how large the writing is and the zoom.<ul><li>Each event also carries the app and iPadOS version and the country of your App Store account (country only, never your precise location or IP address), and your level, for example "university, 2nd year, engineering".</li><li>When you first set up the app, it sends the study level and favourite subjects you chose, and, once, where you heard about Klera if you answer that question.</li><li>The events use a random installation identifier, are <strong>never linked to your account, name, or email</strong>, and never include your handwriting, problem content, answers, marks or school.</li><li>You can turn this off any time in Settings → Privacy → <em>Share anonymous usage analytics</em>. Deleting your learning data also resets the identifier and stops collection.</li></ul></li><li><strong>Diagnostics.</strong> Crash and performance diagnostics from Apple's MetricKit are stored on your iPad and never sent to us.</li></ul>
 <p>We do <strong>not</strong> use advertising SDKs and we do <strong>not</strong> track you across other apps or websites.</p>
-<h2>Problem reports and ratings</h2>
+<h2 id="problem-reports-and-ratings">Problem reports and ratings</h2>
 <p>These are sent only when you choose to: with a thumb under an answer, or with the bug button or <em>Report a problem</em> in Settings. A thumbs-up sends just that it was good. A thumbs-down or a problem report sends what you pick, type or say, the answer you rated, and, if you leave it switched on, a screenshot with the spot you circled. You see the screenshot before sending and can leave it out. A photo on your board can be in it. If you record a voice note, Apple's speech recognition turns it into text (on the iPad whenever it supports that) and only the text is sent; the recording itself is not kept or sent.</p>
 <p>Each report also carries the app and iPadOS version and the names of the last few things you did in the app (for example "asked for a hint"), never their content. Reports use a random identifier made for that report alone: they are <strong>not linked to your account, name, email, or the analytics identifier</strong>. Please don't type personal details into a report.</p>
-<h2>How we use it</h2>
+<h2 id="how-we-use-it">How we use it</h2>
 <p>To teach you and fit the teaching to you, to keep your notes the same on your iPads when you sign in, to keep your account secure, and to find and fix what doesn't work. <strong>We do not sell your personal data and we do not use it for advertising.</strong></p>
-<h2>Who processes it (service providers)</h2>
+<h2 id="who-processes-it">Who processes it (service providers)</h2>
 <p>We use these companies to run the service:</p>
 <ul><li><strong>OpenAI</strong> writes the hints, checks, solutions, marks, chat answers and study plans, from what is listed under "What is sent to the AI".</li><li><strong>ElevenLabs</strong> turns Klera's words into speech.</li><li><strong>Supabase</strong> handles sign-in, holds your account and its notes in encrypted storage, runs Klera's server and hosts the settings file.</li><li><strong>Google / Apple</strong> confirm who you are when you sign in.</li><li><strong>Apple</strong> also does speech recognition, when your iPad can't do it itself for your language.</li><li><strong>PostHog (EU-hosted)</strong> receives the anonymous usage analytics and the reports you choose to send. It never receives your identity.</li><li><strong>Anthropic (Claude)</strong> reads problem reports to sort out real problems from noise and to suggest fixes to us. It receives the report, including the screenshot if you included one.</li><li><strong>GitHub</strong> runs the sorting of problem reports and keeps our private, internal list of reported problems: a summary of each report and your note, with email addresses and phone numbers removed. A screenshot is only used while a report is being processed and is never stored there.</li></ul>
 <p>Data is sent over encrypted (HTTPS) connections. Requests to OpenAI and ElevenLabs go through Klera's own server, which holds the keys; the app never contacts them directly.</p>
-<h2>Your data is yours</h2>
+<h2 id="your-data-is-yours">Your data is yours</h2>
 <ul><li><strong>Export.</strong> Settings → Privacy → <em>Export my learning data</em> makes one JSON file with the notes on how your work is going, your practice and exam answers, marks, sheets, exam dates, the last study plan, the days you worked and your username. These are not in it: your boards, their photos and your handwriting (you can share a board as a PDF), a report that is still waiting to be sent, and the date Klera last asked how sure you were of an answer. It works without an account.</li><li><strong>Delete your learning data.</strong> Settings → Privacy → <em>Delete my learning data</em> permanently removes those notes from this iPad and from your account. From this iPad it also removes your practice answers, marks, handwriting on practice questions, sheets, exam dates, study plan and the days you worked. Your account, boards, exams, name, username, level and courses stay. It works without an account.</li><li><strong>Delete your account.</strong> Settings → Account → <em>Delete account</em> permanently deletes your account and everything stored under it. From this iPad it also removes your learning data, exam answers and results, name, username, level and courses. If your account was used with classes in an earlier version, those are deleted too. If you signed in with Apple, we also revoke Klera's access to your Apple ID. This cannot be undone.</li><li><strong>Your boards</strong> are not uploaded to our server, so neither button deletes them. They stay on the iPad until you delete them or the app.</li><li><strong>Take back your permission.</strong> Settings → Privacy → <em>AI tutoring</em> and <em>Share anonymous usage analytics</em>.</li><li><strong>Questions and other rights.</strong> Write to us (below). Depending on where you live, you may have more rights under your local data-protection law, such as the GDPR.</li></ul>
-<h2>Data security</h2>
+<h2 id="data-security">Data security</h2>
 <p>Access tokens are stored in the device Keychain. The notes in your account are protected by row-level security, so only your signed-in account can read or write them. Data in transit is encrypted.</p>
-<h2>How long we keep it</h2>
+<h2 id="how-long-we-keep-it">How long we keep it</h2>
 <ul><li><strong>In your account</strong>: while your account is there, or until you delete the notes. There are also limits. If you haven't used your account for <strong>12 months</strong>, the details of single problems and any pencil data are removed; your topics are kept, so that Klera still knows you if you come back. Records of study sessions are removed after <strong>12 months</strong>. Notes that haven't changed for <strong>24 months</strong> are deleted in full.</li><li><strong>On your iPad</strong>: until you delete it or the app. In its notes Klera keeps the details of the last 40 problems at most, how the last 100 ended, and what you did on each of the last 7 days. The days of your streak and your practice answers have no time limit.</li><li><strong>A deleted board</strong> stays in Recently deleted on your iPad for at least 30 days, so that you can put it back, unless you delete it there first.</li><li><strong>Problem reports</strong>: up to <strong>12 months</strong>, then deleted. A report waiting to be sent while you're offline stays on the iPad until it goes (the app keeps at most the 8 newest).</li></ul>
-<h2>Newsletter and early-access list (website)</h2>
+<h2 id="newsletter-and-early-access-list">Newsletter and early-access list (website)</h2>
 <p>If you subscribe to the newsletter on our website, we store your email, the role you picked (student, parent, teacher or other), your consent and the date. We use it only to send you the Klera newsletter. Every email has an unsubscribe link, and you need to be 16 or older, or have a parent's permission, to subscribe.</p>
 <p>Before the app launched, the same list collected early-access sign-ups: your email, and optionally your name, role, university or school, device, what you study and an Apple ID email for TestFlight, plus a parent or guardian email for under-18s. We keep those entries to honour the free year of Premium promised to testers, and we only email them about Klera.</p>
 <p>Both are stored with <strong>Supabase</strong> and are not readable from the website. They are never sold or shared for marketing. To be removed, unsubscribe from any email or write to <a href="mailto:filip@klera.tech">filip@klera.tech</a> and we will delete your entry.</p>
-<h2>Website visits</h2>
-<p>When you visit klera.tech we count page visits with <strong>PostHog (EU-hosted)</strong>: the page, the referring site, your browser, device type and country. Your IP address is not stored, no cookies or other identifiers are saved on your device, and visits are never linked to you or to the app.</p>
-<h2>Children &amp; schools</h2>
+<h2 id="website-visits">Website visits</h2>
+<p>When you visit klera.tech we count page visits with <strong>PostHog (EU-hosted)</strong>: the page, the referring site, your browser, device type and country. We also count taps on the App Store and share buttons. Your IP address is not stored, no cookies or other identifiers are saved on your device, and visits are never linked to you or to the app.</p>
+<h2 id="children-schools">Children &amp; schools</h2>
 <p>Where the app is used through a school, the school may act as the data controller for student data; we act as a processor on the school's behalf. We do not knowingly collect data from children under 13 without appropriate consent.</p>
-<h2>Changes</h2>
+<h2 id="changes">Changes</h2>
 <p>We will update this policy as the app evolves and post the new version at this URL with a revised date.</p>
-<h2>Contact</h2>
+<h2 id="contact">Contact</h2>
 <p>Klera AI: <a href="mailto:filip@klera.tech">filip@klera.tech</a> or <a href="mailto:darius@klera.tech">darius@klera.tech</a></p>
   </article>
+  </div>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <img src="../assets/klera-logo-full.png" alt="Klera" width="1864" height="330" loading="lazy">
-        <p>The AI tutor for iPad that works on your handwriting. Built by students in Milan.</p>
-      </div>
-      <div>
-        <h4>Klera</h4>
-        <ul>
-          <li><a href=".././#tutor">Your tutor</a></li>
-          <li><a href=".././#practice">Practice</a></li>
-          <li><a href=".././#features">Features</a></li>
-          <li><a href=".././#faq">FAQ</a></li>
-          <li><a href=".././#newsletter">Newsletter</a></li>
-          <li><a href="https://apps.apple.com/gb/app/kleraai/id6826322672" data-store="footer">Download</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <ul>
-          <li><a href="../about/">About us</a></li>
-          <li><a href="../join/">Work with us</a></li>
-          <li><a href="mailto:filip@klera.tech?subject=Klera">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Help</h4>
-        <ul>
-          <li><a href="../support/">Support</a></li>
-          <li><a href="../privacy/">Privacy policy</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="foot-legal">&copy; 2026 Klera. iPad and Apple Pencil are trademarks of Apple Inc.</p>
+<footer class="foot wrap">
+  <div>
+    <p>The ink on this page is written by Klera’s own hand, the one in the app.</p>
+    <p>© 2026 Klera. iPad and Apple Pencil are trademarks of Apple Inc.</p>
   </div>
+  <nav class="links" aria-label="More pages"><a href="/">Home</a><a href="/about/">About</a><a href="/support/">Support</a><a href="/join/">Join us</a><a href="/privacy/" aria-current="page">Privacy</a><a href="mailto:filip@klera.tech">filip@klera.tech</a></nav>
 </footer>
 
+<script>
+/* The list is folded away on small screens, and shows where you are on large ones. */
+(() => {
+  const jump = document.getElementById("jump"), wide = matchMedia("(min-width:1001px)");
+  const fold = () => { jump.open = wide.matches; };
+  fold(); wide.addEventListener("change", fold);
+  jump.addEventListener("click", (e) => { if (e.target.closest("a") && !wide.matches) jump.open = false; });
+  const links = [...jump.querySelectorAll("a")], heads = links.map((a) => document.getElementById(a.hash.slice(1)));
+  let now = -1, asked = false;
+  const look = () => {
+    asked = false;
+    const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    const at = end ? heads.length - 1 : heads.findLastIndex((h) => h.getBoundingClientRect().top < 140);
+    if (at === now) return;
+    links[now]?.removeAttribute("aria-current"); links[now = at]?.setAttribute("aria-current", "true");
+  };
+  addEventListener("scroll", () => { if (!asked) { asked = true; requestAnimationFrame(look); } }, { passive: true });
+  look();
+})();
+</script>
 </body>
 </html>

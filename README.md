@@ -3,7 +3,8 @@
 The Klera marketing site. Static HTML, CSS and JavaScript. **No build step and no
 dependencies** — what is in the repo is what is served.
 
-Live at <https://klera.tech> (Vercel, auto-deploys from `main`). Also mirrored on GitHub Pages at dariusplayer09.github.io/klera-site.
+Live at <https://klera.tech> (Vercel, auto-deploys from `main`). The copy on GitHub Pages
+(dariusplayer09.github.io/klera-site) sends visitors on to klera.tech.
 
 ## Run it locally
 
@@ -14,43 +15,29 @@ paths and the waitlist fetch will not behave the way they do in production.
 
 ## Layout
 
-    index.html              the student home page (generated: python3 tools/build_home.py)
-    investors/              for the person who funds it
-    join/                   for the person who would build it (hiring)
-    for-students/ for-investors/ for-engineers/   redirects to /, /investors/, /join/
-    about/                  who is building it
-    privacy/                privacy policy, rendered from the app repo's legal/PRIVACY_POLICY.md
-    how-it-works/           redirect, folded into the home page
-    learner-profile/        redirect, folded into join
-    exams/                  redirect, folded into the home page
-    assets/klera.css        the whole stylesheet
-    assets/klera.js         pointer effects, sheets, the demo toggle
-    assets/klera-engine.js  draws frames exported from the app's own engine (see DESIGN.md)
-    assets/klera-live.js    when each piece plays: welcome, board scenes, pad, help hub
-    assets/data/engine/     the exported frames (KleraSiteExportTests in the app repo)
-    assets/data/            klera-wordmark.json, the app's wordmark pen path (no-JS fallback)
-    assets/waitlist.js      the early-access form
-    assets/site-config.js   Supabase URL and publishable key
-    assets/shots/           app captures, when added (see MEDIA_SLOTS.md)
-    assets/figures/         the one generated data figure (two-students.svg)
-    tools/build_figures.py  its generator
-    MEDIA_SLOTS.md          every placeholder slot and the exact shot it wants
-    supabase/waitlist.sql   the waitlist table, run once per project
+    index.html              the home page: one endless board, fifteen places along a yellow line
+    assets/home/            its script and its styles; every place is a <section class="place"> in index.html
+    about/ join/ support/ privacy/   the other pages; assets/pages/ holds their styles and scripts
+    go/                     every klera.tech/go/<name> link (vercel.json rewrite)
+    assets/get.js           getting Klera onto an iPad, from any page: its header lists the attributes
+    assets/qr.js            the QR code maker it uses
+    assets/site.js          the App Store of the visitor's country, and visit counting (klera.tech only)
+    assets/kit/ink/         Klera's handwriting, exported from the app (SiteInkExportTests in the app repo)
+    assets/kit/pin3d.js     the 3D pin; its infinity sign is ours (tools/make-infinity.py)
+    assets/kit/klera-engine.js   draws the bulb's movements, exported from the app
+    assets/share.jpg        the picture shown when somebody shares a link
+    tools/check.mjs         finds overflow, small buttons and low contrast; tools/shoot.mjs takes pictures
+    exams/ for-*/ how-it-works/ investors/ learner-profile/   redirects from old addresses
+    tools/old-site/         the generator of the site before 2026-12-29. Don't run it: it overwrites the pages
+    supabase/waitlist.sql   the newsletter table, run once per project
+
+`assets/app`, `assets/klera-assets`, `assets/klera.*` and `assets/data` belong to the old site. Only the
+redirect pages still use `assets/klera.css`.
 
 ## Before changing anything
 
 Read `DESIGN.md`. It holds the tokens, the rule that handwriting is never drawn in code,
 the rule that every number is a real measurement, and the pre-flight checklist.
-
-## Regenerating the figure
-
-    python3 tools/build_figures.py
-
-## Screenshots and clips
-
-All app media was removed in the September 2026 cleanup. Each place one belongs shows a
-dashed Slot box; `MEDIA_SLOTS.md` lists them with the shot and size. Clips with narration
-must ship with `controls` and must not autoplay.
 
 ## The waitlist
 
