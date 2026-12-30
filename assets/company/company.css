@@ -64,7 +64,7 @@ html:not(.js) .lab{display:block}
 .fall .up{left:20%;top:30%}.fall .up b{color:#F2C23F}
 .fall .down{right:0;top:27%;opacity:0;translate:0 -46px}.fall .down b{color:#F5905A}
 .js .fall:not(.risen) .up{opacity:0;translate:0 24px}
-.gone .down{opacity:1;translate:0 0;transition-delay:.55s}
+.gone .down{opacity:1;translate:0 0;transition-delay:.3s}
 .cut,.zero{position:absolute;font-size:15px;color:#DDD3B8}
 .cut{left:51%;top:0;bottom:22%;padding-left:12px;border-left:1.5px dashed #FBF6E666;opacity:0;transition:opacity .4s}
 .gone .cut{opacity:1}

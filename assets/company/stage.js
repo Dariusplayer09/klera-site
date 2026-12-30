@@ -14,6 +14,8 @@
       draw(now, dt) { ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, w, h); paint(ctx, w, h, now, dt); },
     });
   }
+  /* How far a drawing has been scrolled through the middle of the screen: 0 when all of it is in view, 1 a little further on. */
+  const passed = (el) => { const b = el.getBoundingClientRect(); return cl((.68 - (b.top + b.height / 2) / innerHeight) / .2); };
   window.KleraStage = { stage, mix, cl, ease, rnd, calm };
 
   /* 1. With AI, practice went 48% better. Without it, the exam went 17% worse. Heights are to scale. */
@@ -23,7 +25,12 @@
     let up = 0, down = 0, gone = false, touched = false;
     const take = (yes) => { gone = yes; box.classList.toggle("gone", yes); button.textContent = yes ? "Give it back" : "Take the AI away"; art.again(); };
     const art = stage(fall, (ctx, w, h, t, dt) => {
-      up = cl(up + dt / 1.5); down = cl(down + (gone ? dt / 1.1 : -dt / .7));
+      up = cl(up + dt / 1.1);
+      if (touched || calm.matches) down = cl(down + (gone ? dt / 1.1 : -dt / .7));
+      else {   // scrolling starts the fall; once the 17% shows, the lines finish it, so they never rest across the words
+        const to = passed(fall), now = to > (gone ? .35 : .48); if (now !== gone) take(now);
+        down += ((gone ? 1 : to) - down) * Math.min(1, dt * 6);
+      }
       const zero = h * .66, unit = h * .0098, rise = ease(up), drop = ease(down), from = w < 600 ? -.07 : .04;
       ctx.setLineDash([2, 8]); ctx.lineCap = "round"; ctx.lineWidth = 2; ctx.strokeStyle = "#FBF6E680"; ctx.beginPath(); ctx.moveTo(0, zero); ctx.lineTo(w, zero); ctx.stroke(); ctx.setLineDash([]);
       const color = ctx.createLinearGradient(0, 0, w, 0);
@@ -45,10 +52,6 @@
     });
     button.addEventListener("click", () => { touched = true; take(!gone); });
     if (calm.matches) take(true);
-    else new IntersectionObserver(([e], eye) => {
-      if (!e.isIntersecting) return;
-      eye.disconnect(); setTimeout(() => touched || take(true), 3600);
-    }, { threshold: .6 }).observe(fall);
   }
 
   /* 2. One explanation goes out to a whole class, and most of it never arrives. With Klera each gets one that fits. */
@@ -65,6 +68,7 @@
     const art = stage(minds.querySelector("canvas"), (ctx, w, h, t, dt) => {
       ctx.save(); ctx.translate(20, 0);   // the canvas is 20 px wider on each side, so that no line is cut off
       if (size !== w + "x" + h) { size = w + "x" + h; measure(); }
+      if (!touched && !calm.matches && passed(fig) > (fixed ? .45 : .65) !== fixed) turn(!fixed);
       f = cl(f + (fixed ? dt / 1.6 : -dt / .8)); ctx.lineCap = "round";
       bulbs.forEach((bulb, i) => {
         const lit = LIT.includes(i), column = i % COLUMNS, kind = tall ? Math.floor(column / 2.34) : Math.floor(i / COLUMNS), k = ease(f * 1.7 - rnd(i + 3) * .7), a = from[0], b = from[kind + 1], end = to[i];
@@ -89,6 +93,5 @@
     const turn = (yes) => { fixed = yes; minds.classList.toggle("fixed", yes); buttons.forEach((b, i) => b.setAttribute("aria-pressed", !!i === yes)); art.again(); };
     buttons.forEach((b, i) => b.addEventListener("click", () => { touched = true; turn(!!i); }));
     document.fonts?.ready.then(() => { size = ""; art.again(); });
-    if (!calm.matches) new IntersectionObserver(([e], eye) => { if (e.isIntersecting) { eye.disconnect(); setTimeout(() => touched || turn(true), 4200); } }, { threshold: .7 }).observe(fig);
   }
 })();
