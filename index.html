@@ -20,6 +20,10 @@
 <script src="/assets/kit/ink.js" defer></script>
 <script src="/assets/pages/pages.js" defer></script>
 <script src="/assets/company/pins.js" defer></script>
+<script src="/assets/company/stage.js" defer></script>
+<script src="/assets/company/profile.js" defer></script>
+<script src="/assets/company/quiz.js" defer></script>
+<script src="/assets/company/snips.js" defer></script>
 <script>/* the old copy on GitHub Pages: on to the real address */if (location.hostname.endsWith("github.io")) location.replace("https://klera.tech" + location.pathname.replace(/^\/klera-site/, "") + location.search + location.hash);</script>
 <link rel="canonical" href="https://klera.tech/">
 <meta property="og:type" content="website">
@@ -48,7 +52,7 @@
     <canvas data-waves aria-hidden="true"></canvas>
     <div>
       <h1>A tutor that learns how you learn.</h1>
-      <p class="lead">Klera is a personal AI tutor for maths and physics. You write by hand on your iPad, and it helps in the way that works for you.</p>
+      <p class="lead">Klera is an AI tutor for maths and physics, built around one student: you. Write by hand on your iPad, and it answers by hand.</p>
     </div>
     <div class="glass">
       <a class="pill yellow for-laptop" data-store="hero" href="https://apps.apple.com/gb/app/id6826322672">Get Klera for iPad</a><a class="pill yellow for-ipad" data-store="hero" href="https://apps.apple.com/gb/app/id6826322672">Get Klera</a><button class="pill yellow for-phone if-share" type="button" data-get-send>Send to my iPad</button><a class="pill yellow for-phone if-no-share" href="/go/">Send to my iPad</a>
@@ -57,81 +61,102 @@
     </div>
   </section>
 
-  <p class="wrap usedby">Made for <b>IB</b> and <b>A Levels</b>. Used by students at <b>Bocconi University</b>, and built by two of them.</p>
+  <section class="tape" aria-labelledby="tape-title">
+    <h2 class="wrap" id="tape-title">For students at, and on their way to, places like these</h2>
+    <div class="belt"><ul aria-label="Universities"><li><i class="g" aria-hidden="true">IC</i>Imperial College London</li><li><i class="b" aria-hidden="true">UCL</i>UCL</li><li><i class="c" aria-hidden="true">ETH</i>ETH Zurich</li><li><i class="w" aria-hidden="true">C</i>University of Cambridge</li><li><i class="g" aria-hidden="true">O</i>University of Oxford</li><li><i class="c" aria-hidden="true">S</i>Stanford University</li><li><i class="b" aria-hidden="true">P</i>University of Pennsylvania</li><li><i class="w" aria-hidden="true">CT</i>Caltech</li><li><i class="g" aria-hidden="true">MIT</i>MIT</li><li><i class="c" aria-hidden="true">PM</i>Politecnico di Milano</li><li><i class="w" aria-hidden="true">B</i>Bocconi University</li></ul><ul aria-hidden="true"><li><i class="g" aria-hidden="true">IC</i>Imperial College London</li><li><i class="b" aria-hidden="true">UCL</i>UCL</li><li><i class="c" aria-hidden="true">ETH</i>ETH Zurich</li><li><i class="w" aria-hidden="true">C</i>University of Cambridge</li><li><i class="g" aria-hidden="true">O</i>University of Oxford</li><li><i class="c" aria-hidden="true">S</i>Stanford University</li><li><i class="b" aria-hidden="true">P</i>University of Pennsylvania</li><li><i class="w" aria-hidden="true">CT</i>Caltech</li><li><i class="g" aria-hidden="true">MIT</i>MIT</li><li><i class="c" aria-hidden="true">PM</i>Politecnico di Milano</li><li><i class="w" aria-hidden="true">B</i>Bocconi University</li></ul></div>
+    <div class="belt slow"><ul aria-label="Schools"><li><i class="w" aria-hidden="true">W</i>Westminster School</li><li><i class="g" aria-hidden="true">CS</i>Cardiff Sixth Form College</li><li><i class="c" aria-hidden="true">WA</i>Wycombe Abbey</li><li><i class="b" aria-hidden="true">SS</i>Sevenoaks School</li><li><i class="g" aria-hidden="true">ISB</i>International School Basel</li><li><i class="w" aria-hidden="true">ZIS</i>Zurich International School</li><li><i class="c" aria-hidden="true">EG</i>Ecolint, Geneva</li><li><i class="b" aria-hidden="true">T</i>TASIS Switzerland</li><li><i class="g" aria-hidden="true">ISM</i>International School of Milan</li><li><i class="w" aria-hidden="true">BSP</i>The British School of Paris</li><li><i class="c" aria-hidden="true">ISP</i>International School of Paris</li><li><i class="b" aria-hidden="true">UN</i>United Nations International School</li><li><i class="g" aria-hidden="true">WIS</i>Washington International School</li><li><i class="w" aria-hidden="true">IB</i>International School of Boston</li></ul><ul aria-hidden="true"><li><i class="w" aria-hidden="true">W</i>Westminster School</li><li><i class="g" aria-hidden="true">CS</i>Cardiff Sixth Form College</li><li><i class="c" aria-hidden="true">WA</i>Wycombe Abbey</li><li><i class="b" aria-hidden="true">SS</i>Sevenoaks School</li><li><i class="g" aria-hidden="true">ISB</i>International School Basel</li><li><i class="w" aria-hidden="true">ZIS</i>Zurich International School</li><li><i class="c" aria-hidden="true">EG</i>Ecolint, Geneva</li><li><i class="b" aria-hidden="true">T</i>TASIS Switzerland</li><li><i class="g" aria-hidden="true">ISM</i>International School of Milan</li><li><i class="w" aria-hidden="true">BSP</i>The British School of Paris</li><li><i class="c" aria-hidden="true">ISP</i>International School of Paris</li><li><i class="b" aria-hidden="true">UN</i>United Nations International School</li><li><i class="g" aria-hidden="true">WIS</i>Washington International School</li><li><i class="w" aria-hidden="true">IB</i>International School of Boston</li></ul></div>
+    <div class="wrap below"><p>Made for IB and A Levels. Used by students at Bocconi University, and built by two of them. Klera is independent. The schools named here are not partners and don’t endorse it.</p><button type="button" data-stop>Stop the names</button></div>
+  </section>
 
-  <section class="part wrap" id="problem" aria-labelledby="problem-title">
-    <h2 id="problem-title">Three problems we had as students</h2>
-    <ul class="three">
-      <li>
-        <svg viewBox="0 0 300 150" role="img" aria-label="With AI, practice went 48% better. In the exam without it, 17% worse."><path stroke="#8B8370" stroke-width="1.5" stroke-dasharray="1 6" d="M6 96H294"/><path stroke="#DB7236" stroke-width="5" d="M6 96C52 96 62 33.6 104 33.6S176 118.1 226 118.1H290"/><text x="104" y="20" text-anchor="middle" fill="#B4501A">Practice: 48% better</text><text x="290" y="142" text-anchor="end" fill="#B4501A">Exam: 17% worse</text></svg>
-        <h3>AI does it for you. Then comes the exam.</h3>
-        <p>You get the answer, not the understanding. In one study, students did better while they had the AI, and worse once it was gone.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 300 150" aria-hidden="true"><path stroke="#3F7BD8" stroke-width="3" opacity="0.45" d="M6 34C70 10 110 74 170 48S260 26 294 40"/><path stroke="#3F7BD8" stroke-width="3" opacity="0.53" d="M6 47C70 23 110 87 170 61S260 39 294 53"/><path stroke="#3F7BD8" stroke-width="3" opacity="0.61" d="M6 60C70 36 110 100 170 74S260 52 294 66"/><path stroke="#3F7BD8" stroke-width="3" opacity="0.69" d="M6 73C70 49 110 113 170 87S260 65 294 79"/><path stroke="#3F7BD8" stroke-width="3" opacity="0.77" d="M6 86C70 62 110 126 170 100S260 78 294 92"/><path stroke="#3F7BD8" stroke-width="3" opacity="0.85" d="M6 99C70 75 110 139 170 113S260 91 294 105"/><path stroke="#E9B11E" stroke-width="5" d="M6 138C60 128 92 142 128 122S176 20 222 14S276 26 294 12"/></svg>
-        <h3>Everyone gets the same explanation.</h3>
-        <p>One class, one pace. If it doesn’t click for you, you’re on your own.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 300 150" aria-hidden="true"><path stroke="#3F7BD8" stroke-width="5" d="M6 104C44 104 62 44 104 48"/><path stroke="#8B8370" stroke-width="2" stroke-dasharray="1 8" d="M116 51C142 60 158 98 184 102"/><path stroke="#3F7BD8" stroke-width="5" d="M196 103C236 104 252 44 294 40"/></svg>
-        <h3>You can’t see your own gaps.</h3>
-        <p>You think you’ve got it. The exam is where you find out what was missing.</p>
-      </li>
-    </ul>
-    <p class="source">The study: <a href="https://doi.org/10.1073/pnas.2422633122">Bastani et al., PNAS, 2025</a>, compared with students who had no AI. It did not test Klera.</p>
+  <section class="night" id="problem" aria-labelledby="problem-title">
+    <div class="wrap">
+      <h2 id="problem-title">Three problems we had as students</h2>
+      <article class="fall">
+        <div><h3>AI does it for you. Then comes the exam.</h3>
+        <p>Nearly 1,000 high school students practised maths. The ones with a plain AI chatbot did 48% better. Then it was taken away for the exam, and they did 17% worse than students who never had it.</p></div>
+        <figure>
+          <canvas data-fall role="img" aria-label="A bundle of lines climbs to 48% above students without AI, then drops to 17% below them once the AI is taken away."></canvas>
+          <p class="big up"><b>48%</b> better in practice, with AI</p>
+          <p class="big down"><b>17%</b> worse in the exam, without it</p>
+          <span class="cut">The AI is taken away</span><span class="zero">Students who never had AI</span>
+          <button class="pill yellow" type="button">Take the AI away</button>
+        </figure>
+        <p class="source">The study: <a href="https://doi.org/10.1073/pnas.2422633122">Bastani et al., PNAS, 2025</a>. It did not test Klera.</p>
+      </article>
+      <div class="two">
+        <article>
+          <canvas data-room role="img" aria-label="One gold wave above a class of blue ones, each with a rhythm of its own. Only a few of them match it and light up."></canvas>
+          <div class="dial"><label for="explain">Change the explanation</label><input type="range" id="explain" min="0" max="1" value=".38" step=".01"></div>
+          <h3>Everyone gets the same explanation.</h3>
+          <p>The gold line is the explanation. The others are the class. Change it, and it clicks for someone else. Never for everyone.</p>
+        </article>
+        <article>
+          <div class="wall" data-wall><ul class="real"><li>Algebra</li><li>Functions</li><li class=gap>Logs<span class=alt>, missing</span></li><li>Limits</li><li>Vectors</li><li class=gap>Chain rule<span class=alt>, missing</span></li><li>Forces</li><li>Trig</li><li>Energy</li><li>Integrals</li><li>Waves</li><li class=gap>Probability<span class=alt>, missing</span></li><li class=gap>Circuits<span class=alt>, missing</span></li><li>Series</li><li>Momentum</li><li class=gap>Proof<span class=alt>, missing</span></li></ul><ul class="front" aria-hidden="true"><li>Algebra</li><li>Functions</li><li>Logs</li><li>Limits</li><li>Vectors</li><li>Chain rule</li><li>Forces</li><li>Trig</li><li>Energy</li><li>Integrals</li><li>Waves</li><li>Probability</li><li>Circuits</li><li>Series</li><li>Momentum</li><li>Proof</li></ul></div>
+          <h3>You can’t see your own gaps.</h3>
+          <p>It all looks solid to you. Move the light over it to see what the exam will find.</p>
+        </article>
+      </div>
+    </div>
   </section>
 
   <section class="part wrap head" id="personal" aria-labelledby="personal-title">
     <h2 id="personal-title">So we’re building a tutor that gets to know you.</h2>
-    <p class="lead">Klera picks up signals while you work: what you can do alone, where you slip, and which help gets you moving. That becomes your learner profile. The tutor keeps adapting to it, until it fits you and nobody else.</p>
-    <div class="pick pools">
-      <fieldset>
-        <legend>Which one sounds like you?</legend>
-        <label for="s1"><input type="radio" name="s" id="s1" checked><span>I rush and make small mistakes</span></label>
-        <label for="s2"><input type="radio" name="s" id="s2"><span>I don’t know how to start</span></label>
-        <label for="s3"><input type="radio" name="s" id="s3"><span>I get it, then I forget it</span></label>
-        <label for="s4"><input type="radio" name="s" id="s4"><span>This is too easy for me</span></label>
-      </fieldset>
-      <div class="glass reply" aria-live="polite">
-        <div class="r1"><dl><dt>While you’re stuck</dt><dd>It shows you the line to look at again. You fix it.</dd><dt>What comes next</dt><dd>A question that needs exactly that step.</dd></dl></div>
-        <div class="r2"><dl><dt>While you’re stuck</dt><dd>One small nudge. Then it waits for you.</dd><dt>What comes next</dt><dd>One more like it, to try on your own.</dd></dl></div>
-        <div class="r3"><dl><dt>While you’re stuck</dt><dd>A reminder of the idea, not the whole solution.</dd><dt>What comes next</dt><dd>The topic comes back before you lose it.</dd></dl></div>
-        <div class="r4"><dl><dt>While you’re stuck</dt><dd>It stays out of your way.</dd><dt>What comes next</dt><dd>Something harder.</dd></dl></div>
+    <p class="lead">Every line you write tells Klera a little about how you learn. It turns that into your learner profile, and keeps changing how it teaches until it fits you and nobody else.</p>
+    <div class="lab pools" data-lab>
+      <form class="set" onsubmit="return false">
+        <fieldset class="people3"><legend>Start from someone</legend>
+          <label><input type="radio" name="person" value="fast" checked><span>Fast, but careless</span></label><label><input type="radio" name="person" value="unsure"><span>Careful, but unsure</span></label><label><input type="radio" name="person" value="late"><span>Started late</span></label>
+        </fieldset>
+        <div class="dial"><label for="d-alone">Working alone</label><input type="range" id="d-alone" name="alone" min="0" max="100" value="72"><span aria-hidden="true">Needs a hand</span><span aria-hidden="true">Flies</span></div>
+        <div class="dial"><label for="d-memory">Memory</label><input type="range" id="d-memory" name="memory" min="0" max="100" value="46"><span aria-hidden="true">Fades</span><span aria-hidden="true">Stays</span></div>
+        <div class="dial"><label for="d-sure">Confidence</label><input type="range" id="d-sure" name="sure" min="0" max="100" value="90"><span aria-hidden="true">Too little</span><span aria-hidden="true">Too much</span></div>
+        <div class="dial"><label for="d-pace">Pace</label><input type="range" id="d-pace" name="pace" min="0" max="100" value="92"><span aria-hidden="true">Careful</span><span aria-hidden="true">Rushing</span></div>
+        <div class="dial"><label for="d-exam">The exam</label><input type="range" id="d-exam" name="exam" min="0" max="100" value="34"><span aria-hidden="true">Months away</span><span aria-hidden="true">Next week</span></div>
+        <fieldset class="people3"><legend>Learns best from</legend>
+          <label><input type="radio" name="like" value="example" checked><span>Examples</span></label><label><input type="radio" name="like" value="picture"><span>Pictures</span></label><label><input type="radio" name="like" value="question"><span>Questions</span></label>
+        </fieldset>
+      </form>
+      <figure><canvas role="img" aria-label="A learner profile drawn as a ball of fine coloured lines. Its shape changes with every dial."></canvas><figcaption>A learner profile. Move a dial and watch it change.</figcaption></figure>
+      <div class="glass reads"><h3>What Klera changes</h3>
+        <dl><div data-row="move"><dt>Its first move</dt><dd>Asks you a question back</dd></div><div data-row="size"><dt>How big a step</dt><dd>The whole method, once</dd></div><div data-row="how"><dt>How it explains</dt><dd>A worked example first</dd></div><div data-row="next"><dt>Your next question</dt><dd>One where rushing costs you</dd></div><div data-row="slip"><dt>A mistake you’ve made before</dt><dd>Points out that it’s the same one as before</dd></div><div data-row="sure"><dt>When you say you’re sure</dt><dd>Shows you what you were sure of and got wrong</dd></div><div data-row="back"><dt>When this topic returns</dt><dd>In a few days, then later</dd></div><div data-row="plan"><dt>Today’s work</dt><dd>Old and new, half and half</dd></div><div data-row="quiet"><dt>While you’re thinking</dt><dd>Stays out of your way</dd></div></dl>
+        <p class="secret"><i></i><i></i><i></i><span>The rest, we keep to ourselves.</span></p>
       </div>
     </div>
-    <p class="under">In the app there’s no quiz. Klera learns from how you work. Your profile is yours: export it or delete it whenever you like. <a href="/privacy/">Privacy</a></p>
+    <p class="under">A simplified demonstration. In the app there are no dials: you choose how you like things explained, and Klera works out the rest from how you work. Your profile is yours to export or delete. <a href="/privacy/">Privacy</a></p>
   </section>
 
   <section class="part wrap head" id="goal" aria-labelledby="goal-title">
-    <h2 id="goal-title">The goal: you learn how you learn.</h2>
-    <p class="lead">Knowing what you understand, what you don’t, and what to do about it is a skill. It’s called metacognition, and it’s what we want you to leave with.</p>
-    <ol class="steps">
-      <li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M48.7 86.43Q47.05 87.42 46.14 87.73Q45.23 88.03 44.29 88.22Q43.35 88.4 42.39 88.47Q41.43 88.53 40.47 88.47Q39.51 88.4 38.57 88.22Q37.62 88.04 36.74 87.66Q35.87 87.28 35.36 86.5Q34.86 85.71 35.16 84.84Q35.46 83.96 36.27 83.45Q37.07 82.93 37.97 82.6Q38.87 82.26 39.82 82.1Q40.76 81.93 41.72 81.88Q42.68 81.82 43.65 81.8Q44.61 81.78 45.57 81.78Q46.53 81.77 47.49 81.72Q48.45 81.67 49.4 81.54Q50.35 81.4 51.24 81.04Q52.12 80.67 52.89 80.1Q53.66 79.52 54.3 78.81Q54.93 78.09 55.01 77.15Q55.08 76.2 54.55 75.46Q54.01 74.72 53.07 74.53Q52.13 74.34 51.17 74.3Q50.21 74.25 49.25 74.26Q48.29 74.26 47.33 74.35Q46.37 74.43 45.43 74.63Q44.49 74.83 43.57 75.08Q42.64 75.33 41.72 75.6Q40.79 75.88 39.87 76.16Q38.95 76.45 38.03 76.71Q37.1 76.97 36.17 77.19Q35.23 77.4 34.28 77.44Q33.32 77.49 32.53 77.03Q31.74 76.56 31.61 75.61Q31.48 74.66 31.45 73.71Q31.41 72.76 31.75 71.9Q32.09 71.03 32.3 70.1Q32.51 69.16 32.77 68.24Q33.03 67.31 33.3 66.4Q33.57 65.48 33.33 64.57Q33.08 63.66 32.31 63.11Q31.53 62.55 30.68 62.1Q29.83 61.64 28.98 61.2Q28.12 60.75 27.28 60.3Q26.43 59.85 25.61 59.36Q24.78 58.86 24.05 58.24Q23.32 57.61 22.66 56.91Q22 56.21 21.39 55.47Q20.77 54.73 20.23 53.94Q19.68 53.15 19.22 52.31Q18.75 51.47 18.35 50.6Q17.95 49.72 17.63 48.82Q17.31 47.91 17.08 46.97Q16.85 46.04 16.68 45.1Q16.51 44.15 16.41 43.19Q16.3 42.23 16.27 41.27Q16.25 40.31 16.33 39.35Q16.4 38.39 16.57 37.45Q16.74 36.5 16.99 35.57Q17.23 34.64 17.55 33.74Q17.86 32.83 18.29 31.97Q18.71 31.1 19.22 30.28Q19.72 29.46 20.24 28.66Q20.77 27.86 21.34 27.08Q21.91 26.3 22.53 25.57Q23.15 24.83 23.83 24.15Q24.51 23.47 25.23 22.83Q25.94 22.19 26.7 21.61Q27.46 21.02 28.26 20.48Q29.06 19.94 29.92 19.51Q30.78 19.08 31.66 18.69Q32.53 18.3 33.43 17.95Q34.33 17.61 35.25 17.33Q36.17 17.04 37.11 16.85Q38.05 16.66 39 16.56Q39.96 16.46 40.92 16.42Q41.89 16.37 42.85 16.37Q43.81 16.36 44.77 16.38Q45.73 16.41 46.69 16.48Q47.65 16.54 48.6 16.7Q49.55 16.85 50.47 17.1Q51.4 17.35 52.31 17.68Q53.21 18.01 54.07 18.44Q54.93 18.86 55.75 19.37Q56.57 19.87 57.35 20.43Q58.13 20.99 58.89 21.59Q59.64 22.19 60.35 22.85Q61.05 23.5 61.69 24.22Q62.32 24.94 62.9 25.71Q63.47 26.48 64 27.28Q64.53 28.08 65.01 28.92Q65.49 29.75 65.88 30.63Q66.26 31.51 66.59 32.42Q66.91 33.32 67.18 34.25Q67.45 35.17 67.64 36.11Q67.83 37.05 67.9 38.01Q67.96 38.97 67.96 39.93Q67.96 40.89 67.93 41.86Q67.89 42.82 67.84 43.78Q67.79 44.74 67.55 45.67Q67.31 46.59 66.97 47.5Q66.64 48.4 66.29 49.29Q65.93 50.18 65.51 51.05Q65.08 51.91 64.54 52.71Q64 53.5 63.38 54.23Q62.76 54.96 62.09 55.66Q61.42 56.35 60.71 56.99Q59.99 57.63 59.18 58.15Q58.37 58.66 57.51 59.09Q56.65 59.52 55.78 59.94Q54.91 60.35 54.13 60.9Q53.34 61.44 53.42 62.29Q53.5 63.13 53.83 64.03Q54.16 64.93 54.11 65.79Q54.05 66.64 53.11 66.82Q52.16 67 51.21 67.07Q50.25 67.13 49.29 67.2Q48.33 67.27 47.38 67.38Q46.42 67.49 45.47 67.65Q44.52 67.81 43.59 68.03Q42.65 68.24 41.72 68.51Q40.8 68.78 39.89 69.09Q38.98 69.4 38.09 69.76Q37.2 70.12 36.32 70.51Q35.44 70.9 34.5 71.11Q33.57 71.32 32.68 71.63L31.79 71.93"/><circle cx="42.47" cy="95.34" r="3.81"/></svg><h3>You try first</h3><p>Even a wrong first line shows what you know.</p></li>
-      <li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M48.7 86.43Q47.05 87.42 46.14 87.73Q45.23 88.03 44.29 88.22Q43.35 88.4 42.39 88.47Q41.43 88.53 40.47 88.47Q39.51 88.4 38.57 88.22Q37.62 88.04 36.74 87.66Q35.87 87.28 35.36 86.5Q34.86 85.71 35.16 84.84Q35.46 83.96 36.27 83.45Q37.07 82.93 37.97 82.6Q38.87 82.26 39.82 82.1Q40.76 81.93 41.72 81.88Q42.68 81.82 43.65 81.8Q44.61 81.78 45.57 81.78Q46.53 81.77 47.49 81.72Q48.45 81.67 49.4 81.54Q50.35 81.4 51.24 81.04Q52.12 80.67 52.89 80.1Q53.66 79.52 54.3 78.81Q54.93 78.09 55.01 77.15Q55.08 76.2 54.55 75.46Q54.01 74.72 53.07 74.53Q52.13 74.34 51.17 74.3Q50.21 74.25 49.25 74.26Q48.29 74.26 47.33 74.35Q46.37 74.43 45.43 74.63Q44.49 74.83 43.57 75.08Q42.64 75.33 41.72 75.6Q40.79 75.88 39.87 76.16Q38.95 76.45 38.03 76.71Q37.1 76.97 36.17 77.19Q35.23 77.4 34.28 77.44Q33.32 77.49 32.53 77.03Q31.74 76.56 31.61 75.61Q31.48 74.66 31.45 73.71Q31.41 72.76 31.75 71.9Q32.09 71.03 32.3 70.1Q32.51 69.16 32.77 68.24Q33.03 67.31 33.3 66.4Q33.57 65.48 33.33 64.57Q33.08 63.66 32.31 63.11Q31.53 62.55 30.68 62.1Q29.83 61.64 28.98 61.2Q28.12 60.75 27.28 60.3Q26.43 59.85 25.61 59.36Q24.78 58.86 24.05 58.24Q23.32 57.61 22.66 56.91Q22 56.21 21.39 55.47Q20.77 54.73 20.23 53.94Q19.68 53.15 19.22 52.31Q18.75 51.47 18.35 50.6Q17.95 49.72 17.63 48.82Q17.31 47.91 17.08 46.97Q16.85 46.04 16.68 45.1Q16.51 44.15 16.41 43.19Q16.3 42.23 16.27 41.27Q16.25 40.31 16.33 39.35Q16.4 38.39 16.57 37.45Q16.74 36.5 16.99 35.57Q17.23 34.64 17.55 33.74Q17.86 32.83 18.29 31.97Q18.71 31.1 19.22 30.28Q19.72 29.46 20.24 28.66Q20.77 27.86 21.34 27.08Q21.91 26.3 22.53 25.57Q23.15 24.83 23.83 24.15Q24.51 23.47 25.23 22.83Q25.94 22.19 26.7 21.61Q27.46 21.02 28.26 20.48Q29.06 19.94 29.92 19.51Q30.78 19.08 31.66 18.69Q32.53 18.3 33.43 17.95Q34.33 17.61 35.25 17.33Q36.17 17.04 37.11 16.85Q38.05 16.66 39 16.56Q39.96 16.46 40.92 16.42Q41.89 16.37 42.85 16.37Q43.81 16.36 44.77 16.38Q45.73 16.41 46.69 16.48Q47.65 16.54 48.6 16.7Q49.55 16.85 50.47 17.1Q51.4 17.35 52.31 17.68Q53.21 18.01 54.07 18.44Q54.93 18.86 55.75 19.37Q56.57 19.87 57.35 20.43Q58.13 20.99 58.89 21.59Q59.64 22.19 60.35 22.85Q61.05 23.5 61.69 24.22Q62.32 24.94 62.9 25.71Q63.47 26.48 64 27.28Q64.53 28.08 65.01 28.92Q65.49 29.75 65.88 30.63Q66.26 31.51 66.59 32.42Q66.91 33.32 67.18 34.25Q67.45 35.17 67.64 36.11Q67.83 37.05 67.9 38.01Q67.96 38.97 67.96 39.93Q67.96 40.89 67.93 41.86Q67.89 42.82 67.84 43.78Q67.79 44.74 67.55 45.67Q67.31 46.59 66.97 47.5Q66.64 48.4 66.29 49.29Q65.93 50.18 65.51 51.05Q65.08 51.91 64.54 52.71Q64 53.5 63.38 54.23Q62.76 54.96 62.09 55.66Q61.42 56.35 60.71 56.99Q59.99 57.63 59.18 58.15Q58.37 58.66 57.51 59.09Q56.65 59.52 55.78 59.94Q54.91 60.35 54.13 60.9Q53.34 61.44 53.42 62.29Q53.5 63.13 53.83 64.03Q54.16 64.93 54.11 65.79Q54.05 66.64 53.11 66.82Q52.16 67 51.21 67.07Q50.25 67.13 49.29 67.2Q48.33 67.27 47.38 67.38Q46.42 67.49 45.47 67.65Q44.52 67.81 43.59 68.03Q42.65 68.24 41.72 68.51Q40.8 68.78 39.89 69.09Q38.98 69.4 38.09 69.76Q37.2 70.12 36.32 70.51Q35.44 70.9 34.5 71.11Q33.57 71.32 32.68 71.63L31.79 71.93"/><path class="on" pathLength="100" stroke-dasharray="58 100" d="M48.7 86.43Q47.05 87.42 46.14 87.73Q45.23 88.03 44.29 88.22Q43.35 88.4 42.39 88.47Q41.43 88.53 40.47 88.47Q39.51 88.4 38.57 88.22Q37.62 88.04 36.74 87.66Q35.87 87.28 35.36 86.5Q34.86 85.71 35.16 84.84Q35.46 83.96 36.27 83.45Q37.07 82.93 37.97 82.6Q38.87 82.26 39.82 82.1Q40.76 81.93 41.72 81.88Q42.68 81.82 43.65 81.8Q44.61 81.78 45.57 81.78Q46.53 81.77 47.49 81.72Q48.45 81.67 49.4 81.54Q50.35 81.4 51.24 81.04Q52.12 80.67 52.89 80.1Q53.66 79.52 54.3 78.81Q54.93 78.09 55.01 77.15Q55.08 76.2 54.55 75.46Q54.01 74.72 53.07 74.53Q52.13 74.34 51.17 74.3Q50.21 74.25 49.25 74.26Q48.29 74.26 47.33 74.35Q46.37 74.43 45.43 74.63Q44.49 74.83 43.57 75.08Q42.64 75.33 41.72 75.6Q40.79 75.88 39.87 76.16Q38.95 76.45 38.03 76.71Q37.1 76.97 36.17 77.19Q35.23 77.4 34.28 77.44Q33.32 77.49 32.53 77.03Q31.74 76.56 31.61 75.61Q31.48 74.66 31.45 73.71Q31.41 72.76 31.75 71.9Q32.09 71.03 32.3 70.1Q32.51 69.16 32.77 68.24Q33.03 67.31 33.3 66.4Q33.57 65.48 33.33 64.57Q33.08 63.66 32.31 63.11Q31.53 62.55 30.68 62.1Q29.83 61.64 28.98 61.2Q28.12 60.75 27.28 60.3Q26.43 59.85 25.61 59.36Q24.78 58.86 24.05 58.24Q23.32 57.61 22.66 56.91Q22 56.21 21.39 55.47Q20.77 54.73 20.23 53.94Q19.68 53.15 19.22 52.31Q18.75 51.47 18.35 50.6Q17.95 49.72 17.63 48.82Q17.31 47.91 17.08 46.97Q16.85 46.04 16.68 45.1Q16.51 44.15 16.41 43.19Q16.3 42.23 16.27 41.27Q16.25 40.31 16.33 39.35Q16.4 38.39 16.57 37.45Q16.74 36.5 16.99 35.57Q17.23 34.64 17.55 33.74Q17.86 32.83 18.29 31.97Q18.71 31.1 19.22 30.28Q19.72 29.46 20.24 28.66Q20.77 27.86 21.34 27.08Q21.91 26.3 22.53 25.57Q23.15 24.83 23.83 24.15Q24.51 23.47 25.23 22.83Q25.94 22.19 26.7 21.61Q27.46 21.02 28.26 20.48Q29.06 19.94 29.92 19.51Q30.78 19.08 31.66 18.69Q32.53 18.3 33.43 17.95Q34.33 17.61 35.25 17.33Q36.17 17.04 37.11 16.85Q38.05 16.66 39 16.56Q39.96 16.46 40.92 16.42Q41.89 16.37 42.85 16.37Q43.81 16.36 44.77 16.38Q45.73 16.41 46.69 16.48Q47.65 16.54 48.6 16.7Q49.55 16.85 50.47 17.1Q51.4 17.35 52.31 17.68Q53.21 18.01 54.07 18.44Q54.93 18.86 55.75 19.37Q56.57 19.87 57.35 20.43Q58.13 20.99 58.89 21.59Q59.64 22.19 60.35 22.85Q61.05 23.5 61.69 24.22Q62.32 24.94 62.9 25.71Q63.47 26.48 64 27.28Q64.53 28.08 65.01 28.92Q65.49 29.75 65.88 30.63Q66.26 31.51 66.59 32.42Q66.91 33.32 67.18 34.25Q67.45 35.17 67.64 36.11Q67.83 37.05 67.9 38.01Q67.96 38.97 67.96 39.93Q67.96 40.89 67.93 41.86Q67.89 42.82 67.84 43.78Q67.79 44.74 67.55 45.67Q67.31 46.59 66.97 47.5Q66.64 48.4 66.29 49.29Q65.93 50.18 65.51 51.05Q65.08 51.91 64.54 52.71Q64 53.5 63.38 54.23Q62.76 54.96 62.09 55.66Q61.42 56.35 60.71 56.99Q59.99 57.63 59.18 58.15Q58.37 58.66 57.51 59.09Q56.65 59.52 55.78 59.94Q54.91 60.35 54.13 60.9Q53.34 61.44 53.42 62.29Q53.5 63.13 53.83 64.03Q54.16 64.93 54.11 65.79Q54.05 66.64 53.11 66.82Q52.16 67 51.21 67.07Q50.25 67.13 49.29 67.2Q48.33 67.27 47.38 67.38Q46.42 67.49 45.47 67.65Q44.52 67.81 43.59 68.03Q42.65 68.24 41.72 68.51Q40.8 68.78 39.89 69.09Q38.98 69.4 38.09 69.76Q37.2 70.12 36.32 70.51Q35.44 70.9 34.5 71.11Q33.57 71.32 32.68 71.63L31.79 71.93"/><circle cx="42.47" cy="95.34" r="3.81" class="on"/></svg><h3>You see where it broke</h3><p>One line, not a page of red pen.</p></li>
-      <li><svg viewBox="0 0 100 100" aria-hidden="true" class="lit"><path d="M48.7 86.43Q47.05 87.42 46.14 87.73Q45.23 88.03 44.29 88.22Q43.35 88.4 42.39 88.47Q41.43 88.53 40.47 88.47Q39.51 88.4 38.57 88.22Q37.62 88.04 36.74 87.66Q35.87 87.28 35.36 86.5Q34.86 85.71 35.16 84.84Q35.46 83.96 36.27 83.45Q37.07 82.93 37.97 82.6Q38.87 82.26 39.82 82.1Q40.76 81.93 41.72 81.88Q42.68 81.82 43.65 81.8Q44.61 81.78 45.57 81.78Q46.53 81.77 47.49 81.72Q48.45 81.67 49.4 81.54Q50.35 81.4 51.24 81.04Q52.12 80.67 52.89 80.1Q53.66 79.52 54.3 78.81Q54.93 78.09 55.01 77.15Q55.08 76.2 54.55 75.46Q54.01 74.72 53.07 74.53Q52.13 74.34 51.17 74.3Q50.21 74.25 49.25 74.26Q48.29 74.26 47.33 74.35Q46.37 74.43 45.43 74.63Q44.49 74.83 43.57 75.08Q42.64 75.33 41.72 75.6Q40.79 75.88 39.87 76.16Q38.95 76.45 38.03 76.71Q37.1 76.97 36.17 77.19Q35.23 77.4 34.28 77.44Q33.32 77.49 32.53 77.03Q31.74 76.56 31.61 75.61Q31.48 74.66 31.45 73.71Q31.41 72.76 31.75 71.9Q32.09 71.03 32.3 70.1Q32.51 69.16 32.77 68.24Q33.03 67.31 33.3 66.4Q33.57 65.48 33.33 64.57Q33.08 63.66 32.31 63.11Q31.53 62.55 30.68 62.1Q29.83 61.64 28.98 61.2Q28.12 60.75 27.28 60.3Q26.43 59.85 25.61 59.36Q24.78 58.86 24.05 58.24Q23.32 57.61 22.66 56.91Q22 56.21 21.39 55.47Q20.77 54.73 20.23 53.94Q19.68 53.15 19.22 52.31Q18.75 51.47 18.35 50.6Q17.95 49.72 17.63 48.82Q17.31 47.91 17.08 46.97Q16.85 46.04 16.68 45.1Q16.51 44.15 16.41 43.19Q16.3 42.23 16.27 41.27Q16.25 40.31 16.33 39.35Q16.4 38.39 16.57 37.45Q16.74 36.5 16.99 35.57Q17.23 34.64 17.55 33.74Q17.86 32.83 18.29 31.97Q18.71 31.1 19.22 30.28Q19.72 29.46 20.24 28.66Q20.77 27.86 21.34 27.08Q21.91 26.3 22.53 25.57Q23.15 24.83 23.83 24.15Q24.51 23.47 25.23 22.83Q25.94 22.19 26.7 21.61Q27.46 21.02 28.26 20.48Q29.06 19.94 29.92 19.51Q30.78 19.08 31.66 18.69Q32.53 18.3 33.43 17.95Q34.33 17.61 35.25 17.33Q36.17 17.04 37.11 16.85Q38.05 16.66 39 16.56Q39.96 16.46 40.92 16.42Q41.89 16.37 42.85 16.37Q43.81 16.36 44.77 16.38Q45.73 16.41 46.69 16.48Q47.65 16.54 48.6 16.7Q49.55 16.85 50.47 17.1Q51.4 17.35 52.31 17.68Q53.21 18.01 54.07 18.44Q54.93 18.86 55.75 19.37Q56.57 19.87 57.35 20.43Q58.13 20.99 58.89 21.59Q59.64 22.19 60.35 22.85Q61.05 23.5 61.69 24.22Q62.32 24.94 62.9 25.71Q63.47 26.48 64 27.28Q64.53 28.08 65.01 28.92Q65.49 29.75 65.88 30.63Q66.26 31.51 66.59 32.42Q66.91 33.32 67.18 34.25Q67.45 35.17 67.64 36.11Q67.83 37.05 67.9 38.01Q67.96 38.97 67.96 39.93Q67.96 40.89 67.93 41.86Q67.89 42.82 67.84 43.78Q67.79 44.74 67.55 45.67Q67.31 46.59 66.97 47.5Q66.64 48.4 66.29 49.29Q65.93 50.18 65.51 51.05Q65.08 51.91 64.54 52.71Q64 53.5 63.38 54.23Q62.76 54.96 62.09 55.66Q61.42 56.35 60.71 56.99Q59.99 57.63 59.18 58.15Q58.37 58.66 57.51 59.09Q56.65 59.52 55.78 59.94Q54.91 60.35 54.13 60.9Q53.34 61.44 53.42 62.29Q53.5 63.13 53.83 64.03Q54.16 64.93 54.11 65.79Q54.05 66.64 53.11 66.82Q52.16 67 51.21 67.07Q50.25 67.13 49.29 67.2Q48.33 67.27 47.38 67.38Q46.42 67.49 45.47 67.65Q44.52 67.81 43.59 68.03Q42.65 68.24 41.72 68.51Q40.8 68.78 39.89 69.09Q38.98 69.4 38.09 69.76Q37.2 70.12 36.32 70.51Q35.44 70.9 34.5 71.11Q33.57 71.32 32.68 71.63L31.79 71.93" class="on"/><circle cx="42.47" cy="95.34" r="3.81" class="on"/><path class="on" d="M38.66 37.73L38.66 40.33"/><path class="on" d="M47.03 37.73L47.03 40.33"/><path class="on" d="M29.74 49.63L31.79 52.04L32.71 52.42L34.2 52.04L36.25 49.44L37.36 49.07L38.85 49.44L40.34 51.67L41.45 52.42L43.31 52.04L45.91 49.07L47.03 48.7L48.33 49.26L49.63 51.67L50.74 52.42L52.79 52.04L55.21 49.63"/><path class="on" d="M60.97 10.22L63.57 3.53"/><path class="on" d="M70.63 17.29L77.14 11.71"/><path class="on" d="M76.21 28.07L82.71 25.65"/></svg><h3>You do the next one alone</h3><p>That’s how you know you’ve got it.</p></li>
-    </ol>
+    <h2 id="goal-title">Engineered to stick.</h2>
+    <p class="lead">Understanding something today is the easy half. Klera is built on the two study methods that came out on top in a review of ten: testing yourself, and spreading it out over time.</p>
+    <figure class="memory pools">
+      <svg viewBox="0 0 1100 420" role="img" aria-label="Two lines of memory over time. Studied once, it fades away. With Klera it is brought back each time it starts to slip, further and further apart, and is still high on exam day.">
+        <path class="once" d="M40 70C110 215 220 300 400 335S820 372 1060 378"/>
+        <path class="kept" pathLength="1" d="M40 70C62 120 84 146 112 162L112 70C156 112 200 134 250 146L250 70C330 104 408 122 490 132L490 70C620 96 760 110 870 116L870 70C940 80 1000 88 1060 92"/>
+        <g class="back"><circle cx="112" cy="70" r="11"/><circle cx="250" cy="70" r="11"/><circle cx="490" cy="70" r="11"/><circle cx="870" cy="70" r="11"/></g>
+        <path class="day" d="M1060 40V396"/>
+      </svg>
+      <figcaption><span class="t1">Klera brings it back as it starts to slip</span><span class="t3">Studied once</span><span class="t4">Exam day</span></figcaption>
+    </figure>
+    <ul class="pillars">
+      <li><h3>Understand it</h3><p>Move the graph, bend the shape, and see why the rule has to be true.</p></li>
+      <li><h3>Remember it</h3><p>Topics return as they start to fade, and wait longer each time you get them right.</p></li>
+      <li><h3>Know that you know it</h3><p>In practice, Klera asks how sure you are, then shows you if you were right. Knowing what you know has a name: metacognition.</p></li>
+    </ul>
+    <p class="source">The review: <a href="https://doi.org/10.1177/1529100612453266">Dunlosky et al., Psychological Science in the Public Interest, 2013</a>. The drawing shows the idea. It isn’t measured data.</p>
   </section>
 
-  <section class="part wrap write" id="handwriting" aria-labelledby="hand-title">
-    <div>
-      <h2 id="hand-title">You write.<br>It writes back.</h2>
-      <p class="lead">Maths is worked out by hand, so that’s how Klera works. It reads your handwriting and answers in its own, right there on your page.</p>
-      <p class="quiet">Black is the student, gold is Klera. The ink comes from the app’s own handwriting.</p>
-    </div>
-    <div class="sheet">
-      <p class="alt">A student has written f of x equals x squared minus 6x plus 5, and its derivative 2x minus 6. Klera writes a hint: where is the slope zero?</p>
-      <span class="ink" data-ink="hint" style="--w:396;--h:135;--s:.86"></span>
-      <span class="ink" data-ink="words:where is the slope zero?" data-after="4400" style="--w:780;--h:85;--s:.68"></span>
-    </div>
+  <section class="quiz wrap" aria-labelledby="quiz-title">
+    <div class="intro"><h2 id="quiz-title">Do you know what you know?</h2><p class="lead">Five questions. They look easy. Say how sure you are before you see the answer.</p></div>
+    <div class="play" data-quiz></div>
   </section>
 
   <section class="part" id="features" aria-labelledby="features-title">
-    <div class="wrap head"><h2 id="features-title">What Klera does</h2></div>
+    <div class="wrap head"><h2 id="features-title">What Klera does</h2><p class="lead">For students who want more than a pass.</p></div>
 
     <div class="wrap mode" id="whiteboard">
       <div>
         <h3>The whiteboard</h3>
-        <p>For homework, or anything you’re stuck on. Write the problem or add a photo of it, and work it out by hand. Klera works on the same page, and you choose how much help you get.</p>
+        <p>You write, and it writes back. Work out any problem by hand, or put a photo of it on the board. Klera reads every line and answers in its own handwriting. You choose how much help you get.</p>
         <dl class="helps">
           <div><dt>Hint</dt><dd>A nudge in the right direction.</dd></div>
           <div><dt>Check</dt><dd>Which line went wrong, and why.</dd></div>
@@ -140,16 +165,25 @@
           <div><dt>Solve</dt><dd>The full working, written out and read aloud.</dd></div>
         </dl>
       </div>
-      <figure><picture><source media="(max-width:760px)" srcset="/assets/company/app-whiteboard-small.webp" width="1000" height="572"><img src="/assets/company/app-whiteboard.webp" width="1600" height="758" loading="lazy" alt="The whiteboard in the app. A student wrote 2x + 3 = 11, then 2x = 14. Klera marks the second line: take 3 away from both sides, 11 minus 3 is 8, not 14."></picture></figure>
+      <div class="snip" data-trap>
+        <p class="top" data-head aria-live="polite">One of these lines is wrong. Find it before Klera does.</p>
+        <div class="lines"></div>
+        <div class="end"><p data-note aria-live="polite"></p><button class="pill small" type="button" data-show>Show me</button></div>
+      </div>
     </div>
 
-    <div class="wrap mode" id="practice">
+    <div class="wrap mode other" id="practice">
       <div>
         <h3>Practice mode</h3>
-        <p>Pick your course and get questions written for it, sorted by topic and difficulty. Answer by hand, the way you will in the exam. Klera marks your working step by step, so you see where each mark was won or lost.</p>
-        <p>Didn’t get it? “Teach me” writes the solution out and talks you through it. Topics you find hard come back later.</p>
+        <p>Pick your course and get questions written for it, from the first idea to the hardest. Answer by hand, the way you will in the exam. Klera marks your working like an examiner, so you see where each mark was won or lost.</p>
+        <p>Didn’t get it? “Teach me” writes the solution out and talks you through it.</p>
       </div>
-      <figure><picture><source media="(max-width:760px)" srcset="/assets/company/app-practice-small.webp" width="1000" height="752"><img src="/assets/company/app-practice.webp" width="1600" height="942" loading="lazy" alt="Practice mode in the app. A trigonometry question for A Level, with handwritten working. Three lines have earned a mark, and the answer has 4 of 5 marks so far."></picture></figure>
+      <div class="snip" data-marked>
+        <div class="top"><b>IB Maths AA, Higher Level</b><span><strong data-total>0</strong> of 7 marks</span></div>
+        <p class="ask7">Show that 1 + e<sup>iθ</sup> = 2cos(θ/2) e<sup>iθ/2</sup>. Hence write 1 + e<sup>iπ/3</sup> in the form re<sup>iα</sup>, and find the modulus and argument of 1 + e<sup>4πi/3</sup>.</p>
+        <div class="lines"></div>
+        <div class="end"><p data-note><b>Look at this line.</b> A modulus can’t be negative.</p></div>
+      </div>
     </div>
 
     <div class="wrap courses" id="courses">
@@ -182,6 +216,17 @@
       </ul>
       <p class="wrap quiet tip">Klera speaks nine languages. The practice questions are in English. Klera can misread, so compare your work with the solution.</p>
     </div>
+  </section>
+
+  <section class="part wrap head own" id="own" aria-labelledby="own-title">
+    <h2 id="own-title">We built the hard parts ourselves.</h2>
+    <dl>
+      <div><dt>3,100 questions</dt><dd>Every one original, each with its own mark scheme.</dd></div>
+      <div><dt>36,000 answers</dt><dd>Worked answers we test our marking on every time we change it.</dd></div>
+      <div><dt>A hand of its own</dt><dd>Klera’s handwriting isn’t a font. Our engine forms every stroke as it writes.</dd></div>
+      <div><dt>A profile that grows</dt><dd>The longer you work with it, the better it fits you.</dd></div>
+      <div><dt>Private from the start</dt><dd>Nothing goes to AI until you allow it. Your boards stay on your iPad. No ads.</dd></div>
+    </dl>
   </section>
 
   <section class="ask pools" id="hello" aria-labelledby="hello-title">

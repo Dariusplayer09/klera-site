@@ -9,21 +9,31 @@
 > - Personalisation is what the page is about. Say what it does for the student (it picks up signals, keeps a learner
 >   profile, adapts), never how it works inside. Every signal named must be in the privacy policy; nothing about feelings,
 >   pencil speed or pressure. The app shows the student no profile page, so the site doesn't promise one.
-> - "Which one sounds like you?" is an example that works without JavaScript (radio buttons and `:has`).
+> - The page also has to impress parents, investors and people who might join, so it shows what is hard about Klera and
+>   lets the visitor try things that are not easy. Filip, 2026-12-30: "extremely premium", "not so simple".
+> - Two dark parts and no more: the three problems (`assets/company/stage.js`) and the quiz (`quiz.js`). Each problem is
+>   something you do: take the AI away, change the explanation, move the light.
+> - The learner profile (`profile.js`) is a demonstration and says so: in the app there are no dials. Its nine lines are
+>   things Klera really changes; the blacked-out rows say that we keep the rest to ourselves. It never says how.
+> - The tape of schools: names in Fraunces on denim, with round badges we made ourselves. No crests or logos: Oxford,
+>   Cambridge, MIT and Stanford forbid their use where it looks like an endorsement. The heading, "For students at, and on
+>   their way to, places like these", doesn't claim that students there use Klera; only Bocconi is named as using it. Write "used by students at" for another
+>   school once a student there really does. It moves left to right, stops under the pointer and with its button, and
+>   stands still with reduced motion.
 > - What Klera does, in this order: the whiteboard, practice mode, the IB and A Level courses, getting ready for exams.
->   The two pictures are the app's own screens (`Tools/checks/check.sh screens board-mark+land page-marked+land` in the
->   app repo, cropped, nothing painted over). Take them again when those screens change. The other demonstration is ink
->   the app exported (`assets/kit/ink`).
+>   No pictures of the app: they looked poor and showed easy problems. Instead two pieces of ink the app exported
+>   (`snips.js`, `assets/kit/ink`): a line to find, and an IB Higher Level answer being marked. That question, its marks
+>   and the mistake are the app's own (aa-1.13-3).
 > - Question counts per course come from `NeuraBoard/Cambridge/practice_*.json` in the app repo, rounded down.
-> - A school or university is named only if a student there really uses Klera. Names in text, no crests or logos.
 > - There is no page for joining and none for investors: everybody writes to Filip or Darius, under "Say hello". The old
 >   addresses (`join/`, `investors/`, `for-investors/`, `for-engineers/`, `learner-profile/`) lead there or to the tutor.
 > - From the app's first screens: paper with three pools of colour, the waves of ink that wind into a symbol
->   (`assets/company/waves.js`, the arithmetic of `docs/design/onboarding/prototype.html` in the app's repo), a glass
->   panel and rows to choose from. The three problems are drawn in the same ink as the waves; the bulb fills as you learn.
+>   (`assets/company/waves.js`, the arithmetic of `docs/design/onboarding/prototype.html` in the app's repo), and
+>   glass panels.
 > - From the pins: four on the app's denim, one for each feature. The symbols are ours (`tools/pins-and-denim.mjs`),
 >   never Apple's.
-> - The drawing of the study is to scale (1.3 units for each percent) and the page says the study did not test Klera.
+> - The memory curve is an idea, not data, and says so. Its source is Dunlosky et al., 2013.
+> - The drawing of the study is to scale (`stage.js`) and the page says the study did not test Klera.
 > - Paper `#FBF8F0`, ink `#171307`, gold `#E9B11E`, blue `#3F7BD8` (text `#2B62BC`), copper `#DB7236` (text `#B4501A`).
 >   Fraunces for headings, Instrument Sans for text. Sentence case, no dashes, no arrows, no labels above headings.
 > - The rules on numbers, on naming exam boards, on Apple's symbols and on handwriting never being drawn in code still

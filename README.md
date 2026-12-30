@@ -16,7 +16,7 @@ paths and the waitlist fetch will not behave the way they do in production.
 ## Layout
 
     index.html              the company page: students' problems, the personal tutor, features, how to reach us
-    assets/company/         its styles (About uses them too), the waves (waves.js), the pins on denim (pins.js), pictures
+    assets/company/         its styles (About uses them too), waves.js, pins.js (denim), stage.js (the three problems), profile.js, quiz.js, snips.js
     about/ support/ privacy/   the other pages; assets/pages/ holds their styles and scripts
     go/                     every klera.tech/go/<name> link (vercel.json rewrite)
     assets/get.js           getting Klera onto an iPad, from any page: its header lists the attributes
