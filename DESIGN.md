@@ -17,8 +17,8 @@
 > - The rules on numbers, on naming exam boards, on Apple's symbols and on handwriting never being drawn in code still
 >   hold, and so do the sizes to check.
 
-> **From 2026-12-29 to 2026-12-30: one endless board** (in the history of `assets/home/`).
-> except its rules on never faking the product and on numbers, which still hold.
+> **From 2026-12-29 to 2026-12-30: one endless board** (in the history of `assets/home/`). It and everything below it is
+> history, except the rules on never faking the product and on numbers, which still hold.
 >
 > - The home page is one board. Scrolling moves a camera along a yellow line that turns out to be the word "why?".
 >   One swipe never goes further than the next place (`assets/home/main.js`, "getting about"); the page itself
