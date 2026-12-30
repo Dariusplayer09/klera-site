@@ -11,8 +11,8 @@
 >   pencil speed or pressure. The app shows the student no profile page, so the site doesn't promise one.
 > - The page also has to impress parents, investors and people who might join, so it shows what is hard about Klera and
 >   lets the visitor try things that are not easy. Filip, 2026-12-30: "extremely premium", "not so simple".
-> - Two dark parts and no more: the three problems (`assets/company/stage.js`) and the quiz (`quiz.js`). Each problem is
->   something you do: take the AI away, change the explanation, start the exam.
+> - Two dark parts and no more: the two problems (`assets/company/stage.js`) and the quiz (`quiz.js`). Each problem is
+>   something you do: take the AI away, give everyone their own explanation.
 > - The learner profile (`profile.js`) is a demonstration and says so: in the app there are no dials. Its nine lines are
 >   things Klera really changes; the blacked-out rows say that we keep the rest to ourselves. It never says how.
 > - "Used by students from" and the names (Filip, 2026-12-30): one quiet line under the first screen, drifting from left to
@@ -20,8 +20,9 @@
 >   device asks for less motion. Names only, no crests or logos: Oxford, Cambridge, MIT and Stanford forbid their use where
 >   it looks like an endorsement. The end of the page says that they are not partners. Take a name out as soon as nobody
 >   there uses Klera.
-> - The two smaller problems have to be clear without a word of instruction: a bulb is lit or it isn't, a topic is there or
->   it has fallen out. Wave patterns and a searchlight were tried and were "too complicated to understand".
+> - "The same explanation" (Filip, 2026-12-30: "make it more clear that it is bad, and then show how we fix it"): the problem
+>   and the answer in one picture with a switch, "In class" and "With Klera". Every drawing on this part has to say whether
+>   it shows the problem or Klera. No boxes. "You can't see your own gaps" was tried twice and taken out.
 > - What Klera does, in this order: the whiteboard, practice mode, the IB and A Level courses, getting ready for exams.
 >   No pictures of the app: they looked poor and showed easy problems. Instead two pieces of ink the app exported
 >   (`snips.js`, `assets/kit/ink`): a line to find, and an IB Higher Level answer being marked. That question, its marks

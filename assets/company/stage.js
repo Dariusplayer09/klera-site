@@ -1,5 +1,5 @@
-/* The three problems, on the dark part of the home page. Everything here answers the visitor: take the AI away, change the
-   explanation, start the exam. The drawing rests while it is off the screen; with reduced motion nothing plays by itself. */
+/* The two problems, on the dark part of the home page. Everything here answers the visitor: take the AI away, change how it
+   is explained. The drawings rest while they are off the screen; with reduced motion nothing plays by itself. */
 (() => {
   "use strict";
   const $ = (q) => document.querySelector(q), calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -62,31 +62,44 @@
     }, { threshold: .6 }).observe(fall);
   }
 
-  /* Plays by itself once somebody can see it, until they take over. */
-  const show = (el, act) => calm.matches || new IntersectionObserver(([e], eye) => { if (e.isIntersecting) { eye.disconnect(); act(); } }, { threshold: .7 }).observe(el);
-
-  /* 2. A class. Whichever way it is explained, it clicks for some of them. */
-  const lesson = $("[data-class]");
-  if (lesson) {
-    const CLICKS = { words: [1, 6, 9], picture: [0, 3, 4, 8, 11], example: [2, 5, 6, 10] }, ways = Object.keys(CLICKS);
-    const bulbs = lesson.querySelectorAll(".class i"), buttons = lesson.querySelectorAll("button"); let timer;
-    const explain = (way) => {
-      bulbs.forEach((b, i) => b.classList.toggle("on", CLICKS[way].includes(i)));
-      buttons.forEach((b) => b.setAttribute("aria-pressed", b.value === way)); lesson.querySelectorAll("[data-way]").forEach((p) => (p.hidden = p.dataset.way !== way));
+  /* 2. One explanation goes out to a whole class, and most of it never arrives. With Klera each gets one that fits. */
+  const minds = $("[data-minds]");
+  if (minds) {
+    const fig = minds.querySelector("figure"), bulbs = [...fig.querySelectorAll(".class i")], buttons = minds.querySelectorAll("button"), LIT = [3, 9, 12, 16, 19], COLUMNS = 7;
+    const GOLD = [242, 194, 63], GREY = [150, 160, 188], OWN = [[127, 168, 240], GOLD, [240, 138, 75]];
+    let fixed = false, touched = false, f = 0, size = "", from = [], to = [], tall = false;
+    const measure = () => {
+      const o = fig.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top, w: r.width, x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height / 2 }; };
+      const says = [...fig.querySelectorAll(".says p")].map(at); to = bulbs.map(at); tall = to[0].t > says[0].b - 4;
+      from = says.map((q, i) => (tall ? [i ? [.2, .5, .8][i - 1] * o.width : o.width * .3, Math.max(...says.map((s) => s.b)) + 14] : [Math.max(...says.map((s) => s.r)) + 18, q.y + (i ? 8 : 6)]));
     };
-    buttons.forEach((b) => b.addEventListener("click", () => { clearInterval(timer); explain(b.value); }));
-    show(lesson, () => { let n = 0; timer = setInterval(() => { explain(ways[++n % 3]); if (n === 3) clearInterval(timer); }, 2800); });
-  }
-
-  /* 3. Everything you know, the night before. Then somebody asks. */
-  const exam = $("[data-exam]");
-  if (exam) {
-    const button = exam.querySelector("button"), said = exam.querySelector(".said"); let touched = false;
-    const ask = (yes) => {
-      exam.classList.toggle("asked", yes); button.textContent = yes ? "Back to the night before" : "Start the exam";
-      const p = document.createElement("p"); p.textContent = yes ? "“Wait. How did the chain rule go?”" : "“I know all of this.”"; said.replaceChildren(p);
-    };
-    button.addEventListener("click", () => { touched = true; ask(!exam.classList.contains("asked")); });
-    show(exam, () => setTimeout(() => touched || ask(true), 3000));
+    const art = stage(minds.querySelector("canvas"), (ctx, w, h, t, dt) => {
+      ctx.save(); ctx.translate(20, 0);   // the canvas is 20 px wider on each side, so that no line is cut off
+      if (size !== w + "x" + h) { size = w + "x" + h; measure(); }
+      f = cl(f + (fixed ? dt / 1.6 : -dt / .8)); ctx.lineCap = "round";
+      bulbs.forEach((bulb, i) => {
+        const lit = LIT.includes(i), column = i % COLUMNS, kind = tall ? Math.floor(column / 2.34) : Math.floor(i / COLUMNS), k = ease(f * 1.7 - rnd(i + 3) * .7), a = from[0], b = from[kind + 1], end = to[i];
+        /* Like a wire: along its own lane, beside the others, then up into the bulb. */
+        const x0 = mix(a[0], b[0], k), y0 = mix(a[1], b[1], k), x1 = end.x - end.w * .03, y1 = end.b, lane = tall ? end.l - 4 : end.b + 20, reach = lit ? 1 : mix(.42 + .3 * rnd(i + 20), 1, k);
+        const c = (lit ? GOLD : GREY).map((v, n) => Math.round(mix(v, OWN[kind][n], k))).join(), g = ctx.createLinearGradient(x0, y0, x1, y1), on = lit || k > .93;
+        g.addColorStop(0, `rgba(${c},.95)`); g.addColorStop(reach * .5, `rgba(${c},.75)`); g.addColorStop(reach, `rgba(${c},${lit ? .95 : k * .95})`);
+        for (let n = 0; n < 3; n++) {
+          const beside = ((tall ? Math.floor(i / COLUMNS) * 2.4 : column) - 3 + (n - 1) * .8) * 1.5;
+          ctx.beginPath();
+          for (let j = 0; j <= 48; j++) {
+            const u = j / 48, into = ease(u * 2.1), up = ease((u - (tall ? .84 : .9)) / (tall ? .16 : .1)), sway = Math.sin(u * 9 + t * 1.3 + i * 1.7 + n * 2.1) * 3.4 * Math.sin(u * Math.PI);
+            const x = tall ? mix(mix(x0, lane + beside, into), x1, up) + sway : mix(x0, x1, u), y = tall ? mix(y0, y1 + 8, u) - up * 8 : mix(mix(y0, lane + beside, into), y1, up) + sway;
+            j ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+          }
+          ctx.strokeStyle = g; ctx.lineWidth = n === 1 ? 2 : 1.1; ctx.stroke();
+        }
+        if (bulb.classList.contains("on") !== on) bulb.classList.toggle("on", on);
+      });
+      ctx.restore();
+    });
+    const turn = (yes) => { fixed = yes; minds.classList.toggle("fixed", yes); buttons.forEach((b, i) => b.setAttribute("aria-pressed", !!i === yes)); art.again(); };
+    buttons.forEach((b, i) => b.addEventListener("click", () => { touched = true; turn(!!i); }));
+    document.fonts?.ready.then(() => { size = ""; art.again(); });
+    if (!calm.matches) new IntersectionObserver(([e], eye) => { if (e.isIntersecting) { eye.disconnect(); setTimeout(() => touched || turn(true), 4200); } }, { threshold: .7 }).observe(fig);
   }
 })();
