@@ -1,159 +1,21 @@
-<!doctype html>
-<html lang="en-GB">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Join us: Klera</title>
-<meta name="description" content="Students who love building, and investors who back education and AI: come and talk to the two of us.">
-<meta name="theme-color" content="#FBF8F0">
-<!-- Still the 1.0 picture: swap for the new share image. -->
-<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="preload" href="/assets/kit/fonts/fraunces-144-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/kit/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/pages/pages.css">
-<style>
-  .top{padding-top:clamp(28px,6vw,76px)}
-  .top h1{max-width:13ch}
-  .top p{margin-top:20px;max-width:34em}
-  .top .sign{right:5%;top:0;width:min(27%,310px)}
-
-  /* the working so far, and an empty line */
-  .work{display:grid;grid-template-columns:1fr 1.55fr;gap:20px clamp(32px,6vw,90px);margin-top:clamp(56px,8vw,104px);align-items:start}
-  .work h2+p{margin-top:16px}
-  .work ol{list-style:none;padding:0;counter-reset:n}
-  .work li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;align-items:baseline;padding:15px 0;border-top:1px solid var(--line)}
-  .work li::before{content:counter(n);font:500 1.35rem/1 Fraunces,Georgia,serif;color:var(--amber)}
-  .yours{border:2px dashed #D9C88F;border-radius:4px;background:#FBF8F0B0;padding:30px 28px 28px;margin-top:6px}
-  .yours .ink{--s:1.02}
-  .yours fieldset{border:0;padding:0;margin:20px 0 0;min-width:0}
-  .yours legend{padding:0;font-weight:600}
-  .yours .picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .yours .send{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
-  html:not(.js) .yours fieldset{display:none}
-
-  .invest{display:grid;grid-template-columns:1fr 1.55fr;gap:20px clamp(32px,6vw,90px);margin-top:clamp(76px,10vw,130px);align-items:start}
-  .invest .pill{margin-top:20px}
-  .us{margin-top:clamp(76px,10vw,130px)}
-  .us>div{display:flex;flex-wrap:wrap;gap:32px clamp(32px,6vw,90px);margin-top:26px}
-  .us article{display:grid;grid-template-columns:120px auto;gap:4px 20px;align-items:center}
-  .us .photo div{overflow:hidden;aspect-ratio:1}
-  .us .f img{width:160%;max-width:none;margin:-6% 0 0 -30%}
-  .us h3 span{display:block;margin-top:4px;font:400 16px/1.35 Instrument,sans-serif;letter-spacing:0;color:var(--soft)}
-  @media (min-width:821px){.work>:first-child{position:sticky;top:96px}}
-  @media (max-width:820px){.work,.invest{grid-template-columns:1fr}}
-  @media (max-width:640px){
-    .top .sign{right:-4%;top:-8px;width:32%}
-    .yours{padding:24px 18px 22px}
-    .yours .send .pill{width:100%}
-    .us article{grid-template-columns:104px 1fr;gap:4px 18px}
-  }
-</style>
-<script>document.documentElement.classList.add("js")</script>
-<script src="/assets/get.js"></script>
-<script src="/assets/site.js" defer></script>
-<script src="/assets/kit/ink.js" defer></script>
-<script src="/assets/pages/pages.js" defer></script>
-<script>/* the old copy on GitHub Pages: on to the real address */if (location.hostname.endsWith("github.io")) location.replace("https://klera.tech" + location.pathname.replace(/^\/klera-site/, "") + location.search + location.hash);</script>
-<link rel="canonical" href="https://klera.tech/join/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://klera.tech/join/">
-<meta property="og:title" content="Join us: Klera">
-<meta property="og:description" content="Students who love building, and investors who back education and AI: come and talk to the two of us.">
-<meta property="og:image" content="https://klera.tech/assets/share.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<meta name="apple-itunes-app" content="app-id=6826322672">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This page moved</title>
+<link rel="canonical" href="../">
+<meta http-equiv="refresh" content="0; url=../#hello">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../assets/klera.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to the page</a>
-
-<header class="bar">
-  <a class="mark" href="/" aria-label="Klera, home"><img src="/assets/pages/mark.svg" alt="" width="36" height="36"><span>Klera</span></a>
-  <nav aria-label="Pages">
-    <a href="/#problem">The problem</a><a href="/#solving">What we’re solving</a><a href="/about/">About us</a><a href="/join/" aria-current="page">Join us</a>
-    <a class="pill small for-laptop" data-store="nav" href="https://apps.apple.com/gb/app/id6826322672">Get Klera for iPad</a><a class="pill small for-ipad" data-store="nav" href="https://apps.apple.com/gb/app/id6826322672">Get Klera</a><button class="pill small for-phone if-share" type="button" data-get-send>Send to my iPad</button><a class="pill small for-phone if-no-share" href="/go/">Send to my iPad</a>
-  </nav>
-</header>
-
-<main id="main">
-  <header class="top wrap">
-    <span class="sign" data-ink="quadratic" data-pick="27,28"></span>
-    <h1>Help us build the tutor every student deserves.</h1>
-    <p>Klera is live on the App Store. We’re a small team of students in Milan, and we want to talk to people who’d like to build it with us, or back it.</p>
-  </header>
-
-  <section class="work wrap" aria-labelledby="work">
-    <div>
-      <h2 id="work">Our working so far</h2>
-      <p>If you build things for fun and want to work on something students actually use, we’d love to hear from you.</p>
-    </div>
-    <div>
-      <ol>
-        <li>Klera reads handwritten maths and science on an iPad, and writes back by hand.</li>
-        <li>Lessons you can move, and a trainer for proofs.</li>
-        <li>Over 3,100 original practice questions, with marks for your working.</li>
-        <li>Timed papers, and a study plan up to your exams.</li>
-        <li>Nine languages. The practice questions are in English.</li>
-      </ol>
-      <div class="yours">
-        <span class="ink" data-ink="words:your turn" data-after="300" style="--w:292;--h:80"><span class="alt">Klera writes: your turn.</span></span>
-        <fieldset>
-          <legend>What are you good at?</legend>
-          <div class="picks" id="picks">
-            <button class="tool" type="button" aria-pressed="false" data-say="AI">AI and LLMs</button><button class="tool" type="button" aria-pressed="false" data-say="data">Data</button><button class="tool" type="button" aria-pressed="false" data-say="iOS">iOS and Swift</button><button class="tool" type="button" aria-pressed="false" data-say="design">Design</button><button class="tool" type="button" aria-pressed="false" data-say="growth">Growth</button>
-          </div>
-        </fieldset>
-        <div class="send"><a class="pill" id="send" href="mailto:filip@klera.tech?subject=I%20want%20to%20build%20Klera">Write to us</a><p class="quiet">Tell us what you’ve made. A link beats a CV.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="invest wrap" aria-labelledby="invest">
-    <h2 id="invest">Investors</h2>
-    <div>
-      <p>Klera is on the App Store across Europe, in the United States and in many other countries. If you back education or AI and want to hear where we’re going, we’d like to talk. We’ll send the deck and find a time.</p>
-      <a class="pill" href="mailto:filip@klera.tech?subject=Investing%20in%20Klera">Get in touch</a>
-    </div>
-  </section>
-
-  <section class="us wrap" aria-labelledby="us">
-    <h2 id="us">You’d be talking to us</h2>
-    <div>
-      <article>
-        <div class="photo f"><div><img src="/assets/photos/filip.jpg" width="400" height="400" alt="Portrait of Filip Lukasiewicz" loading="lazy"></div></div>
-        <div><h3>Filip Lukasiewicz<span>Co-founder and CEO</span></h3><a class="mail" href="mailto:filip@klera.tech">filip@klera.tech</a></div>
-      </article>
-      <article>
-        <div class="photo"><div><img src="/assets/photos/darius.webp" width="320" height="320" alt="Portrait of Darius Farcas" loading="lazy"></div></div>
-        <div><h3>Darius Farcas<span>Co-founder, product and engineering</span></h3><a class="mail" href="mailto:darius@klera.tech">darius@klera.tech</a></div>
-      </article>
-    </div>
-  </section>
+<main id="main" class="section wrap">
+  <h1>This page moved</h1>
+  <p class="lead">It is now <a href="../#hello">Write to us</a>.</p>
+  <p><a class="btn" href="../#hello">Continue</a></p>
 </main>
-
-<footer class="foot wrap">
-  <div>
-    <p>The ink on this page is written by Klera’s own hand, the one in the app.</p>
-    <p>© 2026 Klera. iPad and Apple Pencil are trademarks of Apple Inc.</p>
-  </div>
-  <nav class="links" aria-label="More pages"><a href="/">Home</a><a href="/about/">About us</a><a href="/support/">Support</a><a href="/join/" aria-current="page">Join us</a><a href="/privacy/">Privacy</a><a href="mailto:filip@klera.tech">filip@klera.tech</a></nav>
-</footer>
-
-<script>
-/* What you pick is written into the email, so the first line is done. */
-(() => {
-  const send = document.getElementById("send"), picks = document.getElementById("picks"), empty = send.href;
-  picks.addEventListener("click", (e) => {
-    const button = e.target.closest("button");
-    if (!button) return;
-    button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") !== "true");
-    const good = [...picks.querySelectorAll("[aria-pressed=true]")].map((b) => b.dataset.say);
-    const list = good.length > 1 ? good.slice(0, -1).join(", ") + " and " + good.at(-1) : good[0];
-    send.textContent = list ? "Write to us about " + (good.length > 2 ? "all " + ["three", "four", "five"][good.length - 3] : list) : "Write to us";
-    send.href = list ? "mailto:filip@klera.tech?subject=" + encodeURIComponent("I want to build Klera: " + list) + "&body=" + encodeURIComponent("Hi Filip and Darius,\n\nI’d like to help with " + list + ".\n\nSomething I’ve made: \n") : empty;
-  });
-})();
-</script>
 </body>
 </html>

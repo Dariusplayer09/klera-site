@@ -1,17 +1,24 @@
 # Klera site design system
 
-> **The site since 2026-12-30: a company page.** Filip: the board was "cool but not useful"; the site should be about
-> the company, the problem, about us and what we are solving, with something of the app's first screens and the pins.
+> **The site since 2026-12-30: a company page in plain words.** Filip: the board was "cool but not useful", and the
+> first company page was "too hard to understand". So: what students struggle with, the personal tutor we are building,
+> what Klera does, the two of us, two email addresses.
 >
-> - The app is not on the site: no tour, no screens, no demonstrations. One button to the App Store, and that's all.
-> - The page scrolls like any other. Nothing moves the reader, hides behind scrolling or waits to appear.
+> - One idea for each part: a heading of at most nine words, one short paragraph, one picture. If a sentence needs
+>   reading twice, it goes.
+> - Personalisation is what the page is about. Say what it does for the student (it picks up signals, keeps a learner
+>   profile, adapts), never how it works inside. Every signal named must be in the privacy policy; nothing about feelings,
+>   pencil speed or pressure. The app shows the student no profile page, so the site doesn't promise one.
+> - "Which one sounds like you?" is an example that works without JavaScript (radio buttons and `:has`).
+> - The app itself is not pictured: no screens, no tour. The one demonstration is ink the app exported (`assets/kit/ink`).
+> - There is no page for joining and none for investors: everybody writes to Filip or Darius, under "Say hello". The old
+>   addresses (`join/`, `investors/`, `for-investors/`, `for-engineers/`, `learner-profile/`) lead there or to the tutor.
 > - From the app's first screens: paper with three pools of colour, the waves of ink that wind into a symbol
->   (`assets/company/waves.js`, the arithmetic of `docs/design/onboarding/prototype.html` in the app's repo), a big
->   Fraunces title bottom left with one glass panel bottom right, and rows to choose from at the end. The waves are the
->   only thing that moves by itself.
-> - From the pins: four on the app's denim, one for each thing we believe, and each symbol means what its text says
->   (root, sum, a small change, no limit). The symbols are ours (`tools/pins-and-denim.mjs`), never Apple's.
-> - The chart is drawn to scale (2.4 px for each percent) from the study it names, and says the study did not test Klera.
+>   (`assets/company/waves.js`, the arithmetic of `docs/design/onboarding/prototype.html` in the app's repo), a glass
+>   panel and rows to choose from. The three problems are drawn in the same ink as the waves; the bulb fills as you learn.
+> - From the pins: four on the app's denim, one for each feature. The symbols are ours (`tools/pins-and-denim.mjs`),
+>   never Apple's.
+> - The drawing of the study is to scale (1.3 units for each percent) and the page says the study did not test Klera.
 > - Paper `#FBF8F0`, ink `#171307`, gold `#E9B11E`, blue `#3F7BD8` (text `#2B62BC`), copper `#DB7236` (text `#B4501A`).
 >   Fraunces for headings, Instrument Sans for text. Sentence case, no dashes, no arrows, no labels above headings.
 > - The rules on numbers, on naming exam boards, on Apple's symbols and on handwriting never being drawn in code still

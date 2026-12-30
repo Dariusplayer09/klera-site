@@ -15,9 +15,9 @@ paths and the waitlist fetch will not behave the way they do in production.
 
 ## Layout
 
-    index.html              the company page: the problem, what we are solving, the two of us, how to reach us
+    index.html              the company page: students' problems, the personal tutor, features, how to reach us
     assets/company/         its styles (About uses them too), the waves (waves.js), the pins on denim (pins.js), pictures
-    about/ join/ support/ privacy/   the other pages; assets/pages/ holds their styles and scripts
+    about/ support/ privacy/   the other pages; assets/pages/ holds their styles and scripts
     go/                     every klera.tech/go/<name> link (vercel.json rewrite)
     assets/get.js           getting Klera onto an iPad, from any page: its header lists the attributes
     assets/qr.js            the QR code maker it uses
@@ -27,7 +27,7 @@ paths and the waitlist fetch will not behave the way they do in production.
     assets/kit/klera-engine.js   draws the bulb's movements, exported from the app
     assets/share.jpg        the picture shown when somebody shares a link
     tools/check.mjs         finds overflow, small buttons and low contrast; tools/shoot.mjs takes pictures
-    exams/ for-*/ how-it-works/ investors/ learner-profile/   redirects from old addresses
+    exams/ for-*/ how-it-works/ investors/ join/ learner-profile/   redirects from old addresses
     tools/old-site/         the generator of the site before 2026-12-29. Don't run it: it overwrites the pages
     supabase/waitlist.sql   the newsletter table, run once per project
 

@@ -213,7 +213,7 @@ const [a, b, ...others] = await Promise.all([...pages.map((t) => walk(t, helper,
 
 /* ---- the report ---- */
 const say = console.log, list = (title, items, max = 14) => { say(`  ${items.length ? "!!" : "ok"} ${title}${items.length ? `: ${items.length}` : ""}`); items.slice(0, max).forEach((x) => say(`       ${x}`)); if (items.length > max) say(`       … ${items.length - max} more`); };
-const bare = (s) => s.replace(/\s+/g, "").toLowerCase(), RULES = [["en or em dash", /[–—]/], ["exclamation mark", /!/], ["banned word", /supercharg|unlock|seamless|elevat|AI[- ]powered/i], ["not allowed by the brief", /past papers?|\bfriends\b|learner profile|remembers|notices|openai|elevenlabs|trusted by/i], ["emoji", /(?![©®™↔-↪])\p{Extended_Pictographic}/u]];
+const bare = (s) => s.replace(/\s+/g, "").toLowerCase(), RULES = [["en or em dash", /[–—]/], ["exclamation mark", /!/], ["banned word", /supercharg|unlock|seamless|elevat|AI[- ]powered/i], ["not allowed by the brief", /past papers?|\bfriends\b|remembers|notices|openai|elevenlabs|trusted by/i], ["emoji", /(?![©®™↔-↪])\p{Extended_Pictographic}/u]];
 say(`${url}   load average ${load}, ${Math.round((Date.now() - began) / 1000)} s`);
 [a, b].forEach((r, i) => {
   const t = pages[i]; say(`\n== ${t.W}x${t.H}   ${t.tall} px tall, ${(t.tall / t.H).toFixed(1)} screens`);
