@@ -1,0 +1,191 @@
+/* Version A, "The problem first": only what differs from assets/company/company.css.
+   Night is a problem and paper is Klera's answer, all the way down. In the second problem "With Klera" turns the light on. */
+
+/* the first screen */
+.hero h1{font-size:clamp(2.55rem,1.35rem + 3.4vw,4.45rem);max-width:none}
+.hero h1 span{display:block}
+@media (min-width:1101px){.hero h1 span{white-space:nowrap}}
+@media (min-width:761px){.hero{padding-bottom:clamp(28px,3vw,44px)}}
+.pill.line{box-shadow:inset 0 0 0 1.5px #17130738;background:none;color:var(--ink)}
+.pill.line:hover{background:#FFFFFFA6}
+.hero .glass .quiet{font-size:15.5px;color:#51492F}
+.js .no-js{display:none}
+
+/* a heading and its words, side by side */
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px clamp(32px,6vw,96px);align-items:start}
+.side .lead{max-width:30em}
+.side h2+.lead{margin-top:0;padding-top:.35em}
+.part{margin-top:clamp(88px,9.4vw,136px)}
+
+/* the first problem */
+.night{margin-top:clamp(48px,5vw,72px);padding:clamp(72px,7.6vw,110px) 0 clamp(56px,6vw,84px)}
+.night h2{font-size:clamp(2.4rem,1.35rem + 3.3vw,4.4rem);max-width:16ch}
+.fall{margin-top:0}
+.fall>div{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end}
+.fall figure{height:clamp(420px,40vw,570px);margin-top:clamp(24px,2.6vw,38px)}
+.fall .big{min-width:10.5em}
+.night .source{margin-top:16px}
+.fall .no-js{margin-top:20px;max-width:34em}
+
+/* Klera's own hand between the problem and the answer */
+#features{margin-top:clamp(72px,8vw,116px)}
+#features .ink{--s:.76;margin:6px 0 22px}
+
+/* the two panels: on a laptop each is one poster that fits the screen, with the page at its right */
+.panel .words{position:relative}
+.panel .lead{max-width:24em}
+.panel .text{margin-top:22px}
+.panel .words>.quiet{margin-top:18px;font-size:15.5px;color:#4B3E17}
+.panel .snip{padding:clamp(22px,2.4vw,34px)}
+.snip .lines{margin:22px 0 12px}
+[data-trap] .lines{width:min(100%,calc(var(--w)*.76px))}
+[data-marked] .lines{width:min(calc(100% - 44px),calc(var(--w)*.58px));margin:18px 0 8px}
+[data-marked] .ask7{font-size:15.5px;line-height:1.55}.ask7 span{white-space:nowrap}
+[data-marked] .top span{opacity:0;transition:opacity .3s}
+[data-marked]:has(.chip.in) .top span{opacity:1}
+[data-marked] .chip{font-size:13px;padding-block:3px}
+@media (min-width:1001px){
+  .panel{display:grid;grid-template-columns:minmax(0,1fr) clamp(380px,35vw,480px);gap:0 clamp(28px,3vw,48px);align-items:start;padding:clamp(48px,5vw,72px)}
+  .panel h3{font-size:clamp(4.4rem,11.4vw - 2.6rem,7.6rem);white-space:nowrap}
+  .panel .text{max-width:31em}
+  .helps{max-width:27.5em;margin-top:30px}.helps div{padding:15px 0}
+  .panel .wind{right:auto;top:auto}
+  .blue .wind{left:26%;bottom:2%;width:48%;height:62%;-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%)}
+  .gold .wind{left:0;bottom:0;width:58%;height:49%}
+}
+
+#try,#marked{scroll-margin-top:8px}
+[data-trap]:not(.found) [data-note]:empty::before{content:"Tap the wrong line.";color:var(--soft)}
+/* room for the longest of the three problems, so nothing jumps after a tap */
+@media (max-width:760px),(min-width:1001px){
+  [data-trap]{display:grid;grid-template:auto 1fr auto/minmax(0,1fr);min-height:664px}
+  [data-trap] .top{min-height:3em}
+  [data-trap] .lines{align-self:start;width:min(100%,calc(var(--w)*.7px))}
+}
+@media (max-width:760px){[data-trap]{min-height:640px}}
+
+/* the second problem, and the light */
+.minds{margin-top:clamp(88px,9.4vw,136px);position:relative;isolation:isolate;transition:color 0s .35s}
+.minds .source,.switch button{transition:color 0s .35s}
+.switch{transition:background-color 0s .35s,box-shadow 0s .35s}
+.minds>.day{position:absolute;z-index:-1;inset:-1px 0;opacity:0;transition:opacity 1s cubic-bezier(.4,0,.3,1);background:radial-gradient(44% 38% at 71% 58%,#FBE39A 0,#FBE39A00 100%),radial-gradient(34% 36% at 10% 60%,#C6D6F5 0,#C6D6F500 100%),var(--paper)}
+.minds.fixed>.day{opacity:1}
+/* the light comes on when the bulbs are in the middle of the screen: the new heading is low enough to be read then */
+.minds h2{max-width:none;align-items:end}
+.minds h2 .dim span{display:block}
+.turn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 36px;align-items:center;margin-top:clamp(24px,2.6vw,36px)}
+.turn .switch{margin-top:0}
+/* heading, bulbs, then the sentence and the switch: the new heading is right above the bulbs when they light up */
+.minds .wrap{display:flex;flex-direction:column}.minds .turn{order:1}.minds .source{order:2}
+.two{display:grid}.two>*{grid-area:1/1;transition:opacity .5s,translate .7s cubic-bezier(.2,.8,.3,1)}
+.lit{opacity:0;visibility:hidden;translate:0 16px}
+.fixed .lit{opacity:1;visibility:visible;translate:0 0;transition-delay:.25s}
+.fixed .dim{opacity:0;visibility:hidden;translate:0 -12px}
+.minds figure{gap:clamp(80px,9vw,130px);min-height:clamp(390px,31vw,440px)}
+/* the words change colour in one step while the light comes up, so nothing is repainted on the way */
+.fixed{color:var(--ink)}
+.fixed .switch{background:#1713070D;box-shadow:inset 0 0 0 1px #17130717}
+.fixed .switch button{color:var(--ink)}
+.fixed .says span,.fixed .source{color:var(--soft)}
+.fixed .c0{color:#2B62BC}.fixed .c1{color:#7A4E00}.fixed .c2{color:#A5430F}
+html:not(.js) .minds .two{display:block}
+html:not(.js) .minds .lit{opacity:1;visibility:visible;translate:none;display:block;margin-top:14px}
+.minds+.part{margin-top:clamp(40px,4.4vw,64px)}
+
+/* the learner profile: three students, one shape, five answers. The dials are there for profile.js only */
+.lab{margin-top:clamp(28px,3vw,44px);grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.06fr)}
+.lab .people3{display:grid;gap:8px}
+.lab .people3 span{min-height:58px;padding:0 22px;border-radius:29px;font-size:17px}
+.lab .people3 legend{margin-bottom:12px}
+.lab .set{gap:12px}
+.lab .note{font-size:15px;line-height:1.45;color:var(--soft)}
+.lab canvas{aspect-ratio:1/1.14}
+
+/* what helps you remember: straight on the paper, as wide as the text */
+.memory{padding:0;border-radius:0;box-shadow:none;background:none;margin-top:clamp(36px,4vw,60px)}
+.memory .kept{stroke-width:7}
+.memory .tall{display:none}
+.memory .t1{left:9%;top:0}.memory .t3{left:46%;bottom:25%}.memory .t4{right:5.2%;top:0}
+.meta{margin-top:clamp(20px,2.4vw,34px)}
+.meta .source{margin-top:.2em}
+
+/* IB, A Levels and exams are one part */
+.courses{margin-top:0}
+.boards{margin-top:clamp(28px,3vw,44px)}
+.boards h3{font:600 1rem/1.4 Instrument,sans-serif;letter-spacing:0;color:var(--soft)}
+.boards p{color:var(--soft);font-size:16px}
+.boards li{padding:13px 0;grid-template-columns:minmax(0,1fr) auto}
+.boards li span:last-child{grid-column:auto;text-align:right;font-size:inherit;color:inherit}
+.cloth{margin-top:clamp(44px,4.6vw,68px)}
+.cloth h3{font:500 1.625rem/1.12 Fraunces,Georgia,serif;letter-spacing:-.012em;text-wrap:balance}
+.cloth h3+p{margin-top:8px}
+.cloth li{grid-template-rows:clamp(230px,21vw,300px) auto}
+.denim{height:clamp(230px,21vw,300px)}
+.pin{width:min(100%,228px)}
+
+/* what is ours, and what stays yours */
+.own dl{margin-top:clamp(36px,5.2vw,76px)}
+#own>.wind{top:-116px}
+.own dl div{padding:clamp(18px,1.9vw,26px) 0}
+.own dt{font-size:clamp(1.6rem,1.25rem + 1.1vw,2.25rem)}
+.private a{display:inline-block;padding-block:9px;margin-block:-9px}
+.private{margin-top:clamp(64px,6.6vw,96px)}
+
+.ask{padding-top:clamp(96px,9vw,130px)}
+.get{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:26px}
+.get .why{padding-block:12px}
+.get+.quiet{margin-top:12px;font-size:15.5px;color:#51492F}
+
+@media (max-width:1000px){
+  .fall>div,.side{grid-template-columns:minmax(0,1fr)}
+  .panel .words+.snip{margin-top:32px}
+  #own>.wind{top:-80px}
+  .cloth li{grid-template-rows:auto}
+  .pin{width:100%}
+  .lab{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+}
+/* an iPad held upright: the symbol beside the words, and on the card the ink beside what is said about it */
+@media (min-width:761px) and (max-width:1000px){
+  .panel .words{padding-right:33%}
+  .panel h3{white-space:nowrap}
+  .panel .wind{top:130px;width:40%;height:330px}
+  .panel .snip{display:grid;grid-template:auto auto 1fr/minmax(0,1fr) auto;column-gap:36px;align-items:start}
+  .panel .snip .top{flex-wrap:wrap}
+  .panel .snip .lines{grid-area:1/2/4/3;margin:0}
+  [data-trap] .lines{width:min(370px,calc(var(--w)*.76px))}
+  [data-marked] .lines{width:calc(var(--w)*.58px);margin-right:40px!important}
+  .panel .snip .end{grid-row:3;align-self:end;flex-direction:column;align-items:start}
+}
+@media (max-width:760px){
+  .hero{--tall:min(68svh,660px);padding-top:calc(var(--tall)*.62);gap:20px}
+  .hero p{margin-top:16px}
+  #goal{padding-top:0}
+  .lab{grid-template-columns:minmax(0,1fr)}
+  .lab canvas{width:min(100%,280px);margin-inline:auto}
+  .lab .people3{display:flex}
+  .lab .people3 span{min-height:48px;padding:0 16px;font-size:15.5px}
+  /* what a tap changes in words comes right under the three students, then the shape */
+  .lab .set{order:-1}.lab figure{order:1}
+  /* the thing to try comes before the list of what it can do */
+  .blue{display:flex;flex-direction:column}.blue .words{display:contents}.blue .snip{order:1}.blue .helps{order:2;margin-top:28px}
+  .minds figure{gap:64px;min-height:0;margin-top:26px}
+  .minds .turn{grid-template-columns:minmax(0,1fr);margin-top:30px}.turn .switch{justify-self:start;order:1;margin-top:8px}
+  .says .one{font-size:2.25rem;line-height:1.1}
+  .class{gap:22px 10px}
+  .memory{padding:50px 0 0}.memory .wide{display:none}.memory .tall{display:block}
+  .memory .tall .kept{stroke-width:4.5}.memory .tall .once{stroke-width:2.5;stroke-dasharray:1 7}.memory .tall .day{stroke-width:2}.memory .tall circle{r:6.5px;stroke-width:2.5}
+  .memory .t1{left:0;top:0;max-width:13.5em}.memory .t4{right:0;top:0}.memory .t3{left:44%;top:auto;bottom:25%}
+  #own>.wind{top:0}
+  .panel .words+.snip{margin-top:26px}
+  .snip .top{flex-wrap:nowrap}
+  .fall .big{min-width:7em}.fall .down{min-width:8.6em}
+}
+
+/* less work for an old iPad: no blur where only smooth colour lies behind, no filter that changes while the light comes on */
+.away .bar{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none}
+.glass{-webkit-backdrop-filter:none;backdrop-filter:none}
+.class i{transition:opacity .45s,scale .45s cubic-bezier(.3,1.7,.5,1)}
+
+.night :focus-visible{outline-color:#F2C23F}
+.night.fixed :focus-visible{outline-color:#7A4E00}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

@@ -1,0 +1,157 @@
+/* Version C, "The big idea first": only what differs from assets/company/company.css.
+   Three large panels carry the page: what Klera knows about you, the whiteboard, practice mode. */
+.part{margin-top:clamp(84px,8.6vw,124px)}
+.panel h2{font-size:clamp(3.1rem,1.2rem + 7.6vw,7.75rem);line-height:.9;letter-spacing:-.035em}
+.away .bar{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none}
+.hero .quiet a{display:inline-block;padding-block:12px;margin-bottom:-10px}
+.hero .pill.white{box-shadow:inset 0 0 0 1.5px #17130726}
+.nojs{display:none}
+html:not(.js) .nojs{display:inline}
+html:not(.js) :is(.fit canvas,.fit .core,.fit .slip,.wrote>h3:first-child,.you .people3){display:none}
+
+/* 1. The big idea: what a student writes goes in, the profile takes shape, what Klera does comes out (c.js draws it) */
+.you{--pad:clamp(32px,5.4vw,84px);padding-top:clamp(36px,4vw,58px);padding-bottom:clamp(28px,3.4vw,48px);margin-top:clamp(36px,4vw,56px);box-shadow:inset 0 0 0 1px #17130712}
+.you h2{font-size:clamp(2.6rem,1.2rem + 5.6vw,6.25rem);line-height:.95;letter-spacing:-.03em}
+.you .lead{max-width:41em}
+:is(.you,.night) .lead{text-wrap:balance}
+.you .people3{margin-top:clamp(20px,1.8vw,26px)}
+.you .people3 span{background:#FFF;box-shadow:inset 0 0 0 1.5px #17130726}
+.fit{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.4fr) minmax(0,1.04fr);gap:0 clamp(28px,3vw,48px);align-items:center;min-height:clamp(430px,32vw,470px);margin-top:clamp(14px,1.2vw,18px)}
+.fit>canvas{position:absolute;z-index:-1;left:calc(-1*var(--pad));top:-44px;width:calc(100% + 2*var(--pad));height:calc(100% + 88px);pointer-events:none}
+.fit h3{font:600 16px/1.4 Instrument,sans-serif;letter-spacing:0;color:var(--soft)}
+.wrote .ink{margin-top:14px}
+.wrote .ink::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:3px;border-radius:2px;background:#C0341D}
+.slip{margin-top:18px;font-weight:600;color:#A32A16}
+.wrote .who{margin-top:18px}
+.wrote ul{list-style:none;padding:0;margin-top:6px}
+.wrote li,.gets dd{margin:0;font:500 1.3125rem/1.18 Fraunces,Georgia,serif;letter-spacing:-.006em}
+.wrote li{padding:8px 0;border-top:1px solid #1713071F}
+.core{align-self:stretch;display:grid;place-content:center;text-align:center;font:500 1.375rem/1.08 Fraunces,Georgia,serif}
+.gets h3{padding-left:24px}
+.gets dl{margin-top:6px}
+.gets dl div{padding:9px 0 9px 24px}
+.gets dt{font-size:15px;line-height:1.35;color:var(--soft)}
+.gets dd{margin-top:2px}
+.gets .new dd,.wrote .new li{animation:new .6s cubic-bezier(.2,.8,.3,1)}
+.you .under{margin-top:clamp(20px,2.2vw,32px)}
+
+/* 2. Why it matters: one dark part, two problems, each with its picture */
+.night{padding:clamp(76px,8vw,118px) 0 clamp(64px,7vw,100px);margin-top:clamp(72px,7vw,100px)}
+.night h2{font-size:clamp(2.2rem,1.5rem + 2.5vw,3.6rem);line-height:1.02;max-width:none}
+.night .lead{margin-top:20px;max-width:41em}
+.minds{margin-top:0}
+.minds .switch{margin-top:clamp(24px,2.4vw,34px)}
+.minds .source{margin-top:24px}
+.fall{margin-top:clamp(84px,9vw,132px)}
+.fall figure{margin-top:clamp(12px,1.6vw,24px);height:clamp(420px,41vw,580px)}
+.fall .up{top:26%}
+.fall .source{margin-top:12px}
+
+/* 3. What we built ourselves, with a line in Klera's own hand */
+.duo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px clamp(28px,5vw,80px);align-items:end}
+.hand{margin:0}
+.hand figcaption{margin-top:18px;font-size:15px;color:var(--soft)}
+.own dl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 clamp(28px,5vw,80px);margin-top:clamp(36px,4.4vw,64px)}
+.own dl div{display:block;padding:clamp(22px,2.4vw,34px) 0 0}
+.own dt{font-size:clamp(3rem,1.6rem + 4vw,5.2rem)}
+.own dd{margin-top:12px;max-width:23em}
+.own dd b{font-weight:600}
+.own dd{text-wrap:balance}.own .lead{text-wrap:pretty}
+
+/* 4. The two modes: text and card start at the same height, and each card is as tall as its ink */
+.panel{overflow:hidden;overflow:clip}
+.does{margin-top:clamp(72px,7vw,100px)}
+.does .panel:first-child{margin-top:0}
+.panel .wind{height:clamp(220px,21.5vw,312px)}
+.mode>:not(.snip){position:sticky;top:104px}
+.mode>div>p:first-child{font-size:clamp(1.0625rem,1rem + .3vw,1.2rem)}
+.panel .mode{align-items:start;margin-top:clamp(32px,3.8vw,54px)}
+.lines{width:min(100%,calc(var(--w)*var(--z)*1px));margin:24px 0 16px}
+[data-trap]{--z:.74}[data-mark]{--z:.5}
+.helps div{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:baseline;padding:13px 0}
+.mode>div>.helps:first-child{margin-top:0}
+.helps dt{font:500 1.375rem/1.15 Fraunces,Georgia,serif;letter-spacing:-.008em}
+.helps .chip{position:static;display:inline-block;translate:none;scale:1;opacity:1;font-family:Instrument,sans-serif;letter-spacing:0}
+.mode .quiet{margin-top:0;padding-top:16px;border-top:1px solid #1713071F;color:#4A422C}
+[data-mark] .end{min-height:0;opacity:0;transition:opacity .5s .2s}[data-mark] .end.in{opacity:1}
+[data-mark] .end b{color:#A32A16}
+[data-mark] .top span{white-space:nowrap}
+
+/* 5. Memory: the drawing, with what it means beside it */
+.keep{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:36px clamp(32px,4.4vw,68px);align-items:center;margin-top:clamp(32px,3.4vw,48px)}
+.keep .memory{margin:0;border-radius:36px;padding:clamp(20px,2.6vw,38px)}
+.keep .pillars{margin:0;grid-template-columns:minmax(0,1fr);gap:30px}
+.memory figcaption span{font-size:clamp(14px,1.15vw,16px)}
+.memory .t0{left:clamp(20px,2.6vw,38px);top:5%;color:#5F573F}
+.memory .t1{left:46%;top:43%}
+.memory .t3{left:52%;bottom:33%}
+.memory .t4{right:clamp(20px,2.6vw,38px)}
+#memory .source{margin-top:28px}
+
+/* 6. Exams: the courses, then four pins, under one heading */
+.courses2 h2{max-width:19ch}
+.courses2 .boards{margin-top:clamp(28px,3.2vw,44px)}
+.boards h3{font:600 1rem/1.4 Instrument,sans-serif;letter-spacing:0;color:var(--soft)}
+.boards li{grid-template-columns:minmax(0,1fr) auto}
+.boards li span:last-child{grid-column:auto;text-align:right;color:inherit;font-size:inherit}
+.cloth h3{font:500 1.625rem/1.12 Fraunces,Georgia,serif;letter-spacing:-.012em}
+.cloth h3+p{margin-top:10px}
+
+/* 7. Private from the start */
+.private{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px clamp(32px,6vw,96px);align-items:start}
+.private ul{list-style:none;padding:0}
+.private li{padding:16px 0;border-top:1px solid #1713071F;font:500 1.5rem/1.2 Fraunces,Georgia,serif;letter-spacing:-.01em}
+.private .more a{display:inline-block;padding-block:12px}
+.private li:last-child{border-bottom:1px solid #1713071F}
+
+.ask .get{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:26px}
+.ask .get a:not(.pill){padding-block:12px}
+.ask{margin-top:clamp(20px,3vw,44px);padding-top:clamp(96px,9vw,132px)}
+
+/* The choice of student stands beside the words, so that a laptop shows the whole picture with its heading. */
+@media (min-width:1001px){
+  .you{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px}
+  .you>:is(h2,.fit,.under){grid-column:1/-1}
+  .you .people3{align-self:end;margin-top:0}
+  #whiteboard .helps div{padding:23px 0}#whiteboard .helps dt{font-size:1.5rem}
+}
+@media (max-width:1000px){
+  .mode>:not(.snip){position:static}
+  .does .snip{order:-1}
+  .bar nav a[href="#private"]{display:none}
+  .fit{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:44px 28px}
+  .core{min-height:340px}
+  .gets{grid-column:1/-1}
+  .gets dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px;align-items:baseline;padding-left:52px}
+  .gets h3{padding-left:52px}
+  .duo,.keep,.private{grid-template-columns:minmax(0,1fr)}
+  .keep .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:761px) and (max-width:1000px){.panel .lead{max-width:68%}}   /* clear of the wound sign */
+@media (max-width:760px){
+  .panel{padding-top:172px}.panel .wind{height:190px}
+  .you{--pad:24px;padding:38px 24px 28px}
+  .you .people3{gap:8px 6px}.you .people3 span{padding:0 clamp(10px,3vw,14px);font-size:14px}
+  .fit{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:24px}
+  .wrote{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 20px;align-items:start}
+  .wrote h3{font-size:14px}.wrote>h3:first-child{grid-area:1/1}.wrote .who{grid-area:1/2;margin-top:0}
+  .wrote .ink{--s:.5;grid-area:2/1}.slip{grid-area:3/1}
+  .wrote ul{grid-area:2/2/4/3}.wrote li{font-size:1.125rem}
+  .helps dt{font-size:1.2rem}
+  .own dl{grid-template-columns:minmax(0,1fr);gap:26px}
+  .core{min-height:216px;font-size:1.05rem}
+  .gets dl div{display:block;padding:8px 0 8px 46px}.gets h3{padding-left:46px}
+  .night{padding-top:72px}
+  .says{gap:14px}.says .one{font-size:2rem}.says .own{font-size:1.1rem}
+  .fall .big{min-width:8.4em}.fall .up{left:13%}
+  .keep .pillars{grid-template-columns:minmax(0,1fr)}
+  .keep .memory{padding:56px 16px 20px}
+  .memory .t0{left:16px;top:16px}.memory .t1{left:42%;top:52%;max-width:none}.memory .t3{left:58%;top:auto;bottom:21%}
+  .lines{margin-top:20px}
+  .chip{--chip:7px;padding:4px 7px 4px 21px;font-size:13px;background-position:4px 50%;background-size:14px}
+}
+/* On a phone the three students stay under the bar while their picture goes by: a tap shows what it changes. */
+@media (max-width:480px){
+  .you .people3{position:sticky;top:6px;z-index:2;gap:4px}
+  .you .people3 label{flex:1}.you .people3 span{justify-content:center}
+}
