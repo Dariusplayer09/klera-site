@@ -1,6 +1,23 @@
 # Klera site design system
 
-> **The site since 2026-12-29: one endless board.** Everything below the line "The site before" is history,
+> **The site since 2026-12-30: a company page.** Filip: the board was "cool but not useful"; the site should be about
+> the company, the problem, about us and what we are solving, with something of the app's first screens and the pins.
+>
+> - The app is not on the site: no tour, no screens, no demonstrations. One button to the App Store, and that's all.
+> - The page scrolls like any other. Nothing moves the reader, hides behind scrolling or waits to appear.
+> - From the app's first screens: paper with three pools of colour, the waves of ink that wind into a symbol
+>   (`assets/company/waves.js`, the arithmetic of `docs/design/onboarding/prototype.html` in the app's repo), a big
+>   Fraunces title bottom left with one glass panel bottom right, and rows to choose from at the end. The waves are the
+>   only thing that moves by itself.
+> - From the pins: four on the app's denim, one for each thing we believe, and each symbol means what its text says
+>   (root, sum, a small change, no limit). The symbols are ours (`tools/pins-and-denim.mjs`), never Apple's.
+> - The chart is drawn to scale (2.4 px for each percent) from the study it names, and says the study did not test Klera.
+> - Paper `#FBF8F0`, ink `#171307`, gold `#E9B11E`, blue `#3F7BD8` (text `#2B62BC`), copper `#DB7236` (text `#B4501A`).
+>   Fraunces for headings, Instrument Sans for text. Sentence case, no dashes, no arrows, no labels above headings.
+> - The rules on numbers, on naming exam boards, on Apple's symbols and on handwriting never being drawn in code still
+>   hold, and so do the sizes to check.
+
+> **From 2026-12-29 to 2026-12-30: one endless board** (in the history of `assets/home/`).
 > except its rules on never faking the product and on numbers, which still hold.
 >
 > - The home page is one board. Scrolling moves a camera along a yellow line that turns out to be the word "why?".

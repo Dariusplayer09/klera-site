@@ -1,10 +1,10 @@
-/* What About, Support, Join us and /go/ share: the paper, type, buttons, bar and end of the home page (assets/home/),
+/* What About, Support, Join us and /go/ share: the paper, type, buttons, bar and end of the page,
    on pages that scroll like any other. Each page adds the few rules only it needs in its own <style>. */
 @font-face{font-family:Fraunces;src:url(/assets/kit/fonts/fraunces-144-medium.woff2);font-weight:500;font-display:swap}
 @font-face{font-family:Instrument;src:url(/assets/kit/fonts/instrument-sans.woff2);font-weight:400 700;font-display:swap}
-:root{--paper:#FEFCF3;--ink:#171307;--soft:#5A523E;--line:#E4DCC4;--yellow:#E9B11E;--klera:#CC9400;--amber:#7A4E00;--wash:#FCF1C9;--side:clamp(20px,5vw,72px)}
+:root{--paper:#FBF8F0;--ink:#171307;--soft:#5A523E;--line:#E4DCC4;--yellow:#E9B11E;--klera:#CC9400;--amber:#7A4E00;--wash:#FCF1C9;--side:clamp(20px,5vw,72px)}
 *,::before,::after{box-sizing:border-box;margin:0}
-html{background:var(--paper) radial-gradient(circle,#B2A37673 1.1px,#0000 1.7px) -10px -4px/43px 43px;color:var(--ink);font:400 18px/1.5 Instrument,system-ui,sans-serif;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;scroll-padding-top:84px}
+html{background:var(--paper);color:var(--ink);font:400 18px/1.5 Instrument,system-ui,sans-serif;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;scroll-padding-top:84px}
 body{overflow-x:clip}
 h1,h2,h3{font:500 2.5rem/1.06 Fraunces,Georgia,serif;letter-spacing:-.012em;text-wrap:balance}
 h1{font-size:clamp(2.45rem,1.7rem + 2.9vw,4rem);line-height:1.02}
@@ -39,7 +39,7 @@ img,svg,canvas{display:block}
 html:not([data-share]) .if-share,[data-share] .if-no-share{display:none!important}
 
 /* the bar: the page passes under it and fades */
-.bar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(18px,env(safe-area-inset-right)) 10px max(18px,env(safe-area-inset-left));background:linear-gradient(var(--paper) 76%,#FEFCF300)}
+.bar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(18px,env(safe-area-inset-right)) 10px max(18px,env(safe-area-inset-left));background:linear-gradient(var(--paper) 76%,#FBF8F000)}
 .mark{display:flex;align-items:center;gap:8px;min-height:44px;font:500 24px/1 Fraunces,serif;text-decoration:none}
 .mark img{width:36px;height:36px}
 .bar nav{display:flex;align-items:center;gap:2px}
@@ -76,7 +76,7 @@ html:not(.js) .ink{display:none}
   .links{margin:10px 0 0 -8px}
 }
 @media (max-width:640px){
-  html{background-position:-14px -4px;scroll-padding-top:76px}
+  html{scroll-padding-top:76px}
   .bar{padding-top:6px;padding-bottom:6px;background:var(--paper);border-bottom:1px solid var(--line)}
   .bar nav a:not(.pill){display:none}      /* the same links are at the end of the page */
 }

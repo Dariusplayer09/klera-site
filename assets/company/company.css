@@ -1,0 +1,156 @@
+/* The company page and About: the look of the app's first screens. Paper with three pools of colour, waves of ink that
+   wind into symbols, big questions, one glass panel. Type, buttons and the bar come from assets/pages/pages.css. */
+html{background:#FBF8F0;scroll-behavior:smooth}
+body{--tall:min(100svh,1000px);--edge:max(var(--side),(100vw - 1200px)/2);--paper:#FBF8F0;--gold:#E9B11E;--blue:#2B62BC;--copper:#B4501A;background:var(--paper)}
+.bar{background:none;border:0;position:fixed;left:0;right:0;padding-inline:var(--edge);transition:background .25s}
+.away .bar{background:#FBF8F0E0;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 1px 0 #17130714}
+.bar .mark{margin-left:-6px}
+.bar nav a{white-space:nowrap}
+.pill.yellow{background:var(--yellow);color:var(--ink)}
+.pill.yellow:hover{background:#F2C23F}
+.pill.white{background:#FFF;color:var(--ink)}
+.pill.white:hover{background:#FFF7DF}
+.part{margin-top:clamp(96px,13vw,184px)}
+.lead{font-size:clamp(1.15rem,1.05rem + .45vw,1.375rem);line-height:1.5}
+.part p+p{margin-top:1.1em}
+.pools{background:
+  radial-gradient(56% 62% at 24% 104%,#F7DC8B 0,#F7DC8B00 100%),
+  radial-gradient(46% 66% at 88% 18%,#B3C8F0 0,#B3C8F000 100%),
+  radial-gradient(48% 46% at 72% 108%,#F3BFA0 0,#F3BFA000 100%),var(--paper)}
+
+/* the first screen */
+.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) min(400px,36%);gap:32px clamp(32px,6vw,96px);align-items:end;min-height:var(--tall);padding:calc(var(--tall)*.6) var(--edge) clamp(36px,5vw,64px)}
+.hero canvas{position:absolute;z-index:-1;left:0;top:0;width:100%;height:var(--tall)}
+.hero::after{content:"";position:absolute;z-index:-2;inset:auto 0 0;height:120px;background:linear-gradient(#FBF8F000,var(--paper))}
+.hero h1{font-size:clamp(2.6rem,1.4rem + 4.4vw,5rem);line-height:1;max-width:10.5ch}
+.hero p{margin-top:20px;max-width:34em}
+.glass{background:#FFFFFF9E;-webkit-backdrop-filter:blur(26px) saturate(1.25);backdrop-filter:blur(26px) saturate(1.25);border-radius:32px;box-shadow:inset 0 0 0 1.5px #FFFFFFB8,0 18px 44px -18px #6B4A1240}
+.hero .glass{display:grid;gap:12px;padding:20px}
+.hero .glass .pill{width:100%}
+.hero .glass p{margin:2px 0 0;text-align:center}
+
+/* the problem */
+.problem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:48px clamp(40px,7vw,112px);align-items:start}
+.problem h2,.solve h2,.us h2{font-size:clamp(2.2rem,1.5rem + 2.5vw,3.6rem);line-height:1.02}
+.problem h2+p{margin-top:28px}
+.source a{padding-block:12px}
+.chart{margin:0}
+.chart figcaption{font-weight:600;line-height:1.4}
+.plot{position:relative;height:440px;margin:22px 0 0}
+.plot svg{position:absolute;inset:0 116px 0 92px;width:calc(100% - 208px);height:100%;overflow:visible}
+.plot path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.plot .hint{stroke:#3F7BD8}.plot .answer{stroke:#DB7236}.plot .none{stroke:#8B8370;stroke-width:1.5;stroke-dasharray:2 6}
+.plot span{position:absolute;font-size:16px;line-height:1.25}
+.plot b{font-weight:600}
+.plot .l{left:0;width:82px;translate:0 -50%}
+.plot .r{right:0;width:104px;translate:0 -50%}
+.plot .h{color:var(--blue)}.plot .a{color:var(--copper)}.plot .n{color:var(--soft)}
+.source{margin-top:18px;font-size:15px;line-height:1.5;color:var(--soft)}
+.luck{grid-column:1/-1;display:grid;grid-template-columns:inherit;gap:16px clamp(40px,7vw,112px);padding-top:clamp(40px,5vw,72px)}
+.luck h3{font-size:clamp(1.6rem,1.3rem + 1vw,2.1rem)}
+
+/* what we are solving: four pins on denim */
+.solve .words{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:28px clamp(40px,7vw,112px)}
+.cloth{position:relative;isolation:isolate;margin-top:clamp(48px,6vw,80px)}
+.cloth ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(24px,3vw,44px)}
+.cloth li{display:grid;grid-template-rows:clamp(250px,24vw,330px) auto;justify-items:start}
+.denim{position:absolute;z-index:-1;left:0;right:0;top:0;height:clamp(250px,24vw,330px);background:linear-gradient(#0B183000 60%,#0B183059),radial-gradient(60% 130% at 26% 0,#FFFFFF24,#FFF0),url(/assets/company/denim.webp) 0 0/165px;box-shadow:inset 0 12px 22px -12px #0B1830B0,inset 0 -12px 22px -12px #0B1830B0}
+.denim::before,.denim::after{content:"";position:absolute;left:0;right:0;height:3px;background:repeating-linear-gradient(90deg,#E3A93A 0 13px,#0000 13px 20px);filter:drop-shadow(0 1.5px 0 #0B1830A0)}
+.denim::before{top:15px}.denim::after{bottom:15px}
+.pin{position:relative;align-self:center;margin-left:-14px;width:min(100%,250px);aspect-ratio:1;touch-action:pan-y;filter:drop-shadow(0 7px 7px #0A1428A6)}
+.pin img,.pin canvas{position:absolute;inset:0;width:100%;height:100%}
+.pin canvas{cursor:grab;border-radius:50%}.pin canvas:active{cursor:grabbing}
+.pin:has([data-pin=ready]) img{visibility:hidden}
+.cloth .say{padding-top:26px;justify-self:start}
+.cloth h3{font-size:1.625rem}
+.cloth h3+p{margin-top:10px}
+.tip{margin-top:28px}
+
+/* about us */
+.us .people{display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(40px,7vw,112px);margin-top:clamp(36px,4vw,56px)}
+.us h2+p{margin-top:24px;max-width:38em}
+.face{display:grid;grid-template-columns:clamp(132px,15vw,196px) minmax(0,1fr);gap:0 clamp(20px,2.4vw,32px);align-items:start}
+.face .shot{overflow:hidden;border-radius:28px;aspect-ratio:1}
+.face .shot img{width:100%;height:100%;object-fit:cover}
+.face .shot .filip{width:160%;height:auto;max-width:none;margin:-6% 0 0 -30%}
+.face h3{font-size:1.625rem}
+.face h3 span{display:block;margin-top:4px;font:400 16px/1.4 Instrument,sans-serif;letter-spacing:0;color:var(--soft)}
+.face p{margin-top:14px}
+.face .mail{margin-top:4px}
+.more{margin-top:36px}
+.more a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.now{font:500 clamp(1.7rem,1.2rem + 2vw,2.75rem)/1.18 Fraunces,Georgia,serif;letter-spacing:-.012em;max-width:24em;text-wrap:pretty}
+
+/* the last question */
+.ask{position:relative;margin-top:clamp(96px,13vw,184px);padding:clamp(150px,17vw,250px) var(--side) clamp(40px,5vw,64px)}
+.ask::before{content:"";position:absolute;inset:0 0 auto;height:180px;background:linear-gradient(var(--paper),#FBF8F000)}
+.ask>div{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:32px clamp(40px,7vw,112px);align-items:end;width:min(1200px,100%);margin-inline:auto}
+.ask h2{font-size:clamp(2.6rem,1.4rem + 4.4vw,5rem);line-height:1}
+.ask .bulb{width:clamp(92px,9vw,128px);margin:0 0 20px -8px;filter:drop-shadow(0 0 26px #FFD65C)}
+.rows{padding:12px;display:grid;gap:8px}
+.rows a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:center;min-height:92px;padding:12px 20px 12px 16px;border-radius:22px;text-decoration:none}
+.rows a:hover,.rows a:focus-visible{background:#FFF;box-shadow:0 10px 26px -14px #6B4A1259}
+.rows img{width:64px;height:64px}
+.rows b{display:block;font:500 1.5rem/1.15 Fraunces,Georgia,serif;letter-spacing:-.01em}
+.rows span span{display:block;margin-top:3px;font-size:16px;line-height:1.4;color:var(--soft)}
+.ask .foot{margin:clamp(64px,8vw,104px) auto 0;width:min(1200px,100%);padding-bottom:0;color:#51492F}
+
+@media (max-width:1000px){
+  .problem,.luck,.solve .words,.ask>div:not(.foot){grid-template-columns:minmax(0,1fr)}
+  .hero{grid-template-columns:minmax(0,1fr) min(330px,42%)}
+  .bar nav a:not(.pill){padding:0 10px;font-size:15px}
+  /* a patch of its own for each pin, next to its words */
+  .denim{display:none}
+  .cloth ul{grid-template-columns:1fr 1fr;gap:44px 36px}
+  .cloth li{grid-template:auto/minmax(112px,34%) minmax(0,1fr);gap:20px;align-items:start}
+  .pin{align-self:start;margin:0;width:100%;filter:none;isolation:isolate}
+  .pin::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:24px;background:linear-gradient(#0B183000 60%,#0B183059),url(/assets/company/denim.webp) 0 0/165px;box-shadow:inset 0 0 14px #0B183080}
+  .pin::after{content:"";position:absolute;z-index:-1;inset:7px;border-radius:18px;border:2px dashed #E3A93A}
+  .pin img,.pin canvas{inset:9%;width:82%;height:82%;filter:drop-shadow(0 4px 4px #0A1428A6)}
+  .cloth .say{padding-top:0}
+  .us .people{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:26px}
+  body{--tall:min(84svh,820px)}
+  .hero{padding-top:calc(var(--tall)*.635)}
+  .part{margin-top:104px}
+  .plot svg{inset:0 88px 0 74px;width:calc(100% - 162px)}
+  .plot span{font-size:15px}.plot .l{width:68px}.plot .r{width:80px}
+  .cloth ul{grid-template-columns:1fr;row-gap:32px}
+  .face{grid-template-columns:104px minmax(0,1fr)}
+  .face .shot{border-radius:22px}
+  .rows a{padding:10px 12px 10px 8px;gap:12px}
+}
+.plot .name1{left:calc(92px + (100% - 208px)*.42);top:118px;width:9em}
+.plot .name2{left:92px;top:318px;width:7.4em}
+@media (max-width:760px){.plot .name1{left:calc(74px + (100% - 162px)*.42)}.plot .name2{left:74px;top:325px}}
+
+/* About: the letter, the two of us, the newsletter */
+.first{padding:clamp(150px,17vw,250px) var(--edge) clamp(48px,6vw,88px);position:relative}
+.first::after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(#FBF8F000,var(--paper))}
+.first>*{position:relative;z-index:1}
+.first h1{font-size:clamp(2.6rem,1.4rem + 4.4vw,5rem);line-height:1;max-width:11ch}
+.first p{margin-top:24px;max-width:36em}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px clamp(40px,7vw,112px);align-items:start}
+.split h2{font-size:clamp(2.2rem,1.5rem + 2.5vw,3.6rem);line-height:1.02}
+.letter{font-size:clamp(1.15rem,1.05rem + .45vw,1.375rem);line-height:1.55;max-width:34em}
+.letter .big{font:500 clamp(1.7rem,1.2rem + 1.6vw,2.4rem)/1.16 Fraunces,Georgia,serif;letter-spacing:-.012em;margin:1.1em 0}
+.letter .big+p{margin-top:0}
+.schools{list-style:none;padding:0;margin-top:14px;font-size:16px;color:var(--soft)}
+.schools li{padding:7px 0 7px 22px;position:relative}
+.schools li::before{content:"";position:absolute;left:0;top:14px;width:9px;height:9px;border-radius:50%;background:var(--c)}
+.schools li:not(:last-child)::after{content:"";position:absolute;left:3.5px;top:18px;bottom:-14px;width:2px;background:var(--c)}
+.row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:10px;margin-top:22px}
+.row input,.row select{width:100%;height:54px;padding:0 20px;border:1.5px solid #171307;border-radius:27px;background:#FFF;-webkit-appearance:none;appearance:none}
+.row select{padding-right:40px;background:#FFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%23171307' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") right 18px center/12px no-repeat}
+.row input::placeholder{color:#6E654C;opacity:1}
+.agree{display:grid;grid-template-columns:24px 1fr;gap:12px;margin-top:16px;padding:6px 0;font-size:16px;line-height:1.45;cursor:pointer}
+.agree input{width:24px;height:24px;margin:0;accent-color:var(--ink)}
+.hp{position:absolute;left:-9999px}
+#newsletter-status{margin-top:10px;font-weight:600}
+#newsletter-status[data-state=err]{color:#A33414}
+html:not(.js) .news{display:none}
+.plain{width:min(1200px,100% - 2*var(--side));margin-inline:auto}
+@media (max-width:1000px){.split{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.row{grid-template-columns:1fr}}

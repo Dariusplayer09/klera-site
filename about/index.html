@@ -5,127 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About Klera</title>
 <meta name="description" content="Klera is made by two students at Bocconi who wanted a tutor that sits next to you and lets you try first.">
-<meta name="theme-color" content="#FEFCF3">
-<!-- Still the 1.0 picture: swap for the new share image. -->
+<meta name="theme-color" content="#FBF8F0">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="preload" href="/assets/kit/fonts/fraunces-144-medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/kit/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/pages/pages.css">
-<style>
-  .top{padding:clamp(28px,6vw,76px) 0 clamp(36px,5vw,64px)}
-  .top h1{max-width:11ch}
-  .top p{margin-top:20px;max-width:38em}
-  .top .sign{right:4%;top:-4%;width:min(38%,430px)}
-
-  /* Two students, one board: each line starts at the edge of the screen, passes that person's schools, and ends on the board. */
-  .two{display:grid;grid-template-columns:1fr min(38%,440px) 1fr;grid-template-rows:auto 190px auto;grid-template-areas:"who1 board who2" "way1 board way2" "did1 board did2";column-gap:0}
-  .person{display:contents}
-  .who{display:grid;align-content:end;gap:14px}
-  .who .photo{width:172px}
-  .photo div{overflow:hidden;aspect-ratio:1}
-  .p1 .photo img{width:160%;max-width:none;margin:-6% 0 0 -30%}
-  .who h2{font-size:1.5rem;line-height:1.15}
-  .who h2 span{display:block;margin-top:4px;font:400 16px/1.35 Instrument,sans-serif;letter-spacing:0;color:var(--soft)}
-  .p1 .who{grid-area:who1}.p1 .way{grid-area:way1}.p1 .did{grid-area:did1}
-  .p2 .who{grid-area:who2;justify-items:end;text-align:right}.p2 .way{grid-area:way2}.p2 .did{grid-area:did2;text-align:right;justify-self:end}
-  .did{max-width:min(19em,100% - 26px);padding-top:14px}
-  .did .mail{margin-top:4px}
-  .way{position:relative}
-  .way ol{list-style:none;padding:0}
-  .way li{position:absolute;left:var(--x);top:var(--y);width:0;display:grid;justify-items:center;font-weight:600;font-size:16px;line-height:1.2;text-align:center}
-  .way li::before{content:"";position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--paper);border:4px solid var(--c);left:0;top:0}
-  .way li span{position:absolute;width:max-content;max-width:7.2em;bottom:20px}
-  .way li.low span{bottom:auto;top:20px}
-  .way svg,.one svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-  .way path,.one path{fill:none;stroke:var(--c);stroke-width:9;stroke-linecap:round;vector-effect:non-scaling-stroke}
-  .p1,.l1{--c:var(--yellow)}.p2,.l2{--c:var(--ink)}
-  .one{grid-area:board;position:relative;isolation:isolate;margin-top:12px;border:2px dashed #D9C88F;border-radius:4px;background:#FEFCF3B0;display:grid;grid-template-rows:subgrid;justify-items:center;text-align:center;padding:0 28px}
-  .one svg{z-index:-1;grid-row:2/3}
-  .one h2{align-self:end;padding-bottom:4px}
-  .one h2 .ink{margin-inline:auto;--s:.72}
-  .one h2 .ink+.ink{margin-top:14px}
-  .one h2.is-ink{margin-bottom:-80px}
-  .one>.ink{grid-row:2;--s:.8;margin-top:10px}
-  .one h2.is-ink~.ink{display:none}
-  .now{grid-row:3;padding-bottom:30px}
-  .now b{display:block;margin-top:14px;font:500 1.75rem/1.1 Fraunces,Georgia,serif}
-  .tall{display:none}
-  .js .way svg{clip-path:inset(-60px 101% -60px -100vw);transition:clip-path 1.3s cubic-bezier(.5,.1,.5,1)}
-  .js .p2 .way svg{clip-path:inset(-60px -100vw -60px 101%)}
-  .js .one .l1{clip-path:inset(-20px 100% -20px -20px);transition:clip-path .5s 1.2s ease-out}
-  .js .one .l2{clip-path:inset(-20px -20px -20px 100%);transition:clip-path .5s 1.2s ease-out}
-  .js .drawn .way svg{clip-path:inset(-60px -60px -60px -100vw)}
-  .js .drawn .p2 .way svg{clip-path:inset(-60px -100vw -60px -60px)}
-  .js .drawn .one svg{clip-path:inset(-20px)}
-
-  .why{display:grid;grid-template-columns:1fr 1.55fr;gap:20px clamp(32px,6vw,90px);margin-top:clamp(76px,10vw,130px);align-items:start}
-  .why div>*+*{margin-top:16px}
-  .why .big{font:500 clamp(1.45rem,1.2rem + 1vw,1.9rem)/1.22 Fraunces,Georgia,serif;letter-spacing:-.008em}
-  .why dl{display:grid;gap:18px}
-  .why dt{font-weight:600;padding-top:14px;border-top:1px solid var(--line)}
-  .why dd{margin:2px 0 0;color:var(--soft)}
-  .get{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px 60px;margin-top:clamp(76px,10vw,130px)}
-  .get .pill{margin-top:22px}
-  .get .quiet{margin-top:12px}
-  .news{margin-top:clamp(76px,10vw,130px);padding-top:clamp(36px,4vw,56px);border-top:2px dashed #D9C88F;display:grid;grid-template-columns:1fr 1.55fr;gap:20px clamp(32px,6vw,90px);align-items:start}
-  .news h2+p{margin-top:14px}
-  .row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:10px}
-  .row input,.row select{width:100%;height:54px;padding:0 20px;border:2px solid var(--ink);border-radius:27px;background:var(--paper);-webkit-appearance:none;appearance:none}
-  .row select{padding-right:40px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%23171307' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") right 18px center/12px no-repeat}
-  .row input::placeholder{color:#6E654C;opacity:1}
-  .agree{display:grid;grid-template-columns:24px 1fr;gap:12px;margin-top:16px;padding:6px 0;font-size:16px;line-height:1.45;cursor:pointer}
-  .agree input{width:24px;height:24px;margin:0;accent-color:var(--ink)}
-  .hp{position:absolute;left:-9999px}
-  #newsletter-status{margin-top:10px;font-weight:600}
-  #newsletter-status[data-state=err]{color:#A33414}
-  html:not(.js) .news{display:none}
-  .qr{display:flex;align-items:center;gap:16px;font-size:15px;line-height:1.35;color:var(--soft)}
-  .qr>span{width:116px}.qr svg,.qr img{width:100%;height:auto}
-  .qr figcaption{max-width:9.5em}
-  :is([data-device=phone],[data-device=ipad]) .qr{display:none}
-
-  /* narrower: the lines come down the two sides of the page and meet under Klera's word */
-  @media (max-width:1000px){
-    .two{grid-template-columns:1fr 1fr;grid-template-rows:auto;grid-template-areas:"who1 who2" "way1 way2" "board board" "did1 did2";column-gap:20px}
-    .who{align-content:start}
-    .who .photo{width:min(200px,92%)}
-    .way{margin-top:18px;height:calc(var(--n)*58px + 8px)}
-    .way::before{content:"";position:absolute;left:6px;top:0;bottom:-3px;width:9px;border-radius:5px 5px 0 0;background:var(--c);transform-origin:0 0}
-    .p2 .way::before{left:auto;right:6px}
-    .way li{left:10.5px;top:calc(var(--i)*58px + 30px)}
-    .way li span,.way li.low span{top:0;bottom:auto;left:22px;translate:0 -50%;text-align:left;max-width:8.4em}
-    .p2 .way li{left:auto;right:10.5px}
-    .p2 .way li span{left:auto;right:22px;text-align:right}
-    .wide{display:none}.tall{display:block}
-    .one{margin:0;grid-template-rows:auto auto auto;padding:30px 24px 0}
-    .one svg{grid-row:1/3;inset:-30px 8.5px auto;width:calc(100% - 17px);height:calc(100% + 58px)}
-    .one>.ink{margin:10px 0 26px}
-    .one h2.is-ink{margin-bottom:24px}
-    .now{margin-top:52px;max-width:28em}
-    .did,.p2 .did{max-width:19em;text-align:left;justify-self:start;padding-top:26px}
-    .js .way::before{transform:scaleY(0);transition:transform .9s cubic-bezier(.5,.1,.5,1)}
-    .js .drawn .way::before{transform:none}
-    .js .one .l1,.js .one .l2{clip-path:inset(-20px -20px 101% -20px);transition:clip-path .7s .8s ease-out}
-    .js .drawn .one svg{clip-path:inset(-20px)}
-    .why,.news{grid-template-columns:1fr;gap:18px}
-  }
-  @media (max-width:640px){
-    .two{column-gap:0;grid-template-areas:"who1 who2" "way1 way2" "board board" "did1 did1" "did2 did2"}
-    .who h2{font-size:1.25rem}
-    .who h2 span{font-size:15px}
-    .way li{font-size:16px}
-    .row{grid-template-columns:1fr}
-    .top .sign{right:-5%;top:4%;width:46%}
-  }
-</style>
+<link rel="stylesheet" href="/assets/company/company.css">
 <script>document.documentElement.classList.add("js")</script>
 <script src="/assets/qr.js"></script>
 <script src="/assets/get.js"></script>
 <script src="/assets/site.js" defer></script>
 <script src="/assets/site-config.js"></script>
 <script src="/assets/newsletter.js" defer></script>
-<script src="/assets/kit/ink.js" defer></script>
-<script src="/assets/pages/pages.js" defer></script>
 <script>/* the old copy on GitHub Pages: on to the real address */if (location.hostname.endsWith("github.io")) location.replace("https://klera.tech" + location.pathname.replace(/^\/klera-site/, "") + location.search + location.hash);</script>
 <link rel="canonical" href="https://klera.tech/about/">
 <meta property="og:type" content="website">
@@ -144,101 +35,60 @@
 <header class="bar">
   <a class="mark" href="/" aria-label="Klera, home"><img src="/assets/pages/mark.svg" alt="" width="36" height="36"><span>Klera</span></a>
   <nav aria-label="Pages">
-    <a href="/about/" aria-current="page">About</a><a href="/support/">Support</a><a href="/join/">Join us</a>
+    <a href="/#problem">The problem</a><a href="/#solving">What we’re solving</a><a href="/about/" aria-current="page">About us</a><a href="/join/">Join us</a>
     <a class="pill small for-laptop" data-store="nav" href="https://apps.apple.com/gb/app/id6826322672">Get Klera for iPad</a><a class="pill small for-ipad" data-store="nav" href="https://apps.apple.com/gb/app/id6826322672">Get Klera</a><button class="pill small for-phone if-share" type="button" data-get-send>Send to my iPad</button><a class="pill small for-phone if-no-share" href="/go/">Send to my iPad</a>
   </nav>
 </header>
 
 <main id="main">
-  <header class="top wrap">
-    <span class="sign" data-ink="quadratic" data-pick="35,36"></span>
+  <header class="first pools">
     <h1>The tutor we wished we’d had.</h1>
-    <p>Between us we’ve studied in Polish, American, Swiss IB, Romanian and British schools, and now we’re both at an Italian university. We saw how much the system you’re born into decides how well you get taught.</p>
+    <p class="lead">Klera is a company of two, in Milan. We started it because we needed it ourselves.</p>
   </header>
 
-  <section class="two wrap" aria-labelledby="two">
-    <article class="person p1">
-      <div class="who">
-        <div class="photo"><div><img src="/assets/photos/filip.jpg" width="400" height="400" alt="Portrait of Filip Lukasiewicz"></div></div>
-        <h2>Filip Lukasiewicz<span>Co-founder and CEO</span></h2>
-      </div>
-      <div class="way" style="--n:3">
-        <svg class="wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-160 74C-90 74-50 74-28 60S0 30 12 30S34 74 48 74S70 30 84 30S95 50 101 50"/></svg>
-        <ol aria-label="Filip’s schools">
-        <li style="--x:12%;--y:30%;--i:0"><span>Polish school</span></li>
-        <li class="low" style="--x:48%;--y:74%;--i:1"><span>American school</span></li>
-        <li style="--x:84%;--y:30%;--i:2"><span>Swiss IB</span></li>
-        </ol>
-      </div>
-      <div class="did">
-        <p>Filip built the part of Klera that decides how much help you get, and the engine behind the “How does this work?” lessons. He studies International Economics and Finance.</p>
-        <a class="mail" href="mailto:filip@klera.tech">filip@klera.tech</a>
-      </div>
-    </article>
-    <article class="person p2">
-      <div class="who">
-        <div class="photo"><div><img src="/assets/photos/darius.webp" width="320" height="320" alt="Portrait of Darius Farcas"></div></div>
-        <h2>Darius Farcas<span>Co-founder, product and engineering</span></h2>
-      </div>
-      <div class="way" style="--n:3">
-        <svg class="wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M260 30C200 30 150 30 122 44S92 74 74 74S46 30 28 30S6 50-1 50"/></svg>
-        <ol aria-label="Darius’s schools">
-        <li class="low" style="--x:74%;--y:74%;--i:0"><span>Romanian state school</span></li>
-        <li style="--x:28%;--y:30%;--i:1"><span>British A-levels</span></li>
-        </ol>
-      </div>
-      <div class="did">
-        <p>Darius built the handwriting engine that lets Klera write on your page like a person, and much of the app around it.</p>
-        <a class="mail" href="mailto:darius@klera.tech">darius@klera.tech</a>
-      </div>
-    </article>
-    <div class="one">
-      <svg class="l1 wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H50"/></svg>
-      <svg class="l2 wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M100 50H50"/></svg>
-      <svg class="l1 tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0V64C0 92 8 100 22 100H50"/></svg>
-      <svg class="l2 tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0V64C100 92 92 100 78 100H50"/></svg>
-      <h2 id="two" data-written="two students|one board" data-after="1500">Two students, one board</h2>
-      <span class="ink" data-ink="words:together" data-after="1500" style="--w:281;--h:87"></span>
-      <p class="now">Now we both study at Bocconi in Milan, for handwritten STEM exams. <b>We are the users.</b></p>
-    </div>
-  </section>
-
-  <section class="why wrap" aria-labelledby="why">
+  <section class="part wrap split" style="margin-top:clamp(40px,5vw,72px)" aria-labelledby="why">
     <h2 id="why">Why we started Klera</h2>
-    <div>
+    <div class="letter">
       <p>We’re the first students to study with AI from day one. It’s brilliant at giving answers. But we started to notice we were depending on it instead of learning.</p>
       <p class="big">The homework got done, and the understanding didn’t come with it.</p>
       <p>A good tutor works the other way round. They sit next to you, let you try first, and step in when you need it.</p>
-      <p>That’s what we want Klera to be. You write on a real page with a real pen. Klera reads it there and writes back by hand: a hint, the line that went wrong, or the next step. The full working is there too, when you ask for it.</p>
+      <p>Not everyone gets one. Between us we’ve studied in Polish, American, Swiss IB, Romanian and British schools, and we saw how much the system you’re born into decides how well you get taught.</p>
+      <p>So we’re building that tutor for everyone. You write on a real page with a real pen. Klera reads it there and writes back by hand: a hint, the line that went wrong, or the next step. The full working is there too, when you ask for it.</p>
+      <p>Your work stays yours. Nothing is sent to AI until you allow it, your boards stay on your iPad, and there are no ads.</p>
+      <p>Filip and Darius</p>
     </div>
   </section>
 
-  <section class="why wrap" aria-labelledby="believe">
-    <h2 id="believe">What we believe</h2>
-    <dl>
-      <div><dt>Try first</dt><dd>The best help is just enough to take the next step yourself. When you want the whole solution, you can have it.</dd></div>
-      <div><dt>Marks are for the working</dt><dd>In Practice you see where each mark was won or lost, so you know what to fix. Marks don’t predict your exam result.</dd></div>
-      <div><dt>Your work stays yours</dt><dd>Nothing is sent to AI until you allow it. Your boards stay on your iPad. There are no ads.</dd></div>
-      <div><dt>Show the real thing</dt><dd>The app screens on this site come from Klera itself. When something here is a demonstration, we say so.</dd></div>
-    </dl>
-  </section>
-
-  <section class="get wrap" aria-labelledby="get">
-    <div>
-      <h2 id="get">Try it on your next problem set.</h2>
-      <a class="pill for-laptop" data-store="about" href="https://apps.apple.com/gb/app/id6826322672">Get Klera on the App Store</a><a class="pill for-ipad" data-store="about" href="https://apps.apple.com/gb/app/id6826322672">Get Klera</a><button class="pill for-phone if-share" type="button" data-get-send>Send to my iPad</button><a class="pill for-phone if-no-share" href="/go/">Send to my iPad</a>
-      <p class="quiet"><span class="for-phone">Klera works on iPad.&nbsp;</span>Free, ages 13+.</p>
+  <section class="part wrap us" aria-labelledby="two">
+    <h2 id="two">Two students, five school systems</h2>
+    <p class="lead">Now we both study at Bocconi in Milan, for exams written by hand. We are the users.</p>
+    <div class="people">
+      <article class="face">
+        <div class="shot"><img class="filip" src="/assets/photos/filip.jpg" width="400" height="400" alt="Portrait of Filip Lukasiewicz"></div>
+        <div>
+          <h3>Filip Lukasiewicz<span>Co-founder and CEO</span></h3>
+          <p>Filip built the part of Klera that decides how much help you get, and the engine behind the “How does this work?” lessons. He studies International Economics and Finance.</p>
+          <ul class="schools" style="--c:var(--gold)" aria-label="Filip’s schools"><li>Polish school</li><li>American school</li><li>Swiss IB</li><li>Bocconi, Milan</li></ul>
+          <a class="mail" href="mailto:filip@klera.tech">filip@klera.tech</a>
+        </div>
+      </article>
+      <article class="face">
+        <div class="shot"><img src="/assets/photos/darius.webp" width="320" height="320" alt="Portrait of Darius Farcas"></div>
+        <div>
+          <h3>Darius Farcas<span>Co-founder, product and engineering</span></h3>
+          <p>Darius built the handwriting engine that lets Klera write on your page like a person, and much of the app around it.</p>
+          <ul class="schools" style="--c:#3F7BD8" aria-label="Darius’s schools"><li>Romanian state school</li><li>British A-levels</li><li>Bocconi, Milan</li></ul>
+          <a class="mail" href="mailto:darius@klera.tech">darius@klera.tech</a>
+        </div>
+      </article>
     </div>
-    <figure class="qr"><span data-get-qr><img src="/assets/kit/qr-klera.svg" alt="QR code for klera.tech" width="116" height="116"></span><figcaption>Scan this with your iPad’s camera.</figcaption></figure>
   </section>
 
   <!-- The names and ids belong to newsletter.js, and the database takes only these roles. -->
-  <section class="news wrap" id="newsletter" aria-labelledby="nl-title">
+  <section class="part wrap split news" id="newsletter" aria-labelledby="nl-title">
+    <h2 id="nl-title">Follow along</h2>
     <div>
-      <h2 id="nl-title">Get the Klera newsletter</h2>
-      <p>New features, study tips and the odd behind-the-scenes note. A few emails a term, never spam.</p>
-    </div>
-    <div>
+      <p class="lead">New features, study tips and the odd behind-the-scenes note. A few emails a term, never spam.</p>
       <form id="newsletter-form" novalidate>
         <div class="row">
           <label class="alt" for="nl-email">Email</label>
@@ -261,20 +111,12 @@
 </main>
 
 <footer class="foot wrap">
-  <div>
-    <p>The ink on this page is written by Klera’s own hand, the one in the app. Practice questions are original. Klera is independent and is not endorsed by the International Baccalaureate or Cambridge International Education.</p>
-    <p>© 2026 Klera. iPad and Apple Pencil are trademarks of Apple Inc.</p>
-  </div>
-  <nav class="links" aria-label="More pages"><a href="/">Home</a><a href="/about/" aria-current="page">About</a><a href="/support/">Support</a><a href="/join/">Join us</a><a href="/privacy/">Privacy</a><a href="mailto:filip@klera.tech">filip@klera.tech</a></nav>
-</footer>
-
-<script>
-/* The two lines set off when they can be seen, and meet before Klera writes. */
-(() => {
-  const two = document.querySelector(".two");
-  const eye = new IntersectionObserver(([e]) => { if (e.isIntersecting) { eye.disconnect(); two.classList.add("drawn"); } }, { threshold: .2 });
-  eye.observe(two);
-})();
-</script>
+      <div>
+        <p>Practice questions are original. Klera is independent and is not endorsed by the International Baccalaureate or Cambridge International Education.</p>
+        <p>© 2026 Klera. iPad is a trademark of Apple Inc.</p>
+      </div>
+      <nav class="links" aria-label="More pages"><a href="/">Home</a><a href="/about/" aria-current="page">About us</a><a href="/join/">Join us</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
+    </footer>
+<script>/* the bar gets its paper once the page has moved */addEventListener("scroll", () => document.documentElement.classList.toggle("away", scrollY > 24), { passive: true });</script>
 </body>
 </html>

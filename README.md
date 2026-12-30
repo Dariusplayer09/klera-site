@@ -1,6 +1,6 @@
 # klera-site
 
-The Klera marketing site. Static HTML, CSS and JavaScript. **No build step and no
+The website of Klera, the company. Static HTML, CSS and JavaScript. **No build step and no
 dependencies** — what is in the repo is what is served.
 
 Live at <https://klera.tech> (Vercel, auto-deploys from `main`). The copy on GitHub Pages
@@ -15,15 +15,15 @@ paths and the waitlist fetch will not behave the way they do in production.
 
 ## Layout
 
-    index.html              the home page: one endless board, fourteen places along a yellow line
-    assets/home/            its script and its styles; every place is a <section class="place"> in index.html
+    index.html              the company page: the problem, what we are solving, the two of us, how to reach us
+    assets/company/         its styles (About uses them too), the waves (waves.js), the pins on denim (pins.js), pictures
     about/ join/ support/ privacy/   the other pages; assets/pages/ holds their styles and scripts
     go/                     every klera.tech/go/<name> link (vercel.json rewrite)
     assets/get.js           getting Klera onto an iPad, from any page: its header lists the attributes
     assets/qr.js            the QR code maker it uses
     assets/site.js          the App Store of the visitor's country, and visit counting (klera.tech only)
     assets/kit/ink/         Klera's handwriting, exported from the app (SiteInkExportTests in the app repo)
-    assets/kit/pin3d.js     the 3D pin; its infinity sign is ours (tools/make-infinity.py)
+    assets/kit/pin3d.js     the 3D pins; their symbols are ours (tools/make-infinity.py, tools/pins-and-denim.mjs)
     assets/kit/klera-engine.js   draws the bulb's movements, exported from the app
     assets/share.jpg        the picture shown when somebody shares a link
     tools/check.mjs         finds overflow, small buttons and low contrast; tools/shoot.mjs takes pictures
