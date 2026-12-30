@@ -2,13 +2,14 @@
    unwind again. The arithmetic is the app's onboarding (docs/design/onboarding/prototype.html in the app's repo, which
    NeuraBoard/Onboarding follows); change it there first. Only the frame at the end is written for this page.
 
-     <canvas data-waves></canvas>     as wide and high as the page's CSS makes it; its background is see-through
+     <canvas data-waves></canvas>        the first screen: waves, and one symbol after the other
+     <canvas data-wind="inf"></canvas>   one symbol: its lines come in loose and wind up as the visitor scrolls to it,
+                                         and unwind again on the way back (the names are in FAT below)
 
-   It rests while it is off the screen or the tab is hidden. With reduced motion it is one still picture. */
+   Both are as wide and high as the page's CSS makes them, on a see-through background. motion.js decides when to draw. */
 (() => {
 "use strict";
-const cv=document.querySelector("[data-waves]"),ctx=cv&&cv.getContext("2d");
-if(!ctx)return;
+let ctx;   // the canvas being drawn on, with its width W and its scale K
 const H=1024,M=96,BLUE='#3F7BD8',COP='#DB7236',GOLD='#E9B11E';
 let W=1366,K=1;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=x=>{x=cl(x);return x*x*x*(x*(6*x-15)+10)},mix=(a,b,t)=>a+(b-a)*t;
@@ -94,12 +95,15 @@ function paint(t){
   ctx.globalAlpha=1;if(c.m>0)symbol(c,t,col,5.2);
   // Clear paper under the words.
   ctx.globalCompositeOperation='destination-out';const g=ctx.createLinearGradient(0,H*.52,0,H*.65);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,1)');ctx.fillStyle=g;ctx.fillRect(0,H*.52,W,H);ctx.globalCompositeOperation='source-over'}
-const calm=matchMedia("(prefers-reduced-motion: reduce)");
-let now=REST+.4,prev=0,going=0,seen=false;   // the first symbol is already on its way
-function fit(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;W=H*w/h;K=Math.min(h/H*Math.min(devicePixelRatio,2),Math.sqrt(2.6e6/(W*H)));cv.width=Math.round(W*K);cv.height=Math.round(H*K);paint(calm.matches?REST+FORM+1:now)}
-function frame(ms){const dt=cl((ms-prev)/1000,0,.05);prev=ms;now+=dt;paint(now);going=requestAnimationFrame(frame)}
-function decide(){const go=seen&&!document.hidden&&!calm.matches;if(go&&!going){prev=performance.now();going=requestAnimationFrame(frame)}else if(!go&&going){cancelAnimationFrame(going);going=0}if(calm.matches)fit()}
-new ResizeObserver(fit).observe(cv);
-new IntersectionObserver(([e])=>{seen=e.isIntersecting;decide()}).observe(cv);
-document.addEventListener("visibilitychange",decide);calm.addEventListener("change",decide);
+const {add}=window.KleraMotion;
+for(const cv of document.querySelectorAll("[data-waves]")){const c=cv.getContext("2d");let w,k;
+  add(cv,{start:REST+.4,rest:REST+FORM+1,   // the first symbol is already on its way
+    size(cw,ch,dots){w=H*cw/ch;k=Math.min(ch/H*dots,Math.sqrt(2.6e6/(w*H)));cv.width=Math.round(w*k);cv.height=Math.round(H*k)},
+    draw(now){ctx=c;W=w;K=k;paint(now)}})}
+for(const cv of document.querySelectorAll("[data-wind]")){const c=cv.getContext("2d"),F=FAT[cv.dataset.wind],at=Number(cv.dataset.at||.5);let w,k,m=0;
+  add(cv,{rest:4,slow:()=>m>.995,
+    size(cw,ch,dots){w=H*cw/ch;k=ch/H*dots;cv.width=Math.round(w*k);cv.height=Math.round(H*k)},
+    draw(now,dt){const b=cv.getBoundingClientRect(),to=dt>1?1:cl((innerHeight*1.02-b.top-b.height*.3)/(innerHeight*.44));m=dt>1?1:m+(to-m)*Math.min(1,dt*4.5);
+      ctx=c;W=w;K=k;ctx.setTransform(K,0,0,K,0,0);ctx.clearRect(0,0,W,H);if(m<.004)return;
+      sw.fill(0);sw[2]=1;pad=0;build(now,.55);symbol({i:0,m},now,tint(now),5.2,F,{r:H*.33,x:W*at,y:H*.5})}})}
 })();

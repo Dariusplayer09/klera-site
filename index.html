@@ -15,6 +15,7 @@
 <script src="/assets/qr.js"></script>
 <script src="/assets/get.js"></script>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/company/motion.js" defer></script>
 <script src="/assets/company/waves.js" defer></script>
 <script src="/assets/kit/pin3d.js" defer></script>
 <script src="/assets/kit/ink.js" defer></script>
@@ -90,7 +91,7 @@
           <div class="says">
             <p class="one"><span>What the whole class hears</span>“A derivative is the rate of change of a function.”</p>
             <p class="own c0"><span>If you think in pictures</span>“It’s how steep the hill is, right where you stand.”</p>
-            <p class="own c1"><span>If you like real examples</span>“It’s the number on your speedometer.”</p>
+            <p class="own c1"><span>If you like real examples</span>“Your video takes off. It’s how fast the views climb, right now.”</p>
             <p class="own c2"><span>If you learn by trying</span>“Take x². How fast is it growing at 3?”</p>
           </div>
           <div class="class" role="img" aria-label="A class of 21 light bulbs. In class, one explanation goes to all of them and only five light up. With Klera, each gets one that fits and they all light up."><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i class=on></i><i></i></div>
@@ -127,6 +128,7 @@
   </section>
 
   <section class="part wrap head" id="goal" aria-labelledby="goal-title">
+    <canvas class="wind" data-wind="inf" data-at=".6" aria-hidden="true"></canvas>
     <h2 id="goal-title">Engineered to stick.</h2>
     <p class="lead">Understanding something today is the easy half. Klera is built on the two study methods that came out on top in a review of ten: testing yourself, and spreading it out over time.</p>
     <figure class="memory pools">
@@ -154,10 +156,13 @@
   <section class="part" id="features" aria-labelledby="features-title">
     <div class="wrap head"><h2 id="features-title">What Klera does</h2><p class="lead">For students who want more than a pass.</p></div>
 
-    <div class="wrap mode" id="whiteboard">
+    <article class="panel blue" id="whiteboard">
+      <canvas class="wind" data-wind="int" data-at=".62" aria-hidden="true"></canvas>
+      <h3>The whiteboard</h3>
+      <p class="lead">You write, and it writes back.</p>
+      <div class="mode">
       <div>
-        <h3>The whiteboard</h3>
-        <p>You write, and it writes back. Work out any problem by hand, or put a photo of it on the board. Klera reads every line and answers in its own handwriting. You choose how much help you get.</p>
+        <p>Work out any problem by hand, or put a photo of it on the board. Klera reads every line and answers in its own handwriting. You choose how much help you get.</p>
         <dl class="helps">
           <div><dt>Hint</dt><dd>A nudge in the right direction.</dd></div>
           <div><dt>Check</dt><dd>Which line went wrong, and why.</dd></div>
@@ -171,12 +176,15 @@
         <div class="lines"></div>
         <div class="end"><p data-note aria-live="polite"></p><button class="pill small" type="button" data-show>Show me</button></div>
       </div>
-    </div>
+    </div></article>
 
-    <div class="wrap mode other" id="practice">
+    <article class="panel gold" id="practice">
+      <canvas class="wind" data-wind="theta" data-at=".62" aria-hidden="true"></canvas>
+      <h3>Practice mode</h3>
+      <p class="lead">Marked line by line, the way an examiner does it.</p>
+      <div class="mode other">
       <div>
-        <h3>Practice mode</h3>
-        <p>Pick your course and get questions written for it, from the first idea to the hardest. Answer by hand, the way you will in the exam. Klera marks your working like an examiner, so you see where each mark was won or lost.</p>
+        <p>Pick your course and get questions written for it, from the first idea to the hardest. Answer by hand, the way you will in the exam, and see where each mark was won or lost.</p>
         <p>Didn’t get it? “Teach me” writes the solution out and talks you through it.</p>
       </div>
       <div class="snip" data-marked>
@@ -185,7 +193,7 @@
         <div class="lines"></div>
         <div class="end"><p data-note><b>Look at this line.</b> A modulus can’t be negative.</p></div>
       </div>
-    </div>
+    </div></article>
 
     <div class="wrap courses" id="courses">
       <h3>Made for IB and A Levels</h3>
@@ -220,6 +228,7 @@
   </section>
 
   <section class="part wrap head own" id="own" aria-labelledby="own-title">
+    <canvas class="wind" data-wind="atom" data-at=".6" aria-hidden="true"></canvas>
     <h2 id="own-title">We built the hard parts ourselves.</h2>
     <dl>
       <div><dt>3,100 questions</dt><dd>Every one original, each with its own mark scheme.</dd></div>

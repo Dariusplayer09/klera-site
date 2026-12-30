@@ -23,6 +23,11 @@
 > - "The same explanation" (Filip, 2026-12-30: "make it more clear that it is bad, and then show how we fix it"): the problem
 >   and the answer in one picture with a switch, "In class" and "With Klera". Every drawing on this part has to say whether
 >   it shows the problem or Klera. No boxes. "You can't see your own gaps" was tried twice and taken out.
+> - The lines of the first screen come back in four places and wind up into a symbol as you scroll to it (`data-wind` in
+>   `waves.js`): enough to feel made of one piece, not more. The whiteboard and practice mode each have a large panel of
+>   their own, blue and gold, with the biggest letters on the page.
+> - Everything drawn runs on one motor (`motion.js`): only what is on the screen, with fewer dots on a device that can't
+>   keep up. Nothing else starts its own loop.
 > - What Klera does, in this order: the whiteboard, practice mode, the IB and A Level courses, getting ready for exams.
 >   No pictures of the app: they looked poor and showed easy problems. Instead two pieces of ink the app exported
 >   (`snips.js`, `assets/kit/ink`): a line to find, and an IB Higher Level answer being marked. That question, its marks

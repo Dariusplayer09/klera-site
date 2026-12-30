@@ -2,28 +2,17 @@
    is explained. The drawings rest while they are off the screen; with reduced motion nothing plays by itself. */
 (() => {
   "use strict";
-  const $ = (q) => document.querySelector(q), calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const $ = (q) => document.querySelector(q), { calm } = KleraMotion;
   const mix = (a, b, t) => a + (b - a) * t, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
   const rnd = (n) => { const s = Math.sin(n * 127.1 + 31.7) * 43758.5453; return s - Math.floor(s); };
 
-  /* A canvas as large as the page makes it, drawn while it can be seen. */
+  /* A canvas as large as the page makes it, drawn while it can be seen (motion.js). */
   function stage(canvas, paint) {
-    const ctx = canvas.getContext("2d"); let w = 0, h = 0, going = 0, seen = false, before = 0, now = 0;
-    const fit = () => {
-      const k = Math.min(devicePixelRatio || 1, 2); w = canvas.clientWidth; h = canvas.clientHeight; if (!w) return;
-      canvas.width = Math.round(w * k); canvas.height = Math.round(h * k); ctx.setTransform(k, 0, 0, k, 0, 0); draw(0);
-    };
-    const draw = (dt) => { ctx.clearRect(0, 0, w, h); paint(ctx, w, h, now, dt); };
-    const frame = (ms) => { const dt = Math.min((ms - before) / 1000, .05); before = ms; now += dt; draw(dt); going = requestAnimationFrame(frame); };
-    const decide = () => {
-      const go = seen && !document.hidden && !calm.matches;
-      if (go && !going) { before = performance.now(); going = requestAnimationFrame(frame); } else if (!go && going) { cancelAnimationFrame(going); going = 0; }
-      if (calm.matches && w) draw(9);
-    };
-    new ResizeObserver(fit).observe(canvas);
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; decide(); }).observe(canvas);
-    document.addEventListener("visibilitychange", decide); calm.addEventListener("change", decide);
-    return { again: () => calm.matches && draw(9) };
+    const ctx = canvas.getContext("2d"); let w, h, k;
+    return KleraMotion.add(canvas, {
+      size(cw, ch, dots) { w = cw; h = ch; k = dots; canvas.width = Math.round(w * k); canvas.height = Math.round(h * k); },
+      draw(now, dt) { ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, w, h); paint(ctx, w, h, now, dt); },
+    });
   }
   window.KleraStage = { stage, mix, cl, ease, rnd, calm };
 

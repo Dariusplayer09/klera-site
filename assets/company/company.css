@@ -85,8 +85,8 @@ html:not(.js) .lab{display:block}
 .says p{font:500 clamp(1.35rem,1.05rem + .95vw,1.85rem)/1.16 Fraunces,Georgia,serif;letter-spacing:-.01em;transition:opacity .5s,translate .7s cubic-bezier(.2,.8,.3,1)}
 .says span{display:block;margin-bottom:6px;font:400 15px/1.4 Instrument,sans-serif;letter-spacing:0;color:#DDD3B8}
 .says .one{position:absolute;inset:0;align-self:center;height:max-content;margin-block:auto}
-.own{opacity:0;visibility:hidden;translate:-14px 0}
-.fixed .own{opacity:1;visibility:visible;translate:0 0}.fixed .c1{transition-delay:.12s}.fixed .c2{transition-delay:.24s}
+.says .own{opacity:0;visibility:hidden;translate:-14px 0}
+.fixed .says .own{opacity:1;visibility:visible;translate:0 0}.fixed .c1{transition-delay:.12s}.fixed .c2{transition-delay:.24s}
 .fixed .one{opacity:0;visibility:hidden;translate:0 -14px}
 .c0{color:#9DBDF7}.c1{color:#F2C23F}.c2{color:#F7A277}
 .class{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(44px,4.6vw,66px) clamp(6px,.8vw,14px)}
@@ -179,9 +179,23 @@ html:not(.js) .quiz{display:none}
 .sureness .blind{outline:3px solid #F5905A;outline-offset:4px}
 
 /* the two modes, each with a picture of the app itself */
+/* the two things you do in the app: each has a panel of its own */
+.panel{position:relative;isolation:isolate;overflow:hidden;width:min(1400px,100% - 24px);margin:clamp(40px,4.4vw,64px) auto 0;border-radius:clamp(32px,4vw,56px);padding:clamp(32px,5.4vw,84px)}
+.panel+.panel{margin-top:24px}
+.blue{background:radial-gradient(64% 62% at 92% 0,#7EA9F4 0,#7EA9F400 100%),radial-gradient(60% 50% at 0 100%,#A9C8FF 0,#A9C8FF00 100%),#DCE8FF}
+.gold{background:radial-gradient(60% 56% at 94% 0,#F2A06F 0,#F2A06F00 100%),radial-gradient(70% 60% at 0 100%,#F4C43B 0,#F4C43B00 100%),#FFE7A3}
+.panel h3{font-size:clamp(3.1rem,1.2rem + 7.6vw,7.75rem);line-height:.9;letter-spacing:-.035em}
+.panel .lead{margin-top:clamp(16px,1.8vw,26px)}
+.panel .mode{margin-top:clamp(36px,4.6vw,68px)}
+.panel .snip{box-shadow:0 50px 100px -50px #17130773}
+.helps div{border-color:#1713071F!important}
+/* lines that come in loose and wind up into a symbol (waves.js) */
+.wind{position:absolute;z-index:-1;pointer-events:none}
+.panel .wind{right:0;top:0;width:56%;height:clamp(280px,31vw,450px)}
+#goal,#own{position:relative;isolation:isolate}
+#goal>.wind,#own>.wind{right:calc(-1*max(var(--side),(100vw - 1200px)/2));top:-90px;width:52vw;height:clamp(230px,23vw,330px)}
 .mode{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:32px clamp(36px,5vw,80px);align-items:center;margin-top:clamp(48px,6vw,80px)}
-.mode h3,.courses h3,.exams h3{font-size:clamp(1.8rem,1.4rem + 1.4vw,2.5rem);line-height:1.08}
-.mode h3+p{margin-top:16px}
+.courses h3,.exams h3{font-size:clamp(1.8rem,1.4rem + 1.4vw,2.5rem);line-height:1.08}
 .mode p+p{margin-top:.9em}
 .other{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
 .other>:first-child{order:1}
@@ -239,7 +253,7 @@ html:not(.js) .snip{display:none}
 .tip{margin-top:32px}
 
 /* what is ours */
-.own dl{margin-top:clamp(32px,4vw,52px)}
+.own dl{margin-top:clamp(40px,6.4vw,92px)}
 .own dl div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px clamp(28px,5vw,80px);align-items:baseline;padding:clamp(20px,2.4vw,32px) 0;border-top:1px solid #1713071F}
 .own dt{font:500 clamp(2rem,1.3rem + 2.7vw,3.75rem)/1 Fraunces,Georgia,serif;letter-spacing:-.02em}
 .own dd{margin:0;font-size:clamp(1.1rem,1rem + .4vw,1.3rem);line-height:1.45}
@@ -300,6 +314,8 @@ html:not(.js) .snip{display:none}
   .cloth .say{padding-top:0}
 }
 @media (max-width:760px){
+  .panel{padding:210px 24px 28px}.panel .wind{width:100%;height:230px}
+  #goal,#own{padding-top:190px}#goal>.wind,#own>.wind{top:0;width:100vw;height:200px}
   body{--tall:min(84svh,820px)}
   .hero{grid-template-columns:minmax(0,1fr);padding-top:calc(var(--tall)*.635);gap:26px}
   .pillars,.lab,.reads dl{grid-template-columns:minmax(0,1fr)}
