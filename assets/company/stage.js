@@ -1,5 +1,5 @@
 /* The three problems, on the dark part of the home page. Everything here answers the visitor: take the AI away, change the
-   explanation, move the light. Each drawing rests while it is off the screen, and is one still picture with reduced motion. */
+   explanation, start the exam. The drawing rests while it is off the screen; with reduced motion nothing plays by itself. */
 (() => {
   "use strict";
   const $ = (q) => document.querySelector(q), calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -62,46 +62,31 @@
     }, { threshold: .6 }).observe(fall);
   }
 
-  /* 2. A class of 28, each thinking in a rhythm of their own. The one explanation lights those it fits. */
-  const room = $("[data-room]");
-  if (room) {
-    const slider = $("#explain"); let shown = Number(slider.value);
-    const art = stage(room, (ctx, w, h, t, dt) => {
-      shown = mix(shown, Number(slider.value), cl(dt * 6));
-      const columns = w > 420 ? 7 : 5, rows = Math.floor(28 / columns), top = h * .27, gx = w / columns, gy = (h - top) / rows;
-      const wave = (x, y, width, high, f, p, lw, c, a) => {
-        const n = width > 200 ? 260 : 44; ctx.beginPath(); for (let j = 0; j <= n; j++) { const u = j / n; ctx.lineTo(x + u * width, y + Math.sin(u * Math.PI * 2 * f + p) * high * Math.sin(u * Math.PI)); }
-        ctx.lineCap = ctx.lineJoin = "round"; ctx.strokeStyle = c; ctx.globalAlpha = a * .16; ctx.lineWidth = lw * 4; ctx.stroke(); ctx.globalAlpha = a; ctx.lineWidth = lw; ctx.stroke();
-      };
-      wave(0, h * .115, w, h * .08, mix(3, 13, shown), t * 1.6, 4, "#F2C23F", 1);
-      for (let i = 0; i < columns * rows; i++) {
-        const own = (i * .618034 + .13) % 1, fits = ease(1 - Math.abs(own - shown) / .13);
-        wave((i % columns + .16) * gx, top + (Math.floor(i / columns) + .5) * gy, gx * .68, gy * .27, mix(.6, 3.4, own), t * (1.2 + fits) + i, 2.6, fits > .5 ? "#F2C23F" : "#7FA8F0", mix(.36, 1, fits));
-      }
-      ctx.globalAlpha = 1;
-    });
-    slider.addEventListener("input", art.again);
-  }
+  /* Plays by itself once somebody can see it, until they take over. */
+  const show = (el, act) => calm.matches || new IntersectionObserver(([e], eye) => { if (e.isIntersecting) { eye.disconnect(); act(); } }, { threshold: .7 }).observe(el);
 
-  /* 3. All of it looks solid until the light falls on it. */
-  const wall = $("[data-wall]");
-  if (wall) {
-    let at = [.3, .3], to = [.3, .3], mine = 0, seen = false, going = 0;
-    const put = () => { wall.style.setProperty("--x", at[0] * 100 + "%"); wall.style.setProperty("--y", at[1] * 100 + "%"); };
-    const move = (ms) => {
-      if (ms > mine) to = [.5 + .38 * Math.sin(ms / 2100), .5 + .36 * Math.sin(ms / 1370 + 1)];
-      at = at.map((v, i) => mix(v, to[i], ms > mine ? .06 : .3)); put(); going = seen && !document.hidden ? requestAnimationFrame(move) : 0;
+  /* 2. A class. Whichever way it is explained, it clicks for some of them. */
+  const lesson = $("[data-class]");
+  if (lesson) {
+    const CLICKS = { words: [1, 6, 9], picture: [0, 3, 4, 8, 11], example: [2, 5, 6, 10] }, ways = Object.keys(CLICKS);
+    const bulbs = lesson.querySelectorAll(".class i"), buttons = lesson.querySelectorAll("button"); let timer;
+    const explain = (way) => {
+      bulbs.forEach((b, i) => b.classList.toggle("on", CLICKS[way].includes(i)));
+      buttons.forEach((b) => b.setAttribute("aria-pressed", b.value === way)); lesson.querySelectorAll("[data-way]").forEach((p) => (p.hidden = p.dataset.way !== way));
     };
-    const go = () => { if (!going && seen && !calm.matches) going = requestAnimationFrame(move); };
-    wall.addEventListener("pointermove", (e) => {
-      const r = wall.getBoundingClientRect(); to = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; mine = performance.now() + 2600;
-      if (calm.matches) { at = to; put(); }
-    });
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(wall);
-    document.addEventListener("visibilitychange", go);
+    buttons.forEach((b) => b.addEventListener("click", () => { clearInterval(timer); explain(b.value); }));
+    show(lesson, () => { let n = 0; timer = setInterval(() => { explain(ways[++n % 3]); if (n === 3) clearInterval(timer); }, 2800); });
   }
 
-  /* The tape of schools can be stopped. */
-  const stop = $("[data-stop]");
-  stop?.addEventListener("click", () => { const off = stop.closest(".tape").classList.toggle("stopped"); stop.textContent = off ? "Move the names" : "Stop the names"; });
+  /* 3. Everything you know, the night before. Then somebody asks. */
+  const exam = $("[data-exam]");
+  if (exam) {
+    const button = exam.querySelector("button"), said = exam.querySelector(".said"); let touched = false;
+    const ask = (yes) => {
+      exam.classList.toggle("asked", yes); button.textContent = yes ? "Back to the night before" : "Start the exam";
+      const p = document.createElement("p"); p.textContent = yes ? "“Wait. How did the chain rule go?”" : "“I know all of this.”"; said.replaceChildren(p);
+    };
+    button.addEventListener("click", () => { touched = true; ask(!exam.classList.contains("asked")); });
+    show(exam, () => setTimeout(() => touched || ask(true), 3000));
+  }
 })();
