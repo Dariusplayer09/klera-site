@@ -10,7 +10,12 @@
 >   profile, adapts), never how it works inside. Every signal named must be in the privacy policy; nothing about feelings,
 >   pencil speed or pressure. The app shows the student no profile page, so the site doesn't promise one.
 > - "Which one sounds like you?" is an example that works without JavaScript (radio buttons and `:has`).
-> - The app itself is not pictured: no screens, no tour. The one demonstration is ink the app exported (`assets/kit/ink`).
+> - What Klera does, in this order: the whiteboard, practice mode, the IB and A Level courses, getting ready for exams.
+>   The two pictures are the app's own screens (`Tools/checks/check.sh screens board-mark+land page-marked+land` in the
+>   app repo, cropped, nothing painted over). Take them again when those screens change. The other demonstration is ink
+>   the app exported (`assets/kit/ink`).
+> - Question counts per course come from `NeuraBoard/Cambridge/practice_*.json` in the app repo, rounded down.
+> - A school or university is named only if a student there really uses Klera. Names in text, no crests or logos.
 > - There is no page for joining and none for investors: everybody writes to Filip or Darius, under "Say hello". The old
 >   addresses (`join/`, `investors/`, `for-investors/`, `for-engineers/`, `learner-profile/`) lead there or to the tutor.
 > - From the app's first screens: paper with three pools of colour, the waves of ink that wind into a symbol
