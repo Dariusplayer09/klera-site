@@ -77,7 +77,7 @@ html:not(.js) .shapes :is(canvas,.same){display:none}html:not(.js) .shapes .fits
 .night .so .source{margin:0}
 .so .lead{order:-1;color:#FBF6E6;font:500 clamp(1.6rem,1.1rem + 1.7vw,2.5rem)/1.14 Fraunces,Georgia,serif;letter-spacing:-.012em;max-width:19em;text-wrap:balance}   /* the turn of the page: said loudly */
 @media (min-width:1001px){.fall>.so{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:end}}
-#problem{margin-top:clamp(72px,8.4vw,120px)}
+.exam{margin-top:clamp(72px,8.4vw,120px)}
 
 /* the learner profile: what a student writes goes in, the profile takes shape, what Klera does comes out (learner.js draws it) */
 .you{--pad:clamp(32px,5.4vw,84px);padding-top:clamp(36px,4vw,58px);padding-bottom:clamp(28px,3.4vw,48px);margin-top:clamp(36px,4vw,56px);box-shadow:inset 0 0 0 1px #17130712}
@@ -106,36 +106,26 @@ html:not(.js) .shapes :is(canvas,.same){display:none}html:not(.js) .shapes .fits
 .you .under{margin-top:clamp(20px,2.2vw,32px)}
 html:not(.js) :is(.fit canvas,.fit .core,.fit .slip,.wrote>h3:first-child,.you .people3){display:none}
 
-/* built for exam day: the words beside the picture */
-.stick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:36px clamp(36px,5vw,72px);align-items:center}
-.stick .lead{margin-top:20px}.stick .source{margin-top:22px}
-.memory{margin:0;padding:64px 34px 26px 58px;border-radius:40px}
-.memory .kept{stroke-width:10}.memory .once{stroke-width:5;stroke-dasharray:1 14}.memory circle{r:14px}
-.memory figcaption span{font-size:16px}
-.memory .t0{left:20px;bottom:26px;writing-mode:vertical-rl;rotate:180deg;color:var(--soft)}
-.memory .t1{left:58px;top:24px}.memory .t4{right:34px;top:24px}.memory .t3{left:44%;bottom:29%}
-
-/* the five questions, by day: two dark parts are enough */
-.quiz{margin-top:clamp(56px,6.6vw,96px);padding:clamp(30px,4.4vw,64px);color:var(--ink);box-shadow:inset 0 0 0 1px #17130712;background:
-  radial-gradient(56% 80% at 0 100%,#F7DC8B 0,#F7DC8B00 100%),radial-gradient(50% 80% at 100% 0,#B3C8F0 0,#B3C8F000 100%),#FDF9EC}
-.quiz h2{font-size:clamp(2.2rem,1.5rem + 2.5vw,3.6rem)}
-.quiz .lead{color:var(--ink)}
-.quiz .meta{margin-top:16px;color:var(--soft)}
-.play{min-height:440px}
-.steps5 li{background:#17130724}.steps5 .now{background:var(--ink)}.steps5 .ok{background:#E9B11E}.steps5 .no{background:#DB7236}
-.answers button{background:#FFFFFFC7;box-shadow:inset 0 0 0 1px #1713071A}
-.answers button:hover{background:#FFF}
-.answers [aria-pressed=true]{background:var(--ink)!important;color:var(--paper)}
-.sure:not(.open){visibility:visible;opacity:1;translate:0 0;color:var(--soft)}
-.play .pill{background:var(--ink);color:var(--paper)}
-.play .pill:hover{background:#3A3115}
-.play .sure:not(.open) .pill{background:none;color:var(--soft);box-shadow:inset 0 0 0 1px #17130733}   /* waiting for an answer */
-.play .answer{color:#8A4312}
-.sureness i{background:#17130712}.sureness .ok{background:#E9B11E}.sureness .no{background:#DB7236}
-.sureness .blind{outline-color:#DB7236}
+/* built for exam day: the same light as the study above it, but here it is held up (stage.js) */
+.hold{margin-top:clamp(72px,8.4vw,128px);padding-top:clamp(56px,6vw,88px);position:relative}
+.hold::before{content:"";position:absolute;left:0;right:0;top:0;border-top:1px solid #FBF6E626}
+.hold>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px clamp(32px,6vw,96px);align-items:start}
+.hold figure{position:relative;margin:clamp(12px,2vw,28px) 0 0;height:clamp(420px,40vw,580px)}
+.hold canvas{position:absolute;left:calc(-1*max(var(--side),(100vw - 1200px)/2));width:100vw;height:100%}
+.hold figcaption span{position:absolute;font-weight:600;font-size:clamp(16px,1.3vw,18px);line-height:1.25;opacity:0;translate:0 10px;transition:opacity .6s,translate .7s cubic-bezier(.2,.8,.3,1)}
+.hold .t1{left:16%;top:3%;color:#F2C23F}.hold .t3{left:9%;bottom:12%;color:#A9BEE6}.hold .t4{right:2%;top:3%;color:#FBF6E6}
+.hold.a .t3,.hold.b .t1,.hold.c .t4{opacity:1;translate:0 0}
+html:not(.js) .hold figure{display:none}
+@media (prefers-reduced-motion:reduce){.hold figcaption span{opacity:1;translate:0 0;transition:none}}
 
 /* courses, and the pins right under them */
 .courses{margin-top:0}
+.totals{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(36px,6vw,96px);margin-top:clamp(28px,3.4vw,48px)}
+.totals b{display:block;font:500 clamp(4rem,10vw,9.25rem)/.88 Fraunces,Georgia,serif;letter-spacing:-.045em}
+.totals i{font:600 .62em/1 Instrument,sans-serif;letter-spacing:0;margin-left:.06em;vertical-align:.16em}
+.totals li:first-child b{color:#2B62BC}.totals li:last-child b{color:#B4501A}
+.totals span{display:block;margin-top:14px;font-weight:600;font-size:clamp(1.15rem,1rem + .6vw,1.5rem)}
+.any{margin-top:clamp(28px,3vw,44px);max-width:32em;font-size:clamp(1.1rem,1rem + .4vw,1.3rem);line-height:1.45}
 .cloth{margin-top:clamp(40px,4.4vw,60px)}
 .cloth h3{font-size:1.625rem;line-height:1.12;text-wrap:balance}.cloth h3+p{margin-top:10px}
 .cloth li,.denim{--deep:clamp(230px,20vw,280px)}
@@ -143,12 +133,9 @@ html:not(.js) :is(.fit canvas,.fit .core,.fit .slip,.wrote>h3:first-child,.you .
 .tip{margin-top:28px;font-size:16px;color:var(--soft)}
 
 /* what is ours */
-.own dl{margin-top:clamp(36px,4.6vw,66px)}
-@media (min-width:1001px){#own>.wind{top:-124px}}   /* clear of the line under it */
-.own dl div{padding:clamp(18px,2vw,27px) 0}
-.own dt{font-size:clamp(1.9rem,1.3rem + 2.2vw,3.2rem)}
-.own .hand{align-items:start}
-.own .lines{--w:229;--h:57;display:block;width:min(100%,430px);margin:20px 0 4px}
+@media (min-width:1001px){#own>.wind{top:-124px}}
+.own .lead{margin-top:20px}
+.own .lines{--w:229;--h:57;display:block;width:min(100%,640px);margin:clamp(28px,3.4vw,48px) 0 0}
 html:not(.js) .own .lines{display:none}
 
 /* what parents ask */
@@ -173,7 +160,7 @@ html:not(.js) .own .lines{display:none}
   .gets dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px;align-items:baseline;padding-left:52px}
   .gets h3{padding-left:52px}
   .shapes{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px}.shapes canvas{width:min(100% + 40px,340px)}
-  .panel .mode,.stick,.so,.private{grid-template-columns:minmax(0,1fr)}
+  .panel .mode,.so,.private,.hold>div{grid-template-columns:minmax(0,1fr)}
   .panel .mode .lead{max-width:30em}
   /* the card before the list: first see it, then read what there is */
   .blue .mode{gap:0}.blue .mode>div:first-child{display:contents}.blue .snip{order:1;margin-top:26px}.blue .helps{order:2;margin-top:26px}
@@ -184,7 +171,6 @@ html:not(.js) .own .lines{display:none}
   #try{scroll-margin-top:84px}
   .fall .up{min-width:11em}
   #own>.wind{top:-50px;height:190px}
-  .quiz .intro{max-width:36em}
 }
 @media (max-width:760px){
   .you{--pad:24px;padding:38px 24px 28px}
@@ -208,11 +194,9 @@ html:not(.js) .own .lines{display:none}
   .gold .lead,.gold .pick{max-width:none}
   .snip .chip{padding:3px 6px 3px 21px;font-size:13px;background-position:4px 50%;background-size:15px}
   .fall figure{height:400px}.fall .up{min-width:8.8em}.fall .down{min-width:7.6em}
-  #goal{padding-top:0}#own{padding-top:156px}#own>.wind{top:0;height:150px}
-  .memory{padding:62px 16px 20px 40px}
-  .memory .t0{left:10px;bottom:20px}.memory .t1{left:40px;top:14px;max-width:10em}.memory .t4{top:14px}.memory .t3{top:auto;bottom:30%}
-  .memory figcaption span{font-size:15px}
-  .memory .kept{stroke-width:14}.memory .once{stroke-width:7;stroke-dasharray:1 19}.memory circle{r:19px}
+  .hold figure{height:430px}.hold .t1{left:9%;max-width:11em}.hold .t3{left:0;bottom:5%;max-width:7em}.hold .t4{right:0}
+  .totals{grid-template-columns:minmax(0,1fr)}
+  #own{padding-top:156px}#own>.wind{top:0;height:150px}
   .play{min-height:500px}
   .own .lines{width:min(100%,300px)}
 }

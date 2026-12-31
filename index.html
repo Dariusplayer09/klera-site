@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Klera: a tutor that writes back</title>
-<meta name="description" content="Klera is an AI tutor for maths and physics. Write by hand on your iPad, and it answers in handwriting. Made for IB and A Levels.">
+<meta name="description" content="Klera is an AI tutor for maths, physics and more. Write by hand on your iPad, and it answers in handwriting. Made for IB and A Levels.">
 <meta name="theme-color" content="#FBF8F0">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="preload" href="/assets/kit/fonts/fraunces-144-medium.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,14 +25,13 @@
 <script src="/assets/company/stage.js" defer></script>
 <script src="/assets/company/shapes.js" defer></script>
 <script src="/assets/company/learner.js" defer></script>
-<script src="/assets/company/quiz.js" defer></script>
 <script src="/assets/company/home.js" defer></script>
 <script>/* the old copy on GitHub Pages: on to the real address */if (location.hostname.endsWith("github.io")) location.replace("https://klera.tech" + location.pathname.replace(/^\/klera-site/, "") + location.search + location.hash);</script>
 <link rel="canonical" href="https://klera.tech/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://klera.tech/">
 <meta property="og:title" content="Klera: a tutor that writes back">
-<meta property="og:description" content="Klera is an AI tutor for maths and physics. Write by hand on your iPad, and it answers in handwriting. Made for IB and A Levels.">
+<meta property="og:description" content="Klera is an AI tutor for maths, physics and more. Write by hand on your iPad, and it answers in handwriting. Made for IB and A Levels.">
 <meta property="og:image" content="https://klera.tech/assets/share.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -55,7 +54,7 @@
     <canvas data-waves aria-hidden="true"></canvas>
     <div>
       <h1>A tutor that writes back.</h1>
-      <p class="lead">An AI tutor for maths and physics, made for IB and A Levels. Write by hand on your iPad, and it answers in handwriting.</p>
+      <p class="lead">An AI tutor for maths, physics and more, made for IB and A Levels. Write by hand on your iPad, and it answers in handwriting.</p>
     </div>
     <div class="glass">
       <figure class="turns" data-turns>
@@ -148,8 +147,8 @@
     <p class="under">A demonstration with made-up students. In the app you just write, and Klera adapts as you go.</p>
   </section>
 
-  <section class="night" id="problem" aria-labelledby="problem-title">
-    <article class="fall wrap">
+  <div class="night exam">
+    <section class="fall wrap" id="problem" aria-labelledby="problem-title">
       <div><h2 id="problem-title">Chatbots do it for you.<br>Then comes the exam.</h2>
       <p class="lead">Nearly 1,000 high school students practised maths, some of them with a plain AI chatbot. Then it was taken away for the exam.<span class="plainly"> The ones who had it did 48% better in practice, and 17% worse in the exam than students who never had it.</span></p></div>
       <figure>
@@ -161,43 +160,28 @@
       </figure>
       <div class="so"><p class="source">The study: <a href="https://doi.org/10.1073/pnas.2422633122">Bastani et al., PNAS, 2025</a>. It did not test Klera.</p>
       <p class="lead">Klera is AI too, and it can solve a problem for you. But in Practice mode you do the writing, and Klera does the marking.</p></div>
-    </article>
-  </section>
+    </section>
 
-  <section class="part wrap head" id="goal" aria-labelledby="goal-title">
-    <div class="stick">
+    <section class="hold wrap" id="goal" aria-labelledby="goal-title">
       <div><h2 id="goal-title">Klera is built for exam day.</h2>
-      <p class="lead">A review compared ten ways to study. Two came out on top: testing yourself, and spreading your study out. Klera is built on both. Topics come back as they start to fade.</p>
-      <p class="source">The review: <a href="https://doi.org/10.1177/1529100612453266">Dunlosky et al., 2013</a>. The drawing shows the idea. It isn’t measured data.</p></div>
-      <figure class="memory pools">
-        <svg viewBox="0 0 1100 420" role="img" aria-label="Two lines of memory over time. Studied once, it fades away. With Klera it is brought back each time it starts to slip, further and further apart, up to exam day.">
-        <path class="once" d="M40 70C110 215 220 300 400 335S820 372 1060 378"/>
-        <path class="kept" pathLength="1" d="M40 70C62 120 84 146 112 162L112 70C156 112 200 134 250 146L250 70C330 104 408 122 490 132L490 70C620 96 760 110 870 116L870 70C940 80 1000 88 1060 92"/>
-        <g class="back"><circle cx="112" cy="70" r="11"/><circle cx="250" cy="70" r="11"/><circle cx="490" cy="70" r="11"/><circle cx="870" cy="70" r="11"/></g>
-        <path class="day" d="M1060 40V396"/>
-      </svg>
-        <figcaption><span class="t0">What you remember</span><span class="t1">Klera brings it back as it starts to slip</span><span class="t3">Studied once</span><span class="t4">Exam day</span></figcaption>
+      <p class="lead">A review compared ten ways to study. Two came out on top: testing yourself, and spreading your study out. Klera is built on both. Topics come back as they start to fade.</p></div>
+      <figure>
+        <canvas data-hold role="img" aria-label="One stream of light splits in two. Studied once, it sinks and falls apart. With Klera it is lifted back up each time it starts to slip, further and further apart, and is still high on exam day."></canvas>
+        <figcaption><span class="t1">Klera brings it back as it starts to slip</span><span class="t3">Studied once, it fades</span><span class="t4">Exam day</span></figcaption>
       </figure>
-    </div>
-  </section>
+      <p class="source">The review: <a href="https://doi.org/10.1177/1529100612453266">Dunlosky et al., 2013</a>. The drawing shows the idea. It isn’t measured data.</p>
+    </section>
+  </div>
 
   <section class="part" id="courses" aria-labelledby="courses-title">
     <div class="wrap head courses">
       <h2 id="courses-title">Made for IB and A Levels.</h2>
       <p class="lead">Every question is original, with its own mark scheme.</p>
-      <div class="boards">
-        <section aria-labelledby="ib"><h3 id="ib">IB Diploma</h3>
-          <ul>
-            <li><b>Maths AA</b><span>SL and HL</span><span>over 800 questions</span></li>
-            <li><b>Maths AI</b><span>SL and HL</span><span>over 750 questions</span></li>
-            <li><b>Physics</b><span>SL and HL</span><span>over 380 questions</span></li>
-          </ul></section>
-        <section aria-labelledby="al"><h3 id="al">A Level, Cambridge International</h3>
-          <ul>
-            <li><b>Maths</b><span>AS and A Level</span><span>370 questions</span></li>
-            <li><b>Physics</b><span>AS and A Level</span><span>300 questions</span></li>
-          </ul></section>
-      </div>
+      <ul class="totals">
+        <li><b>1,900<i>+</i></b><span>IB questions</span></li>
+        <li><b>650<i>+</i></b><span>A Level questions</span></li>
+      </ul>
+      <p class="any">On the whiteboard, bring any subject: maths, physics, chemistry, biology, economics, computer science and more.</p>
     </div>
     <div class="cloth" id="exams">
       <div class="denim" aria-hidden="true"></div>
@@ -211,20 +195,11 @@
     </div>
   </section>
 
-  <section class="quiz pools wrap" aria-labelledby="quiz-title">
-    <div class="intro"><h2 id="quiz-title">Do you know what you know?</h2><p class="lead">Five questions. They look easy. Say how sure you are before you see the answer.</p>
-    <p class="meta">Knowing what you know has a name: metacognition. In Practice mode, Klera asks how sure you are, then shows you if you were right.</p></div>
-    <div class="play" data-quiz></div>
-  </section>
-
   <section class="part wrap head own" id="own" aria-labelledby="own-title">
     <canvas class="wind" data-wind="atom" data-at=".6" aria-hidden="true"></canvas>
-    <h2 id="own-title">We built the hard parts ourselves.</h2>
-    <dl>
-      <div class="hand"><dt>Klera’s own handwriting</dt><dd>It isn’t a font. Our engine forms every stroke as it writes.<span class="lines" data-hand role="img" aria-label="e to the i pi, plus 1, equals 0, in Klera’s handwriting."></span></dd></div>
-      <div><dt>Over 3,100 questions</dt><dd>All our own, for maths and physics.</dd></div>
-      <div><dt>Over 36,000 test answers</dt><dd>Each time we change our marking, we test it on all of these.</dd></div>
-    </dl>
+    <h2 id="own-title">Klera’s handwriting is our own.</h2>
+    <p class="lead">It isn’t a font. Our engine forms every stroke as it writes.</p>
+    <span class="lines" data-hand role="img" aria-label="e to the i pi, plus 1, equals 0, in Klera’s handwriting."></span>
   </section>
 
   <section class="part wrap private" id="private" aria-labelledby="private-title">

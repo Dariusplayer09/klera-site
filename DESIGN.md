@@ -13,8 +13,8 @@
 >   lets the visitor try things that are not easy. Filip, 2026-12-30: "extremely premium", "not so simple".
 > - The page is version B of three, "See it work first", with the learner profile of version C (Filip, 2026-12-31). All
 >   three are on the branch `home-options`, under `preview/`. The order: the first screen, where Klera already writes back;
->   the whiteboard; practice mode; one explanation for everyone or one for each; the learner profile; the study; exams;
->   courses; the five questions; what we built ourselves; privacy; say hello.
+>   the whiteboard; practice mode; one explanation for everyone or one for each; the learner profile; the study and exam
+>   day, in one dark part; courses; our own handwriting; privacy; say hello.
 > - Two dark parts and no more: one explanation for everyone (`shapes.js`) and the study (`stage.js`). Both follow the
 >   scrolling, and once a visitor has used the button or the switch, only that counts.
 > - The learner profile (`learner.js`) is a demonstration with three made-up students and says so. What Klera does for each is
@@ -46,7 +46,11 @@
 >   glass panels.
 > - From the pins: four on the app's denim, one for each feature. The symbols are ours (`tools/pins-and-denim.mjs`),
 >   never Apple's.
-> - The memory curve is an idea, not data, and says so. Its source is Dunlosky et al., 2013.
+> - Exam day (`stage.js`) is drawn with the same lines of light as the study above it (Filip, 2026-12-31: the plain graph was
+>   "just boring basic"). It is an idea, not data, and says so. Its source is Dunlosky et al., 2013.
+> - Courses show one total for the IB and one for A Levels, rounded down, with a plus. No numbers per subject (Filip,
+>   2026-12-31). On that day the app had 1,994 and 670; practice questions exist for maths and physics only, so other
+>   subjects are named with the whiteboard and never next to the totals.
 > - The drawing of the study is to scale (`stage.js`) and the page says the study did not test Klera.
 > - Paper `#FBF8F0`, ink `#171307`, gold `#E9B11E`, blue `#3F7BD8` (text `#2B62BC`), copper `#DB7236` (text `#B4501A`).
 >   Fraunces for headings, Instrument Sans for text. Sentence case, no dashes, no arrows, no labels above headings.
