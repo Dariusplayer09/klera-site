@@ -7,7 +7,7 @@
     { q: "f ′(2) = 0. What does the graph have at x = 2?", a: ["A maximum or a minimum", "A maximum", "You can’t tell yet"], right: 2, why: "(x − 2)³ is flat there too, and just keeps climbing." },
     { q: "You throw a ball straight up. What’s its acceleration at the very top?", a: ["Zero", "The same as on the way up", "It’s changing direction"], right: 1, why: "Only the speed is zero up there. Gravity never lets go." },
     { q: "A test is right 99% of the time. One person in 10,000 has the disease. You test positive. How likely is it that you have it?", a: ["About 99%", "About 50%", "About 1%"], right: 2, why: "In 10,000 people, about 100 healthy ones test positive too. Only one is ill." },
-    { q: "A rope fits tightly round the Earth. You add one metre and lift it evenly, all the way round. What fits underneath?", a: ["A hair", "A coin", "A coffee cup"], right: 2, why: "The gap is 1 ÷ 2π metres, about 16 cm. For a football or a planet." },
+    { q: "A rope fits tightly round the Earth. You add one metre and lift it evenly, all the way round. What’s the biggest thing that fits underneath?", a: ["A hair", "A coin", "A coffee cup"], right: 2, why: "The gap is 1 ÷ 2π metres, about 16 cm. For a football or a planet." },
   ];
   const SURE = ["Not sure", "Fairly", "Sure"], el = (tag, name, text) => { const e = document.createElement(tag); if (name) e.className = name; if (text) e.textContent = text; return e; };
   let n = 0, log = [];
@@ -19,10 +19,10 @@
     const item = ASK[n], list = el("div", "answers"), sure = el("div", "sure"); let mine = -1;
     item.a.forEach((text, i) => {
       const b = el("button", "", text); b.type = "button";
-      b.addEventListener("click", () => { mine = i; [...list.children].forEach((c, k) => c.setAttribute("aria-pressed", k === i)); sure.classList.add("open"); });
+      b.addEventListener("click", () => { mine = i; [...list.children].forEach((c, k) => c.setAttribute("aria-pressed", k === i)); sure.classList.add("open"); sure.inert = false; });
       b.setAttribute("aria-pressed", "false"); list.append(b);
     });
-    sure.append(el("p", "", "How sure are you?"));
+    sure.inert = true; sure.append(el("p", "", "How sure are you?"));   // it can be seen from the start, and used after an answer
     SURE.forEach((text, i) => { const b = el("button", "pill", text); b.type = "button"; b.addEventListener("click", () => mine >= 0 && tell(mine, i)); sure.append(b); });
     show(first, steps(), title(item.q), list, sure);
   }
@@ -40,7 +40,7 @@
     const chart = el("div", "sureness"); chart.setAttribute("role", "img");
     chart.setAttribute("aria-label", log.map((l, i) => `Question ${i + 1}: ${SURE[l.sure].toLowerCase()}, ${l.ok ? "right" : "wrong"}`).join(". "));
     [2, 1, 0].forEach((level) => { chart.append(el("span", "level", SURE[level])); log.forEach((l) => chart.append(el("i", l.sure !== level ? "" : l.ok ? "ok" : level === 2 ? "no blind" : "no"))); });
-    const text = blind ? "Sure and wrong: that’s the gap you can’t see on your own. Klera is built to help you find it." : !sure.length ? "Being unsure when you’re right costs time in an exam. Klera helps you see what you already know." : "You know what you know. Klera’s job is to keep it that way when it gets harder.";
+    const text = blind ? "Sure, and wrong. In Practice mode, Klera asks how sure you are, so you can spot this before the exam." : !sure.length ? "In Practice mode, Klera asks how sure you are, then shows you what you already know." : "You know what you know. Klera’s job is to keep it that way when it gets harder.";
     const again = el("button", "pill", "Try again"); again.type = "button"; again.addEventListener("click", () => { n = 0; log = []; ask(); });
     show(false, head, chart, el("p", "why", text), again);
   }

@@ -1,4 +1,4 @@
-/* One motor for everything that is drawn on this site (waves.js, stage.js, profile.js).
+/* One motor for everything that is drawn on this site (waves.js, stage.js, shapes.js, learner.js, home.js).
      KleraMotion.add(canvas, { size(w, h, dots), draw(now, dt), rest })
    Only what is on the screen is drawn, all of it in one go before each picture. If a device can't keep up, everything is
    drawn with fewer dots, and at last at half the speed: smooth matters more than sharp. With reduced motion each

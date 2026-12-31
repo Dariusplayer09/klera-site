@@ -11,18 +11,24 @@
 >   pencil speed or pressure. The app shows the student no profile page, so the site doesn't promise one.
 > - The page also has to impress parents, investors and people who might join, so it shows what is hard about Klera and
 >   lets the visitor try things that are not easy. Filip, 2026-12-30: "extremely premium", "not so simple".
-> - Two dark parts and no more: the two problems (`assets/company/stage.js`) and the quiz (`quiz.js`). Each problem is
->   something you do: take the AI away, give everyone their own explanation.
-> - The learner profile (`profile.js`) is a demonstration and says so: in the app there are no dials. Its nine lines are
->   things Klera really changes; the blacked-out rows say that we keep the rest to ourselves. It never says how.
+> - The page is version B of three, "See it work first", with the learner profile of version C (Filip, 2026-12-31). All
+>   three are on the branch `home-options`, under `preview/`. The order: the first screen, where Klera already writes back;
+>   the whiteboard; practice mode; one explanation for everyone or one for each; the learner profile; the study; exams;
+>   courses; the five questions; what we built ourselves; privacy; say hello.
+> - Two dark parts and no more: one explanation for everyone (`shapes.js`) and the study (`stage.js`). Both follow the
+>   scrolling, and once a visitor has used the button or the switch, only that counts.
+> - The learner profile (`learner.js`) is a demonstration with three made-up students and says so. What Klera does for each is
+>   what the app really does. It never says how, and the app has no such page.
 > - "Used by students from" and the names (Filip, 2026-12-30): one quiet line under the first screen, drifting from left to
 >   right behind everything else. No stop button and no badges, Filip's choice; it stands still, with every name, when the
 >   device asks for less motion. Names only, no crests or logos: Oxford, Cambridge, MIT and Stanford forbid their use where
 >   it looks like an endorsement. The end of the page says that they are not partners. Take a name out as soon as nobody
 >   there uses Klera.
-> - "The same explanation" (Filip, 2026-12-30: "make it more clear that it is bad, and then show how we fix it"): the problem
->   and the answer in one picture with a switch, "In class" and "With Klera". Every drawing on this part has to say whether
->   it shows the problem or Klera. No boxes. "You can't see your own gaps" was tried twice and taken out.
+> - "One explanation can't fit everyone" (`shapes.js`): every student is a shape of their own. In class the same grey block is
+>   pushed into all four, and what doesn't fit is orange; with Klera its lines fill each shape exactly, and the sentence
+>   under it changes too. The four students are choices the app really has: pictures, examples, small steps, short. Tried
+>   before and dropped: tiles, a wave, a searchlight, and light bulbs ("the only visualisation I don't really like"). "You can't see your own
+>   gaps" was tried twice and taken out.
 > - The lines of the first screen come back in four places and wind up into a symbol as you scroll to it (`data-wind` in
 >   `waves.js`): enough to feel made of one piece, not more. The whiteboard and practice mode each have a large panel of
 >   their own, blue and gold, with the biggest letters on the page.
@@ -30,7 +36,7 @@
 >   keep up. Nothing else starts its own loop.
 > - What Klera does, in this order: the whiteboard, practice mode, the IB and A Level courses, getting ready for exams.
 >   No pictures of the app: they looked poor and showed easy problems. Instead two pieces of ink the app exported
->   (`snips.js`, `assets/kit/ink`): a line to find, and an IB Higher Level answer being marked. That question, its marks
+>   (`home.js`, `assets/kit/ink`): a line to find, and an IB Higher Level answer being marked. That question, its marks
 >   and the mistake are the app's own (aa-1.13-3).
 > - Question counts per course come from `NeuraBoard/Cambridge/practice_*.json` in the app repo, rounded down.
 > - There is no page for joining and none for investors: everybody writes to Filip or Darius, under "Say hello". The old
