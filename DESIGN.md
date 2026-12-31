@@ -1,7 +1,60 @@
 # Klera site design system
 
-> **The site since 2026-12-29: one endless board.** Everything below the line "The site before" is history,
-> except its rules on never faking the product and on numbers, which still hold.
+> **The site since 2026-12-30: a company page in plain words.** Filip: the board was "cool but not useful", and the
+> first company page was "too hard to understand". So: what students struggle with, the personal tutor we are building,
+> what Klera does, the two of us, two email addresses.
+>
+> - One idea for each part: a heading of at most nine words, one short paragraph, one picture. If a sentence needs
+>   reading twice, it goes.
+> - Personalisation is what the page is about. Say what it does for the student (it picks up signals, keeps a learner
+>   profile, adapts), never how it works inside. Every signal named must be in the privacy policy; nothing about feelings,
+>   pencil speed or pressure. The app shows the student no profile page, so the site doesn't promise one.
+> - The page also has to impress parents, investors and people who might join, so it shows what is hard about Klera and
+>   lets the visitor try things that are not easy. Filip, 2026-12-30: "extremely premium", "not so simple".
+> - The page is version B of three, "See it work first", with the learner profile of version C (Filip, 2026-12-31). All
+>   three are on the branch `home-options`, under `preview/`. The order: the first screen, where Klera already writes back;
+>   the whiteboard; practice mode; one explanation for everyone or one for each; the learner profile; the study; exams;
+>   courses; the five questions; what we built ourselves; privacy; say hello.
+> - Two dark parts and no more: one explanation for everyone (`shapes.js`) and the study (`stage.js`). Both follow the
+>   scrolling, and once a visitor has used the button or the switch, only that counts.
+> - The learner profile (`learner.js`) is a demonstration with three made-up students and says so. What Klera does for each is
+>   what the app really does. It never says how, and the app has no such page.
+> - "Used by students from" and the names (Filip, 2026-12-30): one quiet line under the first screen, drifting from left to
+>   right behind everything else. No stop button and no badges, Filip's choice; it stands still, with every name, when the
+>   device asks for less motion. Names only, no crests or logos: Oxford, Cambridge, MIT and Stanford forbid their use where
+>   it looks like an endorsement. The end of the page says that they are not partners. Take a name out as soon as nobody
+>   there uses Klera.
+> - "One explanation can't fit everyone" (`shapes.js`): every student is a shape of their own. In class the same grey block is
+>   pushed into all four, and what doesn't fit is orange; with Klera its lines fill each shape exactly, and the sentence
+>   under it changes too. The four students are choices the app really has: pictures, examples, small steps, short. Tried
+>   before and dropped: tiles, a wave, a searchlight, and light bulbs ("the only visualisation I don't really like"). "You can't see your own
+>   gaps" was tried twice and taken out.
+> - The lines of the first screen come back in four places and wind up into a symbol as you scroll to it (`data-wind` in
+>   `waves.js`): enough to feel made of one piece, not more. The whiteboard and practice mode each have a large panel of
+>   their own, blue and gold, with the biggest letters on the page.
+> - Everything drawn runs on one motor (`motion.js`): only what is on the screen, with fewer dots on a device that can't
+>   keep up. Nothing else starts its own loop.
+> - What Klera does, in this order: the whiteboard, practice mode, the IB and A Level courses, getting ready for exams.
+>   No pictures of the app: they looked poor and showed easy problems. Instead two pieces of ink the app exported
+>   (`home.js`, `assets/kit/ink`): a line to find, and an IB Higher Level answer being marked. That question, its marks
+>   and the mistake are the app's own (aa-1.13-3).
+> - Question counts per course come from `NeuraBoard/Cambridge/practice_*.json` in the app repo, rounded down.
+> - There is no page for joining and none for investors: everybody writes to Filip or Darius, under "Say hello". The old
+>   addresses (`join/`, `investors/`, `for-investors/`, `for-engineers/`, `learner-profile/`) lead there or to the tutor.
+> - From the app's first screens: paper with three pools of colour, the waves of ink that wind into a symbol
+>   (`assets/company/waves.js`, the arithmetic of `docs/design/onboarding/prototype.html` in the app's repo), and
+>   glass panels.
+> - From the pins: four on the app's denim, one for each feature. The symbols are ours (`tools/pins-and-denim.mjs`),
+>   never Apple's.
+> - The memory curve is an idea, not data, and says so. Its source is Dunlosky et al., 2013.
+> - The drawing of the study is to scale (`stage.js`) and the page says the study did not test Klera.
+> - Paper `#FBF8F0`, ink `#171307`, gold `#E9B11E`, blue `#3F7BD8` (text `#2B62BC`), copper `#DB7236` (text `#B4501A`).
+>   Fraunces for headings, Instrument Sans for text. Sentence case, no dashes, no arrows, no labels above headings.
+> - The rules on numbers, on naming exam boards, on Apple's symbols and on handwriting never being drawn in code still
+>   hold, and so do the sizes to check.
+
+> **From 2026-12-29 to 2026-12-30: one endless board** (in the history of `assets/home/`). It and everything below it is
+> history, except the rules on never faking the product and on numbers, which still hold.
 >
 > - The home page is one board. Scrolling moves a camera along a yellow line that turns out to be the word "why?".
 >   One swipe never goes further than the next place (`assets/home/main.js`, "getting about"); the page itself

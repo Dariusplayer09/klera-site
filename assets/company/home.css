@@ -1,0 +1,223 @@
+/* The home page only; what it shares with About is in company.css. */
+body{--tall:min(92svh,940px)}
+.part{margin-top:clamp(72px,8.4vw,120px)}
+/* nothing here lies on something a blur would hide, and an old iPad works it out again at every step of a scroll */
+.away .bar,.ask .glass{-webkit-backdrop-filter:none;backdrop-filter:none}.away .bar{background:var(--paper)}.ask .glass{background:#FFFFFFB0}
+
+/* the first screen: beside the words, a sheet on which a problem is worked out in turns */
+.hero{grid-template-columns:minmax(0,1fr) min(420px,38%);padding-top:calc(var(--tall)*.13);padding-bottom:clamp(28px,3.6vw,48px)}
+.hero .glass{gap:12px;padding:12px;background:#FFFFFF94;-webkit-backdrop-filter:none;backdrop-filter:none}   /* the sheet hides the waves by itself: no blur to work out */
+.turns{margin:0;padding:20px 22px 14px;border-radius:22px;background:#FFF radial-gradient(#17130714 1.1px,#0000 1.3px) 0 0/24px 24px;box-shadow:0 0 0 1px #1713070F}
+.turns figcaption{text-wrap:balance;font-weight:600;font-size:17px;line-height:1.35}
+.turns .lines{--w:414;--h:268;width:100%;margin:16px 0 6px}
+.hero .turns canvas{z-index:0;height:auto}   /* not the waves: this one lies on the sheet */
+.hero .lead{text-wrap:balance}
+@media (min-width:1001px){.hero h1{font-size:clamp(4.6rem,1.4rem + 5.6vw,6.25rem);line-height:.96}.hero>canvas{left:-24%;width:124%}}   /* the sign stands over the words, clear of the sheet */
+@media (min-width:761px) and (max-width:1000px){.hero>canvas{left:-32%;width:132%}}
+.hero .turns p{margin:4px 0 0;font-size:15px;color:var(--soft);text-align:left}
+.turns b{font-weight:600;color:var(--ink)}.turns .k{color:#8A5F00}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}
+.hero .two .pill{padding:0 12px}
+.hero .glass>.quiet{padding:0 12px 8px;font-size:15px;text-wrap:balance}
+.hero .quiet a{padding:12px 0;color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+html:not(.js) .turns{display:none}
+
+/* the two panels: the text and the card start on one line, and the card is as high as its ink */
+.panel{padding:clamp(28px,4.6vw,66px) clamp(24px,5.4vw,84px) clamp(28px,4.8vw,72px)}
+.panel h2{font-size:clamp(3.1rem,1.2rem + 7.6vw,7.75rem);line-height:.9;letter-spacing:-.035em}
+.panel .mode{margin-top:clamp(30px,4.6vw,64px);grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:start}
+.panel .mode .lead{margin:0 0 14px;font-weight:600;max-width:20em}
+.panel .wind{height:clamp(220px,20vw,288px);top:-24px;width:42%}   /* each sign stands clear above the card */
+.gold .wind{height:clamp(300px,28vw,400px);top:0}
+.panel .snip{padding:clamp(22px,2.6vw,38px)}
+.snip .lines{width:min(100%,430px*var(--w)/var(--h));margin:22px 0 16px}
+.lines button::before{content:"";position:absolute;inset:-7px 0}   /* room for a thumb */
+.snip .lines .wrong{min-width:0}   /* Klera's line may stand beside it */
+.snip .end{min-height:48px}
+@media (min-width:1001px){[data-trap] .lines{--w:779;--h:475}}   /* the size of the first puzzle, before its ink is there */
+#try{scroll-margin-top:clamp(88px,100svh - 580px,330px)}   /* the whole card first; the panel's name too, where the window is high enough */
+.helps{margin-top:22px}.helps div{padding:12.5px 0}
+.gold .lead{font-weight:600}
+.gold .pick{margin-top:12px;max-width:34em}
+.gold .snip{margin-top:clamp(28px,3vw,44px)}
+.gold .fine{margin-top:18px;font-size:16px}
+[data-sheet] .lines{--w:1311;--h:485;width:100%;margin:26px 0 14px}
+[data-sheet] .top{align-items:baseline}
+.snip .top strong{display:inline-block;font-size:2.4rem;color:#1D5B2A}
+.top .pop{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{scale:1.35}}
+[data-sheet] .end :is(p,button){opacity:0;visibility:hidden;transition:opacity .5s .2s}[data-sheet] .end .in{opacity:1;visibility:visible}
+[data-sheet] .end b{color:#A32A16}
+
+/* the two dark parts, one problem each */
+.night{margin-top:clamp(56px,6.4vw,92px);padding:clamp(64px,7vw,104px) 0 clamp(48px,5vw,76px)}
+.night h2{font-size:clamp(2.2rem,1rem + 2.9vw,3.7rem);line-height:1.04;max-width:11em}
+.fall{margin-top:0}
+.night .lead{color:#F2EAD3}
+.night :focus-visible{outline-color:#F2C23F}
+/* one explanation for four different students (shapes.js) */
+.shapes{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,2.6vw,40px);margin:clamp(24px,3vw,44px) 0 0}
+.shapes canvas{display:block;width:calc(100% + 40px);margin:-20px;aspect-ratio:1;touch-action:pan-y}
+.shapes h3{margin-top:18px;font:600 16px/1.4 Instrument,sans-serif;letter-spacing:0;color:#DDD3B8}
+.shapes li>div{display:grid;margin-top:8px}
+.shapes p{grid-area:1/1;font:500 clamp(1.3rem,1.05rem + .72vw,1.7rem)/1.18 Fraunces,Georgia,serif;letter-spacing:-.01em;text-wrap:pretty;transition:opacity .45s,translate .7s cubic-bezier(.2,.8,.3,1)}
+.shapes .same{color:#B9B3A2}
+.shapes .fits{opacity:0;visibility:hidden;translate:0 14px}
+.fixed .shapes .same{opacity:0;visibility:hidden;translate:0 -14px}
+.fixed .shapes .fits{opacity:1;visibility:visible;translate:0 0}
+.shapes li:nth-child(1) .fits{color:#9DBDF7}.shapes li:nth-child(2) .fits{color:#F2C23F}.shapes li:nth-child(3) .fits{color:#F7A277}.shapes li:nth-child(4) .fits{color:#FBF6E6}
+html:not(.js) .shapes :is(canvas,.same){display:none}html:not(.js) .shapes .fits{opacity:1;visibility:visible;translate:none}
+.night .source{margin-top:20px}.shapes+.source{margin-top:32px}
+@media (min-width:1500px){#class .wrap{width:min(1400px,100% - 80px)}.shapes{column-gap:56px}}   /* as wide as the panels */
+.switch{margin-top:24px}
+.fall figure{margin-top:clamp(20px,2.6vw,36px);height:clamp(400px,38vw,540px)}
+.fall .up{min-width:18em;top:29%}.fall .down{min-width:13em}
+.js .plainly{display:none}
+.so{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px clamp(32px,6vw,96px);align-items:baseline;margin-top:clamp(20px,2.4vw,32px);padding-top:clamp(20px,2.4vw,32px);border-top:1px solid #FBF6E626}
+.night .so .source{margin:0}
+.so .lead{order:-1;color:#FBF6E6;font:500 clamp(1.6rem,1.1rem + 1.7vw,2.5rem)/1.14 Fraunces,Georgia,serif;letter-spacing:-.012em;max-width:19em;text-wrap:balance}   /* the turn of the page: said loudly */
+@media (min-width:1001px){.fall>.so{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:end}}
+#problem{margin-top:clamp(72px,8.4vw,120px)}
+
+/* the learner profile: what a student writes goes in, the profile takes shape, what Klera does comes out (learner.js draws it) */
+.you{--pad:clamp(32px,5.4vw,84px);padding-top:clamp(36px,4vw,58px);padding-bottom:clamp(28px,3.4vw,48px);margin-top:clamp(36px,4vw,56px);box-shadow:inset 0 0 0 1px #17130712}
+.you h2{font-size:clamp(2.6rem,1.2rem + 5.6vw,6.25rem);line-height:.95;letter-spacing:-.03em}
+.you .lead{max-width:41em}
+:is(.you,.night) .lead{text-wrap:balance}
+.you .people3{margin-top:clamp(20px,1.8vw,26px)}
+.you .people3 span{background:#FFF;box-shadow:inset 0 0 0 1.5px #17130726}
+.fit{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.4fr) minmax(0,1.04fr);gap:0 clamp(28px,3vw,48px);align-items:center;min-height:clamp(430px,32vw,470px);margin-top:clamp(14px,1.2vw,18px)}
+.fit>canvas{position:absolute;z-index:-1;left:calc(-1*var(--pad));top:-44px;width:calc(100% + 2*var(--pad));height:calc(100% + 88px);pointer-events:none}
+.fit h3{font:600 16px/1.4 Instrument,sans-serif;letter-spacing:0;color:var(--soft)}
+.wrote .ink{margin-top:14px}
+.wrote .ink::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:3px;border-radius:2px;background:#C0341D}
+.slip{margin-top:18px;font-weight:600;color:#A32A16}
+.wrote .who{margin-top:18px}
+.wrote ul{list-style:none;padding:0;margin-top:6px}
+.wrote li,.gets dd{margin:0;font:500 1.3125rem/1.18 Fraunces,Georgia,serif;letter-spacing:-.006em}
+.wrote li{padding:8px 0;border-top:1px solid #1713071F}
+.core{align-self:stretch;display:grid;place-content:center;text-align:center;font:500 1.375rem/1.08 Fraunces,Georgia,serif}
+.gets h3{padding-left:24px}
+.gets dl{margin-top:6px}
+.gets dl div{padding:9px 0 9px 24px}
+.gets dt{font-size:15px;line-height:1.35;color:var(--soft)}
+.gets dd{margin-top:2px}
+.gets .new dd,.wrote .new li{animation:new .6s cubic-bezier(.2,.8,.3,1)}
+.you .under{margin-top:clamp(20px,2.2vw,32px)}
+html:not(.js) :is(.fit canvas,.fit .core,.fit .slip,.wrote>h3:first-child,.you .people3){display:none}
+
+/* built for exam day: the words beside the picture */
+.stick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:36px clamp(36px,5vw,72px);align-items:center}
+.stick .lead{margin-top:20px}.stick .source{margin-top:22px}
+.memory{margin:0;padding:64px 34px 26px 58px;border-radius:40px}
+.memory .kept{stroke-width:10}.memory .once{stroke-width:5;stroke-dasharray:1 14}.memory circle{r:14px}
+.memory figcaption span{font-size:16px}
+.memory .t0{left:20px;bottom:26px;writing-mode:vertical-rl;rotate:180deg;color:var(--soft)}
+.memory .t1{left:58px;top:24px}.memory .t4{right:34px;top:24px}.memory .t3{left:44%;bottom:29%}
+
+/* the five questions, by day: two dark parts are enough */
+.quiz{margin-top:clamp(56px,6.6vw,96px);padding:clamp(30px,4.4vw,64px);color:var(--ink);box-shadow:inset 0 0 0 1px #17130712;background:
+  radial-gradient(56% 80% at 0 100%,#F7DC8B 0,#F7DC8B00 100%),radial-gradient(50% 80% at 100% 0,#B3C8F0 0,#B3C8F000 100%),#FDF9EC}
+.quiz h2{font-size:clamp(2.2rem,1.5rem + 2.5vw,3.6rem)}
+.quiz .lead{color:var(--ink)}
+.quiz .meta{margin-top:16px;color:var(--soft)}
+.play{min-height:440px}
+.steps5 li{background:#17130724}.steps5 .now{background:var(--ink)}.steps5 .ok{background:#E9B11E}.steps5 .no{background:#DB7236}
+.answers button{background:#FFFFFFC7;box-shadow:inset 0 0 0 1px #1713071A}
+.answers button:hover{background:#FFF}
+.answers [aria-pressed=true]{background:var(--ink)!important;color:var(--paper)}
+.sure:not(.open){visibility:visible;opacity:1;translate:0 0;color:var(--soft)}
+.play .pill{background:var(--ink);color:var(--paper)}
+.play .pill:hover{background:#3A3115}
+.play .sure:not(.open) .pill{background:none;color:var(--soft);box-shadow:inset 0 0 0 1px #17130733}   /* waiting for an answer */
+.play .answer{color:#8A4312}
+.sureness i{background:#17130712}.sureness .ok{background:#E9B11E}.sureness .no{background:#DB7236}
+.sureness .blind{outline-color:#DB7236}
+
+/* courses, and the pins right under them */
+.courses{margin-top:0}
+.cloth{margin-top:clamp(40px,4.4vw,60px)}
+.cloth h3{font-size:1.625rem;line-height:1.12;text-wrap:balance}.cloth h3+p{margin-top:10px}
+.cloth li,.denim{--deep:clamp(230px,20vw,280px)}
+@media (min-width:1001px){.cloth li{grid-template-rows:var(--deep) auto}.denim{height:var(--deep)}.pin{width:min(100%,226px)}}
+.tip{margin-top:28px;font-size:16px;color:var(--soft)}
+
+/* what is ours */
+.own dl{margin-top:clamp(36px,4.6vw,66px)}
+@media (min-width:1001px){#own>.wind{top:-124px}}   /* clear of the line under it */
+.own dl div{padding:clamp(18px,2vw,27px) 0}
+.own dt{font-size:clamp(1.9rem,1.3rem + 2.2vw,3.2rem)}
+.own .hand{align-items:start}
+.own .lines{--w:229;--h:57;display:block;width:min(100%,430px);margin:20px 0 4px}
+html:not(.js) .own .lines{display:none}
+
+/* what parents ask */
+.private{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px clamp(28px,5vw,80px);align-items:start;margin-top:clamp(64px,7vw,100px)}
+.private ul{list-style:none;padding:0;font-size:clamp(1.1rem,1rem + .4vw,1.3rem);line-height:1.45}
+.private li{padding:13px 0;border-top:1px solid #1713071F}
+.private a{display:inline-block;padding-block:9px;margin-block:-9px}
+
+.ask{margin-top:0;padding-top:clamp(84px,8vw,116px)}
+.get{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:26px}
+.get .why{padding-block:12px}
+
+@media (min-width:1001px){   /* the choice of student stands beside the words, so that a laptop shows the whole picture with its heading */
+  .you{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px}
+  .you>:is(h2,.fit,.under){grid-column:1/-1}
+  .you .people3{align-self:end;margin-top:0}
+}
+@media (max-width:1000px){
+  .fit{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:44px 28px}
+  .core{min-height:340px}
+  .gets{grid-column:1/-1}
+  .gets dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px;align-items:baseline;padding-left:52px}
+  .gets h3{padding-left:52px}
+  .shapes{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px}.shapes canvas{width:min(100% + 40px,340px)}
+  .panel .mode,.stick,.so,.private{grid-template-columns:minmax(0,1fr)}
+  .panel .mode .lead{max-width:30em}
+  /* the card before the list: first see it, then read what there is */
+  .blue .mode{gap:0}.blue .mode>div:first-child{display:contents}.blue .snip{order:1;margin-top:26px}.blue .helps{order:2;margin-top:26px}
+  .hero{grid-template-columns:minmax(0,1fr) min(370px,46%)}
+
+  .gold .lead,.gold .pick{max-width:62%}
+  [data-sheet] .lines{--w:684;--h:872;width:min(100%,580px)}
+  #try{scroll-margin-top:84px}
+  .fall .up{min-width:11em}
+  #own>.wind{top:-50px;height:190px}
+  .quiz .intro{max-width:36em}
+}
+@media (max-width:760px){
+  .you{--pad:24px;padding:38px 24px 28px}
+  .you .people3{gap:8px 6px}.you .people3 span{padding:0 clamp(10px,3vw,14px);font-size:14px}
+  .fit{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:24px}
+  .wrote{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 20px;align-items:start}
+  .wrote h3{font-size:14px}.wrote>h3:first-child{grid-area:1/1}.wrote .who{grid-area:1/2;margin-top:0}
+  .wrote .ink{--s:.5;grid-area:2/1}.slip{grid-area:3/1}
+  .wrote ul{grid-area:2/2/4/3}.wrote li{font-size:1.125rem}
+  .core{min-height:216px;font-size:1.05rem}
+  .gets dl div{display:block;padding:8px 0 8px 46px}.gets h3{padding-left:46px}
+  .shapes{grid-template-columns:minmax(0,1fr);gap:26px;margin-top:36px}
+  .shapes li{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:20px;align-content:center}
+  .shapes canvas{grid-row:1/3;width:156px;margin:-12px}.shapes h3{margin:0;align-self:end}.shapes li>div{margin-top:4px;min-height:5.2em}.shapes p{font-size:1.3rem}
+  body{--tall:clamp(420px,58svh,520px)}   /* the sheet, where Klera writes, starts on the first screen */
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:calc(var(--tall)*.635)}
+  .panel{padding:184px 22px 24px}.panel .wind,.gold .wind{width:100%;height:180px;top:0}
+  .panel .mode{margin-top:24px}
+  .helps dd{font-size:17px}
+  .snip .lines{margin:16px 0 12px}
+  .gold .lead,.gold .pick{max-width:none}
+  .snip .chip{padding:3px 6px 3px 21px;font-size:13px;background-position:4px 50%;background-size:15px}
+  .fall figure{height:400px}.fall .up{min-width:8.8em}.fall .down{min-width:7.6em}
+  #goal{padding-top:0}#own{padding-top:156px}#own>.wind{top:0;height:150px}
+  .memory{padding:62px 16px 20px 40px}
+  .memory .t0{left:10px;bottom:20px}.memory .t1{left:40px;top:14px;max-width:10em}.memory .t4{top:14px}.memory .t3{top:auto;bottom:30%}
+  .memory figcaption span{font-size:15px}
+  .memory .kept{stroke-width:14}.memory .once{stroke-width:7;stroke-dasharray:1 19}.memory circle{r:19px}
+  .play{min-height:500px}
+  .own .lines{width:min(100%,300px)}
+}
+/* On a phone the three students stay under the bar while their picture goes by: a tap shows what it changes. */
+@media (max-width:480px){
+  .you .people3{position:sticky;top:6px;z-index:2;gap:4px}
+  .you .people3 label{flex:1}.you .people3 span{justify-content:center}
+}
